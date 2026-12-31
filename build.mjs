@@ -126,7 +126,7 @@ function page(file, { id, title = site.name, description = site.description, sha
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-${notFound ? `<script>document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/portfolio/' : '/') + '">')</script>
+${notFound ? `<script>document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/' + location.pathname.split('/')[1] + '/' : '/') + '">')</script>
 <meta name="robots" content="noindex">` : `<link rel="canonical" href="${site.url}/${path}">
 <meta property="og:url" content="${site.url}/${path}">`}
 <title>${head}</title>
