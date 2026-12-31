@@ -51,7 +51,7 @@ const ratios = (r, h) => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}${h
 const maskLines = lines => lines.map(t => `<span class="mask"><span>${amp(t)}</span></span>`).join('')
 const arrowUpRight = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>'
 // Text whose letters roll up one after another on hover. KERN keeps the font's own letter spacing for split words.
-const KERN = { WO: -.044, AB: -.013, TA: -.115, AC: -.049, CT: -.04, AT: -.089 }
+const KERN = { WO: -.044, AB: -.013, TA: -.115, AC: -.049, CT: -.04, AT: -.089, TO: -.054, OT: -.054, BA: -.022 }
 const roll = text => `<span class="roll" aria-hidden="true">${[...text].map((c, i) => {
   const k = KERN[((text[i - 1] || '') + c).toUpperCase()], ch = c === ' ' ? '&nbsp;' : attr(c)
   return `<i data-c="${ch}" style="--i:${i}${k ? `;margin-left:${k}em` : ''}">${ch}</i>`
@@ -67,14 +67,14 @@ const nav = (root, page) => `
 <header class="nav" id="top">
   <a class="logo" href="${link(root, '')}" aria-label="Home"><img src="${root}media/logo.svg" alt="" width="56" height="40"></a>
   <button class="dots" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><i></i></button>
-  <a class="nav-cta" href="${root}contact"><span>Get in touch</span></a>
+  <a class="nav-cta" href="${root}contact" aria-label="Get in touch"><span class="line">${roll('Get in touch')}</span></a>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <button class="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M5 5l14 14M19 5L5 19"/></svg></button>
   <nav aria-label="Main">${NAV.map(([t, h, id], i) => `
-    <a href="${link(root, h)}" aria-label="${t}"${id === page ? ' aria-current="page"' : ''}><span class="up">${roll(t)}<sup aria-hidden="true">(${i + 1})</sup></span></a>`).join('')}
+    <a href="${link(root, h)}" aria-label="${t}"${id === page ? ' aria-current="page"' : ''}><span class="up">${roll(t)}${id === page ? `<sup aria-hidden="true">(${i + 1})</sup>` : ''}</span></a>`).join('')}
   </nav>
-  <p class="menu-foot"><span>${site.copyright}</span><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
+  <p class="menu-foot"><span>${site.copyright}</span><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${roll('LinkedIn')}</a></p>
 </div>`
 
 const cta = root => `
@@ -91,8 +91,8 @@ const footer = () => {
   <div class="marquee big" aria-hidden="true"><div class="track">${set.repeat(4)}</div></div>
   <div class="foot">
     <p>${site.copyright}</p>
-    <a class="ul" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn${arrowUpRight}</a>
-    <a class="ul" href="#top" data-top>Go back to top</a>
+    <a class="ul" href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${roll('LinkedIn')}${arrowUpRight}</a>
+    <a class="ul" href="#top" data-top aria-label="Go back to top">${roll('Go back to top')}</a>
   </div>
 </footer>`
 }
@@ -192,7 +192,7 @@ const home = root => {
     <ul>${p.tags.map(t => `<li>${amp(t)}</li>`).join('')}</ul></div>
   </a>`).join('')}
 </section>
-<section class="other"><a href="${root}work"><span>Other work</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
+<section class="other"><a href="${root}work" aria-label="Other work"><span class="line">${roll('Other work')}</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
 }
 
 const work = root => `
@@ -231,14 +231,14 @@ const contact = root => {
       <input name="name" type="text" placeholder="Name" aria-label="Name" autocomplete="name" required>
       <input name="email" type="email" placeholder="E-Mail" aria-label="E-mail" autocomplete="email" required>
       <textarea name="message" placeholder="Message" aria-label="Message" required></textarea>
-      <button type="submit">Send email</button>
+      <button type="submit" aria-label="Send email">${roll('Send email')}</button>
       <p class="form-note" role="status"></p>
     </form>
   </div>
   <div class="contact-img">${img(root, 'media/contact/say-hello.webp', { cls: 'not-sm', eager: true })}${img(root, 'media/contact/say-hello-mobile.webp', { cls: 'sm-only' })}</div>
 </section>
 <section class="info">
-  <div><h2>Follow me</h2><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div><h2>Follow me</h2><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${roll('LinkedIn')}</a></div>
   <div><h2>Current location</h2><p>${site.location}</p></div>${site.email ? `
   <div><h2>Email me</h2><p class="email">${site.email}</p></div>` : ''}
 </section>`
@@ -276,7 +276,7 @@ const caseStudy = (d, kind) => root => `
 <article class="case ${kind}">
 <section class="case-head">
   <div><h1>${amp(d.title)}</h1><p>${rich(root, d.intro)}</p></div>
-  <dl>${d.meta.map(([k, v, href]) => `<div><dt>${amp(k)}</dt><dd>${href ? `<a class="ul" href="${amp(href)}" target="_blank" rel="noopener">${v}${arrowUpRight}</a>` : amp(v)}</dd></div>`).join('')}</dl>
+  <dl>${d.meta.map(([k, v, href]) => `<div><dt>${amp(k)}</dt><dd>${href ? `<a class="ul" href="${amp(href)}" target="_blank" rel="noopener" aria-label="${attr(k)}: ${attr(v)}">${roll(v)}${arrowUpRight}</a>` : amp(v)}</dd></div>`).join('')}</dl>
 </section>
 <section class="case-hero"><div class="frame" ${ratios(d.hero.ratio)}>${media(root, d.hero.src, { alt: `${d.title} project cover`, eager: true })}</div></section>${d.summary ? `
 <section class="summary">

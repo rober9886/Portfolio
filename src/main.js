@@ -86,6 +86,25 @@
     }, 1350)
   }
 
+  // Over a project card the mouse cursor turns into a round "Go check it" badge
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && $('.project, .card')) {
+    const badge = document.createElement('div')
+    badge.className = 'badge'
+    badge.setAttribute('aria-hidden', 'true')
+    badge.innerHTML = `<svg class="ring" viewBox="0 0 100 100"><path id="ring" fill="none" d="M11.5 50a38.5 38.5 0 0 1 77 0a38.5 38.5 0 0 1-77 0"/><text fill="currentColor"><textPath href="#ring" textLength="241.9">GO CHECK IT&#160;·&#160;GO CHECK IT&#160;·&#160;</textPath></text></svg>
+      <svg class="go" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M4 12h15M13 6l6 6-6 6"/></svg>`
+    document.body.append(badge)
+    document.documentElement.classList.add('has-badge')
+    const show = e => {
+      badge.style.transform = `translate(${e.clientX}px,${e.clientY}px)`
+      badge.classList.toggle('on', !!e.target.closest?.('.project, .card'))
+    }
+    addEventListener('pointermove', show, { passive: true })
+    addEventListener('pointerover', show, { passive: true }) // also when the page scrolls under a still mouse
+    document.documentElement.addEventListener('pointerleave', () => badge.classList.remove('on'))
+    addEventListener('pageshow', () => badge.classList.remove('on'))
+  }
+
   // Image carousels
   $$('.carousel').forEach(c => {
     const track = $('.slides', c), slides = $$('.slide', c), marks = $$('.slide-dots button', c)
