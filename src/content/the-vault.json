@@ -1,0 +1,152 @@
+{
+  "title": "the vault",
+  "intro": "The Vault is Fort Lauderdale's premier destination for sneaker and streetwear enthusiasts. Their curated selection embodies both classic styles and everyday fashion, seamlessly blending the best of both worlds.",
+  "meta": [
+    [
+      "Client",
+      "VLT"
+    ],
+    [
+      "Year",
+      "2023"
+    ],
+    [
+      "Category",
+      "Branding, Digital"
+    ],
+    [
+      "Instagram Page",
+      "link",
+      "https://bit.ly/49sKqDP"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "body": [
+        "<p>Florida has a significant market for sneaker retailers due to its diverse population and vivid streetwear culture. Cities like Miami, Orlando, and Tampa are known for their thriving sneakerhead communities.</p>"
+      ],
+      "label": "Research"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>The brand's direction was centered around Florida's emblematic street culture vibe, creativity, diversity, and vibrancy. The client also planned to launch their clothing brand, therefore we designed a second logo with the same style to maintain consistency.</p>"
+      ],
+      "label": "Concept"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/the-vault/01.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        },
+        {
+          "src": "media/the-vault/02.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/the-vault/03.webp",
+      "ratio": [
+        "360/360",
+        "984/600",
+        "1390/658",
+        "1870/910"
+      ],
+      "size": "wide"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>Using script fonts as the base for our mark we created a singular logo to catch the spontaneity and movement found in Florida's street art.</p>"
+      ],
+      "label": "Design"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>We partnered with a graffiti artist to create a mural for the interior of the store and launched an Instagram ads campaign as part of the opening event in September 2023.</p>"
+      ],
+      "label": "Production"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/the-vault/04.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        },
+        {
+          "src": "media/the-vault/05.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/the-vault/06.webp",
+      "ratio": [
+        "360/360",
+        "984/600",
+        "1390/658",
+        "1870/910"
+      ],
+      "size": "wide"
+    }
+  ],
+  "hero": {
+    "src": "media/the-vault/hero.webp",
+    "ratio": [
+      "360/450",
+      "984/600",
+      "1390/658",
+      "1870/835"
+    ]
+  },
+  "more": [
+    {
+      "href": "project-tenenbaum-web",
+      "title": "Tenenbaum &amp; S.",
+      "tags": "UX/UI, Web Design",
+      "year": "2023",
+      "img": "media/cards/tenenbaum.webp"
+    },
+    {
+      "href": "projects/kiero",
+      "title": "Kiero",
+      "tags": "UX/UI",
+      "year": "2021",
+      "img": "media/cards/kiero-phone.webp"
+    }
+  ]
+}

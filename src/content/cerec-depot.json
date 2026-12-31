@@ -1,0 +1,152 @@
+{
+  "title": "Cerec Depot",
+  "intro": "Cerec Depot is a online store focused in high-quality dental CAD/CAM supplies and accessories. They serve dental professionals and laboratories with products to enhance their precision, efficiency, and patient care.",
+  "meta": [
+    [
+      "Client",
+      "CEREC DEPOT"
+    ],
+    [
+      "Year",
+      "2022"
+    ],
+    [
+      "Category",
+      "Branding, Web"
+    ],
+    [
+      "LIVE PROJECT",
+      "link",
+      "https://bit.ly/4akejaP"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "body": [
+        "<p>The online market for dental CAD/CAM supplies is a difficult one when it comes to standing out. It is a small, highly competitive niche. However, the client was focused on a specific product that helped us define a clear goal: selling cerec blocks.</p>"
+      ],
+      "label": "Research"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>The client wanted an isotype depicting the featured product. Although we tried other alternatives, the client's goal was to be as objective as possible when describing the company's nature, and an iconic logo was the best solution for this.</p>"
+      ],
+      "label": "Concept"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/cerec-depot/01.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        },
+        {
+          "src": "media/cerec-depot/02.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/cerec-depot/03.webp",
+      "ratio": [
+        "360/360",
+        "984/600",
+        "1390/658",
+        "1870/910"
+      ],
+      "size": "wide"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>To represent the cerec block as similar as possible to reality we made an isometric view of it and then simplified the details up to the minimum to maximize performance. After having the logo and all branding assets we created the online store in Shopify.</p>"
+      ],
+      "label": "Design"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>I worked alongside the dev team, creating the layout and assets to use in the platform. Our Shopify expert added custom-coded components and finished launching the website. Afterward, I assisted the marketing team in creating a Google P-Max campaign for the brand's official launch.</p>"
+      ],
+      "label": "Development"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/cerec-depot/04.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        },
+        {
+          "src": "media/cerec-depot/05.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/cerec-depot/06.webp",
+      "ratio": [
+        "360/360",
+        "984/600",
+        "1390/658",
+        "1870/910"
+      ],
+      "size": "wide"
+    }
+  ],
+  "hero": {
+    "src": "media/cerec-depot/hero.webp",
+    "ratio": [
+      "360/450",
+      "984/600",
+      "1390/658",
+      "1870/835"
+    ]
+  },
+  "more": [
+    {
+      "href": "project-tenenbaum-web",
+      "title": "Tenenbaum &amp; S.",
+      "tags": "UX/UI, Web Design",
+      "year": "2023",
+      "img": "media/cards/tenenbaum.webp"
+    },
+    {
+      "href": "projects/the-vault",
+      "title": "The Vault",
+      "tags": "Branding, Digital",
+      "year": "2022",
+      "img": "media/cards/the-vault.webp"
+    }
+  ]
+}

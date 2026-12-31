@@ -1,0 +1,207 @@
+{
+  "url": "https://www.robertdrodriguez.com",
+  "name": "Roberto D. Rodriguez",
+  "description": "Hi! I'm Roberto D. Rodriguez, a UX/UI & Brand Designer with 4+ years of experience in UX/UI, brand strategy, web design, printed media, and digital marketing.",
+  "copyright": "©2024 Robert Rodriguez",
+  "linkedin": "https://www.linkedin.com/in/rob-rodriguezc/",
+  "email": "",
+  "location": "Florida, USA",
+  "formEndpoint": "https://api.formspark.io/MKROm2GlU",
+  "greetings": [
+    "Hola",
+    "Hello",
+    "Bonjour",
+    "こんにちは",
+    "Que bolá",
+    "안녕하세요",
+    "Ciao",
+    "Hallo"
+  ],
+  "marquee": [
+    "Branding",
+    "UX/UI Design",
+    "Advertising"
+  ],
+  "home": {
+    "intro": "my name is <br class=\"sm-only\">ROBERTO RODRIGUEZ & I'm a",
+    "words": [
+      "UX / UI",
+      "Web",
+      "Brand",
+      "Graphic"
+    ],
+    "role": "Designer",
+    "left": "Based in Florida, USA",
+    "right": "huge fan of digital products, <span>Interactive designs</span> & creating cool stuff",
+    "projectsText": "In my 5+ years of work I've learned that exceptional results come from close collaboration, adaptability, effective time management, and lots of ASAP's.",
+    "projects": [
+      {
+        "href": "project-megaverse-web",
+        "client": "MEGAVERSE CRM",
+        "title": "Helping a Startup Stand Out",
+        "text": "Megaverse, a SaaS Startup in Canada that provides business management solutions through its CRM app, wanted to redesign its home / landing page to reflect the company's new brand identity.",
+        "tags": [
+          "Brand Design",
+          "UI Design",
+          "Visual Design"
+        ],
+        "media": "media/cards/megaverse-web.webp"
+      },
+      {
+        "href": "project-megaverse-branding",
+        "client": "MEGAVERSE CRM",
+        "title": "Introducing a New Megaverse",
+        "text": "Helped Megaverse Valet, a SaaS Startup, on the journey to reintroduce itself to the industry, accurately reflecting the company’s updated scale and value proposition.",
+        "tags": [
+          "Brand Design",
+          "Logo Design",
+          "Graphic Design"
+        ],
+        "media": "media/cards/megaverse-logo.mp4"
+      },
+      {
+        "href": "project-tenenbaum-web",
+        "client": "TENEBAUM & SOLOMON",
+        "title": "Transforming a Law Firm Website",
+        "text": "Led the interaction, UI & visual design process of creating a new website for Tenenbaum & Solomon, with a focus on enhancing the user experience and increasing customer engagement and conversions through their site.",
+        "tags": [
+          "UX/UI Design",
+          "Interaction Design",
+          "Visual Design"
+        ],
+        "media": "media/cards/tenenbaum-phone.webp"
+      }
+    ]
+  },
+  "work": {
+    "years": "(2020- 2024)",
+    "title": [
+      "Some past",
+      "projects"
+    ],
+    "cards": [
+      {
+        "href": "project-megaverse-web",
+        "title": "Megaverse CRM",
+        "tags": "Web, Interface",
+        "year": "2024",
+        "img": "media/cards/megaverse-web.webp"
+      },
+      {
+        "href": "project-megaverse-branding",
+        "title": "Megaverse CRM",
+        "tags": "Brand Identity, Logo",
+        "year": "2024",
+        "img": "media/cards/megaverse-branding.webp"
+      },
+      {
+        "href": "project-tenenbaum-web",
+        "title": "Tenenbaum & S.",
+        "tags": "UX/UI, Web Design",
+        "year": "2023",
+        "img": "media/cards/tenenbaum-phone.webp"
+      },
+      {
+        "href": "projects/the-vault",
+        "title": "The Vault",
+        "tags": "Branding, Digital",
+        "year": "2023",
+        "img": "media/cards/the-vault.webp"
+      },
+      {
+        "href": "projects/cerec-depot",
+        "title": "Cerec Depot",
+        "tags": "Branding, Web",
+        "year": "2022",
+        "img": "media/cards/cerec-depot.webp"
+      },
+      {
+        "href": "projects/kiero",
+        "title": "Kiero",
+        "tags": "UX/UI, Web Design",
+        "year": "2021",
+        "img": "media/cards/kiero-phone.webp"
+      }
+    ]
+  },
+  "about": {
+    "title": [
+      "A little",
+      "Introduction"
+    ],
+    "lead": "I'm a UX/UI & Brand Designer in Florida, USA. However my design journey started in a printing studio, with a lot of solvent ink and fine art Epson photo paper.",
+    "text": "Now, as a professional with 5+ years of experience, my expertise covers various areas of the design industry: UX/UI Design, Web Design, Branding and Visual Identity, Motion Graphics, Digital Marketing, and Printed Media.",
+    "expertise": [
+      {
+        "title": "UX/UI Design",
+        "text": "Design the overall experience of a digital product, with a focus on usability and user satisfaction."
+      },
+      {
+        "title": "Web Design",
+        "text": "Understand client's goals & create user-friendly, engaging websites to reach their target audience."
+      },
+      {
+        "title": "Brand Identity",
+        "text": "Create and design the visual elements that represent a brand, across all platforms and spaces."
+      },
+      {
+        "title": "Digital Marketing",
+        "text": "Create compelling visual content to convert target audiences, including digital ads, landing pages, email marketing design, social media and video content.",
+        "short": "Create visual content, including digital ads, landing pages, social media assets, and video content."
+      },
+      {
+        "title": "Motion graphics",
+        "text": "Develop animated visual elements for different products, including social media content, advertising videos, websites, and mobile applications.",
+        "short": "Develop animated content for social media, advertising videos, websites, and mobile applications."
+      }
+    ],
+    "tools": [
+      "Figma",
+      "Miro",
+      "Maze",
+      "Webflow",
+      "Illustrator",
+      "Photoshop",
+      "Premiere",
+      "InDesign",
+      "After Effects"
+    ],
+    "playlist": "https://open.spotify.com/embed/playlist/2k098vHHKfdDaeH0BDv5af?utm_source=generator&theme=0",
+    "motivation": [
+      "I focus my work on creativity, impact, and problem-solving. Whether creating websites or content for advertising campaigns, I always take a user-centered approach and work with a target audience in mind.",
+      "Certain projects demand stunning visuals, while others are centered towards enhancing user experiences and driving brand recognition and sales. My motivation lies not only in the aesthetics but in achieving tangible results and leaving a social impact."
+    ]
+  },
+  "experience": [
+    {
+      "company": "Qode Media Canada",
+      "role": "UX/UI & Brand Designer",
+      "dates": "2022 - 2024",
+      "text": "Marketing agency specialized in web design, UX/UI design, social media marketing, and digital advertising."
+    },
+    {
+      "company": "TODO Diseño S.A.",
+      "role": "Freelance UX/UI & Brand Designer",
+      "dates": "2022 – 2024",
+      "text": "Design agency dedicated to brand & identity design, web design, interior design and advertising campaigns."
+    },
+    {
+      "company": "Kiero marketplace",
+      "role": "Junior UX/UI & Brand Designer",
+      "dates": "2020 – 2022",
+      "text": "Online retail store with additional marketing services, including landing page design, sale funnel design and digital advertising."
+    },
+    {
+      "company": "Multidea",
+      "role": "Junior Graphic Designer & Printer",
+      "roleAbout": "Junior UX/UI & Brand Designer",
+      "dates": "2019 – 2020",
+      "text": "Design & Fine Art Printing Studio. Specialized in branding, trade show booth design, printed advertising, and fine art printing."
+    }
+  ],
+  "contact": {
+    "title": "Project in mind?",
+    "text": "I’m always passionate about sharing knowledge and meeting new people. If you have any questions about me or my work just let me know.",
+    "formTitle": "Let's get in touch."
+  }
+}

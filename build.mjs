@@ -1,0 +1,307 @@
+// Builds the site from src/ into docs/ (the folder GitHub Pages serves). Run: node build.mjs
+// No dependencies. All text lives in src/content/*.json, all styling in src/styles.css.
+import { readFileSync as read, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { createHash } from 'node:crypto'
+
+const SRC = 'src/', OUT = 'docs/'
+const json = f => JSON.parse(read(`${SRC}content/${f}.json`, 'utf8'))
+const site = json('site')
+const CASES = ['megaverse-web', 'megaverse-branding', 'tenenbaum-web'] // /project-<name>
+const PROJECTS = ['the-vault', 'kiero', 'cerec-depot']                 // /projects/<name>
+
+// ---------- helpers ----------
+const amp = s => s.replace(/&(?!#?\w+;)/g, '&amp;')
+const attr = s => amp(s.replace(/<[^>]+>/g, '')).replace(/"/g, '&quot;')
+const isVideo = s => s.endsWith('.mp4')
+
+// In styles.css, "@[a|b|c|d]" means phone | tablet (810+) | desktop (1280+) | large (1920+).
+const BP = ['', '(min-width:810px)', '(min-width:1280px)', '(min-width:1920px)']
+const expandCss = css => css.replace(/([^{}]+)\{([^{}]*@\[[^{}]*)\}/g, (_, sel, body) => {
+  const decls = body.split(';').map(d => d.trim()).filter(Boolean)
+  const pick = (d, i) => d.replace(/@\[([^\]]*)\]/g, (_, v) => v.split('|')[i].trim())
+  let out = `${sel}{${decls.map(d => pick(d, 0)).join(';')}}`
+  for (let i = 1; i < 4; i++) {
+    const changed = decls.filter(d => pick(d, i) !== pick(d, i - 1)).map(d => pick(d, i))
+    if (changed.length) out += `\n@media ${BP[i]}{${sel.trim()}{${changed.join(';')}}}`
+  }
+  return out
+})
+
+function webpWidth(file) {
+  const b = read(file), kind = b.toString('latin1', 12, 16)
+  if (kind === 'VP8X') return 1 + b.readUIntLE(24, 3)
+  if (kind === 'VP8L') return 1 + (b.readUInt16LE(21) & 0x3fff)
+  return b.readUInt16LE(26) & 0x3fff
+}
+
+// "photo.m.webp" next to "photo.webp" is an optional smaller copy for phones.
+function img(root, src, { alt = '', sizes = '100vw', eager = false, cls = '' } = {}) {
+  const small = src.replace(/\.webp$/, '.m.webp')
+  const set = small !== src && existsSync(SRC + small)
+    ? ` srcset="${root}${small} ${webpWidth(SRC + small)}w, ${root}${src} ${webpWidth(SRC + src)}w" sizes="${sizes}"` : ''
+  return `<img${cls && ` class="${cls}"`} src="${root}${src}"${set} alt="${attr(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`
+}
+const video = (root, src, { alt = '', cls = '' } = {}) =>
+  `<video${cls && ` class="${cls}"`} data-src="${root}${src}" poster="${root}${src.replace('.mp4', '.poster.jpg')}" muted loop playsinline preload="none" ${alt ? `aria-label="${attr(alt)}"` : 'aria-hidden="true"'}></video>`
+const media = (root, src, opt = {}) => (isVideo(src) ? video : img)(root, src, opt)
+const ratios = r => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}"`
+
+const maskLines = lines => lines.map(t => `<span class="mask"><span>${amp(t)}</span></span>`).join('')
+const arrowUpRight = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>'
+const chevron = '<svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 5l7 7-7 7"/></svg>'
+
+// ---------- shared sections ----------
+const NAV = [['Home', '', 'home'], ['Work', 'work', 'work'], ['About', 'about', 'about'], ['Contact', 'contact', 'contact']]
+const link = (root, href) => root + href || './'
+
+const nav = (root, page) => `
+<header class="nav" id="top">
+  <a class="logo" href="${link(root, '')}" aria-label="Home"><img src="${root}media/logo.svg" alt="" width="56" height="40"></a>
+  <button class="dots" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><i></i></button>
+  <a class="nav-cta" href="${root}contact"><span>Get in touch</span></a>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <nav aria-label="Main">${NAV.map(([t, h, id]) => `
+    <a href="${link(root, h)}"${id === page ? ' aria-current="page"' : ''}><span>${t}${id === page ? '<sup aria-hidden="true">(1)</sup>' : ''}</span></a>`).join('')}
+  </nav>
+  <p class="menu-foot"><span>${site.copyright}</span><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
+</div>`
+
+const cta = root => `
+<section class="cta">
+  <p>Think I’d fit your project?</p>
+  <h2>${maskLines(['Get in touch!'])}</h2>
+  <a class="pill" href="${root}contact"><span>Let's chat!</span></a>
+</section>`
+
+const footer = () => {
+  const set = `<span>${site.marquee.map(amp).join(' • ')} • </span>`
+  return `
+<footer class="footer">
+  <div class="marquee big" aria-hidden="true"><div class="track">${set.repeat(4)}</div></div>
+  <div class="foot">
+    <p>${site.copyright}</p>
+    <a class="ul" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn${arrowUpRight}</a>
+    <a class="ul" href="#top" data-top>Go back to top</a>
+  </div>
+</footer>`
+}
+
+const logos = root => {
+  const set = [1, 2, 3, 4, 5, 6, 7].map(i => `<div class="logo-${i}"><img src="${root}media/logos/logo-${i}.webp" alt="" loading="lazy"></div>`).join('')
+  return `
+<section class="logos" aria-hidden="true"><div class="track">${set.repeat(4)}</div></section>`
+}
+
+const card = (root, c) => `
+<a class="card" href="${root}${c.href}">
+  <div class="card-img">${media(root, c.img, { sizes: '(min-width:810px) 50vw, 100vw' })}</div>
+  <div class="card-text"><div><h3>${amp(c.title)}</h3><p>${amp(c.tags)}</p></div><time>${c.year}</time></div>
+</a>`
+
+const experience = about => `
+<section class="split exp${about ? ' exp-about' : ''}">
+  <h2>${maskLines(['Experience'])}</h2>
+  <div class="exp-list">${site.experience.map(e => `
+    <article class="rv">
+      <h3>${amp(e.company)}</h3>
+      <div><p>${amp(about && e.roleAbout || e.role)}</p><time>${e.dates}</time></div>${about ? `
+      <p class="exp-text">${amp(e.text)}</p>` : ''}
+    </article>`).join('')}
+  </div>
+</section>`
+
+const zoom = (root, src, cls = '') => `
+<section class="zoom ${cls}"><div>${img(root, src)}</div></section>`
+
+// ---------- page shell ----------
+function page(file, { id, title = site.name, description = site.description, share = 'media/share/home.webp', body, notFound }) {
+  const root = file.includes('/') ? '../' : ''
+  const path = file.replace(/(index)?\.html$/, '')
+  const desc = attr(description), head = attr(title)
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${notFound ? `<script>document.write('<base href="' + (location.hostname.endsWith('github.io') ? '/portfolio/' : '/') + '">')</script>
+<meta name="robots" content="noindex">` : `<link rel="canonical" href="${site.url}/${path}">
+<meta property="og:url" content="${site.url}/${path}">`}
+<title>${head}</title>
+<meta name="description" content="${desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${head}">
+<meta property="og:description" content="${desc}">
+<meta property="og:image" content="${site.url}/${share}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="${root}media/favicon.png">
+<link rel="preload" href="${root}assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}assets/styles.css?v=${VERSION}">
+<script>document.documentElement.className = 'js'</script>
+<script src="${root}assets/lenis.min.js" defer></script>
+<script src="${root}assets/main.js?v=${VERSION}" defer></script>
+</head>
+<body class="page-${id}">
+<a class="skip" href="#main">Skip to content</a>${nav(root, id)}
+<main id="main">${body(root)}
+</main>${footer()}
+</body>
+</html>
+`
+  mkdirSync(dirname(OUT + file), { recursive: true })
+  writeFileSync(OUT + file, html)
+}
+
+// ---------- pages ----------
+const home = root => {
+  const h = site.home
+  return `
+<div class="preloader" aria-hidden="true" data-words="${attr(JSON.stringify(site.greetings))}"><p>${site.greetings[0]}</p><i></i></div>
+<section class="hero">
+  <h1 class="vh">${site.name}, UX/UI &amp; Brand Designer</h1>
+  <p class="hero-intro">${amp(h.intro)}</p>
+  <div class="hero-word" aria-hidden="true">${h.words.map((w, i) => `<span${i ? '' : ' class="on"'}>${w}</span>`).join('')}</div>
+  <p class="hero-role" aria-hidden="true">${h.role}</p>
+  <div class="hero-foot"><p>${h.left}</p><p>${amp(h.right)}</p></div>
+</section>
+<section class="hero-video">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</section>${logos(root)}
+<section class="latest">
+  <div class="latest-head"><h2>${maskLines(['Latest', 'projects'])}</h2><p>${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
+  <a class="project" href="${root}${p.href}">
+    <p class="project-n">(0${i + 1}) (Case Study)</p>
+    <div class="project-img">${media(root, p.media, { sizes: '(min-width:1920px) 920px, (min-width:1280px) 720px, 100vw' })}</div>
+    <div class="project-text"><div><p class="client">${amp(p.client)}</p><h3>${amp(p.title)}</h3><p>${amp(p.text)}</p></div>
+    <ul>${p.tags.map(t => `<li>${amp(t)}</li>`).join('')}</ul></div>
+  </a>`).join('')}
+</section>
+<section class="other"><a href="${root}work"><span>Other work</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
+}
+
+const work = root => `
+<section class="work-head"><p>${site.work.years}</p><h1>${maskLines(site.work.title)}</h1></section>
+<section class="cards">${site.work.cards.map(c => card(root, c)).join('')}
+</section>`
+
+const about = root => {
+  const a = site.about
+  return `
+<section class="about-head"><h1>${maskLines(a.title)}</h1></section>
+<section class="about-intro">
+  <div class="portrait">${img(root, 'media/about/portrait.webp', { alt: 'Portrait of Rob Rodriguez', eager: true })}</div>
+  <p class="lead rv">${amp(a.lead)}</p>
+  <p class="rv">${amp(a.text)}</p>
+</section>${logos(root)}
+<section class="expertise">
+  <h2>${maskLines(['My', 'expertise'])}</h2>
+  <div class="exp-cards">${a.expertise.map((e, i) => `
+    <article class="rv"><p>(${i + 1})</p><h3>${amp(e.title)}</h3>${e.short
+      ? `<p class="not-sm">${amp(e.text)}</p><p class="sm-only">${amp(e.short)}</p>` : `<p>${amp(e.text)}</p>`}</article>`).join('')}
+  </div>
+</section>
+<section class="split tools"><h2>Favourite<br>tools</h2><ul>${a.tools.map(t => `<li><img src="${root}media/tools/${t.toLowerCase().replace(' ', '-')}.webp" alt="${t}" loading="lazy"></li>`).join('')}</ul></section>
+<section class="split playlist"><h2>My<br>playlist</h2><iframe src="${amp(a.playlist)}" title="Rob's Spotify playlist" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
+<section class="split motivation"><h2>Motivation</h2><div>${a.motivation.map(t => `<p class="rv">${amp(t)}</p>`).join('')}</div></section>${zoom(root, 'media/about/web-layouts.webp', 'zoom-web')}${experience(true)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
+}
+
+const contact = root => {
+  const c = site.contact
+  return `
+<section class="contact">
+  <div class="contact-form">
+    <h1>${c.title}</h1><p>${amp(c.text)}</p><h2>${c.formTitle}</h2>
+    <form action="${site.formEndpoint}" method="post">
+      <input name="name" type="text" placeholder="Name" aria-label="Name" autocomplete="name" required>
+      <input name="email" type="email" placeholder="E-Mail" aria-label="E-mail" autocomplete="email" required>
+      <textarea name="message" placeholder="Message" aria-label="Message" required></textarea>
+      <button type="submit">Send email</button>
+      <p class="form-note" role="status"></p>
+    </form>
+  </div>
+  <div class="contact-img">${img(root, 'media/contact/say-hello.webp', { cls: 'not-sm', eager: true })}${img(root, 'media/contact/say-hello-mobile.webp', { cls: 'sm-only' })}</div>
+</section>
+<section class="info">
+  <div><h2>Follow me</h2><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div>
+  <div><h2>Current location</h2><p>${site.location}</p></div>${site.email ? `
+  <div><h2>Email me</h2><p class="email">${site.email}</p></div>` : ''}
+</section>`
+}
+
+// ---------- case studies ----------
+const more = (root, list) => `
+<section class="more">
+  <div class="marquee works" aria-hidden="true"><div class="track">${'<span>More Works</span><span class="dim">More Works</span>'.repeat(8)}</div></div>
+  <h2 class="vh">More works</h2>
+  <div class="cards">${list.map(c => card(root, c)).join('')}</div>
+</section>`
+
+const SIZES = { inset: '(min-width:1920px) 1440px, (min-width:1280px) 1080px, 100vw', half: '(min-width:810px) 50vw, 100vw' }
+const figure = (root, m, size) => `<figure class="rv"${m.id ? ` id="${m.id}"` : ''}><div class="frame" ${ratios(m.ratio)}>${media(root, m.src, { alt: m.caption, sizes: SIZES[size] })}</div>${m.caption ? `<figcaption>${amp(m.caption)}</figcaption>` : ''}</figure>`
+// Links and images inside text are written from the site root, e.g. "./project-megaverse-web"
+const rich = (root, s) => amp(s).replace(/(src|href)="(?:\.\/)?(?=project|media)/g, `$1="${root}`)
+
+const BLOCKS = {
+  rule: () => '<hr class="b-rule">',
+  heading: b => `<section class="b-heading"><h2>${maskLines([b.text])}</h2></section>`,
+  text: (b, root) => `<section class="b-text${b.label ? ' has-label' : b.body[0].startsWith('<h3') ? ' sub' : ''}">${b.label ? `<h3 class="label">${amp(b.label)}</h3>` : ''}<div class="prose rv">${b.body.map(p => rich(root, p)).join('')}</div></section>`,
+  media: (b, root) => `<section class="b-media ${b.size}${b.caption ? ' cap' : ''}">${figure(root, b, b.size)}</section>`,
+  pair: (b, root) => `<section class="b-media pair">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
+  stagger: (b, root) => `<section class="b-media stagger cap">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
+  personas: (b, root) => `<section class="b-media personas cap">${b.items.map(m => figure(root, m, 'inset')).join('')}</section>`,
+  stats: (b, root) => `<section class="b-stats">${b.items.map(s => `<div class="rv"><img src="${root}${s.icon}" alt="" loading="lazy"><p>${amp(s.text)}</p></div>`).join('')}</section>`,
+  carousel: (b, root) => `<section class="b-media carousel cap" aria-roledescription="carousel" aria-label="${attr(b.caption)}">
+  <div class="slides" tabindex="0">${b.items.map((s, i) => `<div class="slide">${img(root, s, { alt: `${b.caption}, ${i + 1} of ${b.items.length}`, sizes: '(min-width:1280px) 823px, 100vw' })}</div>`).join('')}</div>
+  <div class="slide-ui"><button type="button" class="prev" aria-label="Previous">${chevron}</button><div class="slide-dots">${b.items.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}"></button>`).join('')}</div><button type="button" class="next" aria-label="Next">${chevron}</button></div>
+  <p class="caption">${amp(b.caption)}</p></section>`,
+}
+
+const caseStudy = (d, kind) => root => `
+<article class="case ${kind}">
+<section class="case-head">
+  <div><h1>${amp(d.title)}</h1><p>${rich(root, d.intro)}</p></div>
+  <dl>${d.meta.map(([k, v, href]) => `<div><dt>${amp(k)}</dt><dd>${href ? `<a class="ul" href="${amp(href)}" target="_blank" rel="noopener">${v}${arrowUpRight}</a>` : amp(v)}</dd></div>`).join('')}</dl>
+</section>
+<section class="case-hero"><div class="frame" ${ratios(d.hero.ratio)}>${media(root, d.hero.src, { alt: `${d.title} project cover`, eager: true })}</div></section>${d.summary ? `
+<section class="summary">
+  <h2>Quick summary</h2>
+  <div class="s-resp"><h3>Key responsibilities</h3><ul>${d.summary.responsibilities.map(r => `<li>${amp(r)}</li>`).join('')}</ul></div>
+  <div class="s-dur"><h3>Duration</h3><p>${d.summary.duration}</p></div>
+  <div class="s-role"><h3>Role</h3>${d.summary.role.map(r => `<p>${amp(r)}</p>`).join('')}</div>
+  <div class="s-team"><h3>Team</h3><ul>${d.summary.team.map(t => t.split('|')).map(([n, r]) => `<li><span>${n.replace(/\s*x/, ' x')}</span>${amp(r)}</li>`).join('')}</ul></div>
+</section>` : ''}
+${d.blocks.map(b => BLOCKS[b.type](b, root)).join('\n')}${more(root, d.more)}
+</article>`
+
+const missing = () => `
+<section class="missing"><h1>Page not found</h1><a class="pill" href="./"><span>Go home</span></a></section>`
+
+// ---------- write everything ----------
+rmSync(OUT, { recursive: true, force: true })
+for (const dir of ['media', 'assets']) cpSync(SRC + dir, OUT + dir, { recursive: true })
+const css = expandCss(read(SRC + 'styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')).replace(/\n\s*\n+/g, '\n')
+const js = read(SRC + 'main.js', 'utf8')
+writeFileSync(OUT + 'assets/styles.css', css)
+writeFileSync(OUT + 'assets/main.js', js)
+const VERSION = createHash('sha1').update(css + js).digest('hex').slice(0, 8)
+
+page('index.html', { id: 'home', body: home })
+page('work.html', { id: 'work', body: work })
+page('about.html', { id: 'about', body: about })
+page('contact.html', { id: 'contact', body: contact })
+const share = n => ['webp', 'jpg'].map(x => `media/share/${n}.${x}`).find(f => existsSync(SRC + f))
+for (const n of CASES) page(`project-${n}.html`, { id: 'case', body: caseStudy(json(n), 'case-long'), share: share(n) })
+for (const n of PROJECTS) page(`projects/${n}.html`, { id: 'case', body: caseStudy(json(n), 'case-short') })
+page('404.html', { id: 'missing', title: `Page not found | ${site.name}`, body: missing, notFound: true })
+
+const urls = ['', 'work', 'about', 'contact', ...CASES.map(n => `project-${n}`), ...PROJECTS.map(n => `projects/${n}`)]
+writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `<url><loc>${site.url}/${u}</loc></url>`).join('\n')}
+</urlset>
+`)
+writeFileSync(OUT + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`)
+writeFileSync(OUT + '.nojekyll', '')
+if (existsSync('CNAME')) cpSync('CNAME', OUT + 'CNAME') // the custom domain, added when the site goes live
+console.log(`Built ${urls.length + 1} pages into ${OUT}`)

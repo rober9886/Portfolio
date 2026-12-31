@@ -1,0 +1,454 @@
+{
+  "title": "TENENBAUM Law Firm",
+  "intro": "I led the interaction, UI &amp; visual design process of creating a new website for Tenenbaum &amp; Solomon, a leading Canadian law firm specializing in Family Law, Corporate Law, &amp; Real Estate Law. A project focused on enhancing the user experience and increasing customer engagement and conversions through their site.",
+  "meta": [
+    [
+      "Client",
+      "TENENBAUM &amp; S."
+    ],
+    [
+      "Year",
+      "2023"
+    ],
+    [
+      "Category",
+      "UX/UI, WEB DESIGN"
+    ],
+    [
+      "LIVE PROJECT",
+      "link",
+      "https://bit.ly/3JboceR"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "rule"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Transforming an outdated blog page into a corporate website</h3>",
+        "<p>Tenenbaum &amp; Solomon, a Canadian Law firm wanted to increase customer engagement and conversions through their website. However their platform seemed more like an outdated blog page than a corporate website, and it had issues related to navigation, usability, UX writing, and the site responsiveness across mobile devices.</p>"
+      ],
+      "label": "THE PROBLEM"
+    },
+    {
+      "type": "stagger",
+      "items": [
+        {
+          "src": "media/tenenbaum-web/01-home-page-of-the-original-website.webp",
+          "ratio": [
+            "280/306",
+            "462/505",
+            "480/524",
+            "640/698"
+          ],
+          "caption": "Home page of the original website"
+        },
+        {
+          "src": "media/tenenbaum-web/02-part-of-a-form-page-of.webp",
+          "ratio": [
+            "258/282",
+            "462/505",
+            "480/524",
+            "640/698"
+          ],
+          "caption": "Part of a form page of the original website"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>The outdated UI elements across all the pages of the original site were sometimes confusing for users and left the company behind the competition in terms of visual identity and user engagement.</p><p>The SEO metrics we gathered from the website shown that only 20% of users ended up contacting the company for an appointment. We identified 4 major challenges that we would have to overcome to create a successful product:</p>",
+        "<div class=\"points\"><p>/ Working with a company that had no branding, only a logo.</p><p>/ Strategically plan the visual flow to tell the right story to our audience.</p><p>/ Creating versatile page layouts to support large amounts of informative content.</p><p>/ Optimizing 3 cluttered and visually overwhelming form application pages.</p></div>"
+      ],
+      "label": "CHALLENGES"
+    },
+    {
+      "type": "text",
+      "label": "DESIGN PROCESS",
+      "body": [
+        "<img src=\"media/tenenbaum-web/03.webp\" alt=\"Research, Discover, Prototype, Build\" class=\"steps\" width=\"650\" height=\"62\">",
+        "<p>We followed a design process based on the Design Thinking framework to help us identify areas for improvement and innovation, develop a clear design strategy, and validate design decisions.</p><p>As a first step, we rounded up some key questions to help list out our initial assumptions about our users and the product:</p>",
+        "<div class=\"points\"><p>1 - What is the <b>target audience</b> that the company is trying to reach?</p><p>2 - What is the <b>main goal of a user</b> looking for legal aid?</p><p>3 - What are some examples of <b>successful competitors</b> in the industry?</p><p>4 - How can we improve the website to be <b>accessible and easy to use</b>?</p></div>"
+      ]
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "Research"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>The research phase included user interviews and user testing sessions, these were conducted by the designated UX Researcher, while I made the competitive analysis and a usability audit of the original website. Ultimately we had a meeting with the stakeholders to present the insights gathered from the research.</p>"
+      ],
+      "label": "INSIGHTS"
+    },
+    {
+      "type": "stats",
+      "items": [
+        {
+          "icon": "media/tenenbaum-web/icon-1.png",
+          "text": "65% of participants claimed they had mainly <b>used their smartphones</b> when looking for the best attorneys in their areas"
+        },
+        {
+          "icon": "media/tenenbaum-web/icon-2.png",
+          "text": "80% of participants stated that they preferred <b>scheduling an appointment over a phone</b> call instead of an online form"
+        },
+        {
+          "icon": "media/tenenbaum-web/icon-3.png",
+          "text": "Participants stated to had searched for law firms <b>only when concerned</b> that they had a legal issue to resolve"
+        },
+        {
+          "icon": "media/tenenbaum-web/icon-4.png",
+          "text": "Most participants stated to look for law firms <b>through online search</b>, instead of going to a legal directory"
+        },
+        {
+          "icon": "media/tenenbaum-web/icon-5.png",
+          "text": "<b>Reputation, expertise, and testimonials</b> were the main factors considered by participants when deciding between law firms"
+        },
+        {
+          "icon": "media/tenenbaum-web/icon-6.png",
+          "text": "20% of participants <b>used the search bar</b> on the website to look for their specific legal needs instead of using the navigation links"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Understanding our end users</h3>",
+        "<p>Through a goal-directed process, we emphasized identifying the user's goals before starting our design process. We identified 2 primary personas with the results of the interviews and research, both essential to building an intuitive and efficient experience.</p>"
+      ],
+      "label": "personas"
+    },
+    {
+      "type": "personas",
+      "items": [
+        {
+          "src": "media/tenenbaum-web/10-persona-for-a-user-interested-in.webp",
+          "ratio": [
+            "360/180",
+            "984/498",
+            "820/415",
+            "980/496"
+          ],
+          "caption": "Persona for a user interested in Real Estate Law services"
+        },
+        {
+          "src": "media/tenenbaum-web/11-persona-for-a-user-searching-for.webp",
+          "ratio": [
+            "360/180",
+            "984/498",
+            "820/415",
+            "980/496"
+          ],
+          "caption": "Persona for a user searching for a good Family Lawyer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>To identify potential areas for improvement, I conducted a competitive analysis of 10 relevant Law Firm websites before beginning the discovery and design phase. By analyzing the layout compositions of their designs and noting common features, I observed how competitors addressed user engagement and the industry trends for UI elements and visual aesthetics. By interacting with the websites, I also evaluated potential areas for improvement and feature changes.</p>"
+      ],
+      "label": "COMPETITIVE<br>ANALYSIS"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/12-screenshots-of-competitor-s-website-for.webp",
+      "ratio": [
+        "360/330",
+        "984/767",
+        "1390/971",
+        "1870/1219"
+      ],
+      "size": "wide",
+      "caption": "Screenshots of competitor's website for the analysis"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "DISCOVERY"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>I created 2 key user flows to understand how we could ensure a smooth navigation experience for our users. With this, I also aimed to identify the most important pages and UI elements to design first, and from here decide on the overall visual style of the website.</p>"
+      ],
+      "label": "KEY USERFLOWS"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/13-main-user-flows-in-the-company.webp",
+      "ratio": [
+        "360/159",
+        "984/410",
+        "1080/420",
+        "1440/600"
+      ],
+      "size": "inset",
+      "caption": "Main user flows in the company's website"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Fixing a confusing navigation</h3>",
+        "<p>The usability audit conducted on the website resulted in many navigation issues like a confusing navbar with problems in the dropdown interactions, a search bar that showed random results, and many broken links across the site. To resolve these problems I made the following decisions:</p>",
+        "<div class=\"points\"><p>/ Use the “About” tab for reputation, confidentiality, and billing policies</p><p>/ Leave the “Our practice” tab only for the main services given by the company</p><p>/ Reorganize the articles section by categories and take out all broken links</p></div>"
+      ],
+      "label": "Sitemap"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/14-new-organization-of-the-sitemap.webp",
+      "ratio": [
+        "360/211",
+        "984/580",
+        "1080/640",
+        "1440/820"
+      ],
+      "size": "inset",
+      "caption": "New organization of the sitemap"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Two different types of lawyers</h3>",
+        "<p>The competitive analysis resulted in valuable insights regarding the visual &amp; brand styles favored by different agencies. We made a wider analysis with renowned Law Firms across Canada and the northern part of the USA, and concluded that Law Firms could be divided into two categories when it comes to brand perception: \"Approachable and reliable\" or \"Sober and sophisticated\". After having the discovery session with the client and stakeholders we confirmed that they were interested in a friendlier approach, not a pretentious one.</p>"
+      ],
+      "label": "Moodboard"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/15-moodboard-selection-for-the-website.webp",
+      "ratio": [
+        "360/156",
+        "984/427",
+        "1390/604",
+        "1870/812"
+      ],
+      "size": "wide",
+      "caption": "Moodboard selection for the website"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "design"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>I explored on different wireframe compositions to determine the most effective layout and the necessary functionality, sections, and core UI elements, such as the search bar positioning and design, service cards, product values, and testimonials. After several iterations of the wireframes based on valuable feedback from the stakeholders and the client, we rounded up a solid solution to be used for further visual explorations.</p>"
+      ],
+      "label": "WIREFRAMES"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/16-wireframe-exploration-for-the-home-page.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Wireframe exploration for the home page"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>I developed a high-fidelity (hi-fi) mockup for the home page by adding the content provided by the copywriter, photos, colors, and typography.</p><p>During this stage, I went through various options for color combinations and the best ways to showcase the content. The exploration was limited by several specific requests made by the client but I managed to find a balance between business objectives, user goals, project requirements, and the client's input. I refined some graphics, spacing, and UI layout to improve usability and aesthetics.</p>"
+      ],
+      "label": "HI-FI MOCKUP"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/17-visual-exploration-for-the-homepage-hi.webp",
+      "ratio": [
+        "360/177",
+        "984/484",
+        "1390/684",
+        "1870/920"
+      ],
+      "size": "wide",
+      "caption": "Visual exploration for the homepage hi-fi mockup"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/18-final-high-fidelity-mockup-of-the.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Final high-fidelity mockup of the home page"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>At this point I started working on a style guide to achieve a consistent and cohesive style for the website. I started with the basic elements and added new components along the way, this was also an important step towards creating a strong foundation for the final design system guidelines.</p>",
+        "<h3>Typography</h3>",
+        "<p>Inter is a geometric sans-serif typeface with a fairly high x-height, making it suitable for both headings and body text to improve readability. This font family also helps to state a clean and minimal feeling without compromising legibility, since it was designed for computer screens and has an outstanding performance.</p>",
+        "<h3>Colors</h3>",
+        "<p>The high contrast between blue and the dark neutral as base colors, and yellow as an accent color ensures a correct visual performance and hierarchy for the UI elements in the website. During the exploration, we tried other compositions using red and green, both colors with positive connotations in the law industry, but we ultimately decided to choose blue since it had a perfect synergy with the company's logo and the friendly, yet professional approach.</p>",
+        "<h3>Iconography</h3>",
+        "<p>The original website had many inconsistencies regarding icons and graphic elements, therefore we clearly defined the different icon styles and purposes for any future iteration of the website.</p>"
+      ],
+      "label": "Style guide"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/19-style-guide-for-designing-the-website.webp",
+      "ratio": [
+        "360/317",
+        "984/792",
+        "1080/850",
+        "1440/1160"
+      ],
+      "size": "inset",
+      "caption": "Style guide for designing the website's pages"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "PROTOTYPE"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>The website had a total of 47 pages, therefore we decided to create different templates based on the homepage design for each category group, to ensure consistency and streamline the workflow of our software engineer with the Elementor CMS. The most important pages on the website were:</p>",
+        "<h3>Main Services</h3>",
+        "<p>These pages hold the most important information regarding the main services (Family Law, Corporate Law, Real Estate, Civil Litigation). They are core to the business goals because the content in them is pointed towards achieving conversions, therefore we created a versatile layout, mixing images with large text blocks that were necessary for SEO optimization purposes.</p>"
+      ],
+      "label": "INTERFACE"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/20-final-hi-fi-mockup-of-one.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Final hi-fi mockup of one of the main service pages"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Articles Landing Page</h3>",
+        "<p>The Articles Landing Page needed a layout different from the hone on the homepage, because of this I went through the whole wireframing process again for this specific page. Finally, I decided to use a blog design layout to make it more intuitive and easy to use for the users interested in the company's articles. The articles were grouped by category and then divided into a second hierarchy level based on relevance.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/21-final-hi-fi-mockup-of-the.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Final hi-fi mockup of the articles landing page"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Form Pages</h3>",
+        "<p>Form pages were a necessary step for all user after they became clients, giving them the option to fill out the information for their case easily from their home. However, the original forms were so poorly organized that they resulted in a pain point for many users. We made a new form layout based on the new website's grid and paid careful attention to the spacing and responsiveness, so the forms were easy to use across any device.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/22-final-hi-fi-mockup-of-one.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Final hi-fi mockup of one of the form pages"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Final Product</h3>",
+        "<p>I used Figma to create an interactive hi-fi prototype, which represents the product closest to the final design in terms of UI components, colors, layouts, and functionalities. This prototype was important for showcasing the results to the stakeholders and the client and giving a visual example of the website's functionality to our software engineer.</p>"
+      ],
+      "label": "Prototype"
+    },
+    {
+      "type": "media",
+      "src": "media/tenenbaum-web/23-interactive-prototype-of-one-of-the.mp4",
+      "ratio": [
+        "360/203",
+        "984/556",
+        "1390/785",
+        "1870/1057"
+      ],
+      "size": "wide",
+      "caption": "Interactive prototype of one of the key user flows"
+    }
+  ],
+  "hero": {
+    "src": "media/tenenbaum-web/hero.webp",
+    "ratio": [
+      "360/420",
+      "984/638",
+      "1390/658",
+      "1870/835"
+    ]
+  },
+  "summary": {
+    "responsibilities": [
+      "Collaborating closely with the Project Manager, UX Designer, and SEO Specialist to execute the end-to-end design process.",
+      "Defining key user flows, a new sitemap, mood boards / creating wireframes, mockups, and prototypes.",
+      "Supporting software engineer and the QA through the build and testing process."
+    ],
+    "duration": "Sep. 2023 - Dec. 2023",
+    "role": [
+      "UX/UI Designer",
+      "Interaction Designer",
+      "Visual Designer"
+    ],
+    "team": [
+      "1 x|Project Manager",
+      "1 x|UX Researcher",
+      "1 x|UX/UI Designer (Me)",
+      "1 x|SEO Specialist",
+      "1 x|Copywriter",
+      "1 x|Software Engineer"
+    ]
+  },
+  "more": [
+    {
+      "href": "projects/cerec-depot",
+      "title": "CEREC DEPOT",
+      "tags": "Branding, Web Design",
+      "year": "2022",
+      "img": "media/cerec-depot/04.webp"
+    },
+    {
+      "href": "project-megaverse-web",
+      "title": "MEGAVERSE CRM",
+      "tags": "UI, Web Design",
+      "year": "2024",
+      "img": "media/megaverse-web/hero.webp"
+    }
+  ]
+}

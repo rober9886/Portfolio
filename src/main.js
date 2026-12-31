@@ -1,0 +1,126 @@
+(() => {
+  const $ = (s, el = document) => el.querySelector(s)
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)]
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+  // Smooth wheel scrolling
+  const lenis = !calm && window.Lenis ? new Lenis({ autoRaf: true }) : null
+  $('[data-top]').addEventListener('click', e => {
+    e.preventDefault()
+    lenis ? lenis.scrollTo(0) : scrollTo(0, 0)
+  })
+
+  // Navigation hides on the way down and returns on the way up
+  const nav = $('.nav')
+  let last = scrollY
+  addEventListener('scroll', () => {
+    if (Math.abs(scrollY - last) < 6) return
+    nav.classList.toggle('hide', scrollY > last && scrollY > 120)
+    last = scrollY
+  }, { passive: true })
+  nav.addEventListener('focusin', () => nav.classList.remove('hide'))
+
+  // Menu
+  const menu = $('.menu'), dots = $('.dots')
+  const behind = [nav, $('main'), $('.footer')]
+  const setMenu = open => {
+    if (open) menu.hidden = false
+    menu.offsetWidth // register the start state so the transition runs
+    menu.classList.toggle('open', open)
+    dots.setAttribute('aria-expanded', open)
+    behind.forEach(el => { el.inert = open })
+    document.documentElement.style.overflow = open ? 'hidden' : ''
+    open ? lenis?.stop() : lenis?.start()
+    if (open) return $('.menu-close').focus({ preventScroll: true })
+    dots.focus({ preventScroll: true })
+    setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true }, 350)
+  }
+  const closeMenu = () => { if (menu.classList.contains('open')) setMenu(false) }
+  dots.addEventListener('click', () => setMenu(true))
+  $('.menu-close').addEventListener('click', closeMenu)
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu() })
+  addEventListener('pageshow', e => { if (e.persisted) closeMenu() })
+
+  // Reveals: play when entering the screen, reset once the block is back below it
+  const reveal = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting, boundingClientRect: r }) => {
+    if (isIntersecting) target.classList.add('in')
+    else if (r.top > 0) target.classList.remove('in')
+  }))
+  const startReveals = () => $$('.rv, .mask, .zoom > div').forEach(el => reveal.observe(el))
+
+  // Videos load and play only while visible
+  const videos = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
+    if (!isIntersecting) return v.pause()
+    if (!v.src) v.src = v.dataset.src
+    if (calm) v.controls = true
+    else v.play().catch(() => {})
+  }), { rootMargin: '200px' })
+  $$('video').forEach(v => videos.observe(v))
+
+  // Home greeting
+  const loader = $('.preloader')
+  if (loader && !calm) {
+    const greetings = JSON.parse(loader.dataset.words), p = $('p', loader)
+    lenis?.stop()
+    greetings.slice(1).forEach((w, i) => setTimeout(() => { p.textContent = w }, 2300 + i * 200))
+    setTimeout(() => { loader.classList.add('done'); lenis?.start(); startReveals() }, 3800)
+    setTimeout(() => loader.remove(), 4900)
+  } else {
+    loader?.remove()
+    startReveals()
+  }
+
+  // Rotating word in the hero
+  const words = $$('.hero-word span')
+  if (words.length && !calm) {
+    let i = 0
+    setInterval(() => {
+      const from = words[i], to = words[i = (i + 1) % words.length]
+      words.forEach(w => { if (w !== from) w.className = '' })
+      to.offsetWidth
+      from.className = 'move out'
+      to.className = 'move on'
+    }, 1350)
+  }
+
+  // Image carousels
+  $$('.carousel').forEach(c => {
+    const track = $('.slides', c), slides = $$('.slide', c), marks = $$('.slide-dots button', c)
+    let at = 0
+    const step = () => slides[1].offsetLeft - slides[0].offsetLeft
+    const go = i => track.scrollTo({ left: step() * i, behavior: calm ? 'auto' : 'smooth' })
+    const sync = () => {
+      at = Math.round(track.scrollLeft / step())
+      $('.prev', c).disabled = at === 0
+      $('.next', c).disabled = at === slides.length - 1
+      marks.forEach((m, i) => i === at ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'))
+    }
+    marks.forEach((m, i) => m.addEventListener('click', () => go(i)))
+    $('.prev', c).addEventListener('click', () => go(at - 1))
+    $('.next', c).addEventListener('click', () => go(at + 1))
+    track.addEventListener('scroll', sync, { passive: true })
+    sync()
+  })
+
+  // Contact form
+  const form = $('.contact form')
+  form?.addEventListener('submit', async e => {
+    e.preventDefault()
+    const note = $('.form-note', form), button = $('button', form)
+    button.disabled = true
+    note.textContent = 'Sending…'
+    try {
+      const r = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      })
+      if (!r.ok) throw new Error(r.status)
+      form.reset()
+      note.textContent = 'Thank you! Your message was sent.'
+    } catch {
+      note.textContent = 'Something went wrong. Please try again, or reach me on LinkedIn.'
+    }
+    button.disabled = false
+  })
+})()

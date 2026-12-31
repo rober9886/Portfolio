@@ -1,0 +1,387 @@
+{
+  "title": "megaverse Crm",
+  "intro": "This is a detailed case study about the creative process towards developing a new brand identity for Megaverse Valet, a SaaS Startup in Canada that wanted to reintroduce itself to the industry to accurately reflect the company’s updated scale and value proposition. To see the final solution directly use <a href=\"./project-megaverse-branding#before-after\">this link</a>.",
+  "meta": [
+    [
+      "Client",
+      "Megaverse"
+    ],
+    [
+      "Year",
+      "2024"
+    ],
+    [
+      "Category",
+      "Brand Identity, Logo"
+    ],
+    [
+      "industry",
+      "Startup, saas"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "DISCOVERY"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>We started the project by giving the Megaverse team a worksheet with short-answer questions and clickable multiple-choice options. It’s an efficient way to get to know the brand, and the exercises help the client give language to aspects of their business they might not have articulated before. The answers serve as a creative brief we can refer back to during the brand creation process. </p>"
+      ],
+      "label": "DESIGN BRIEF"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/01-design-brief-to-support-the-discovery.webp",
+      "ratio": [
+        "360/297",
+        "984/646",
+        "1390/780",
+        "1870/987"
+      ],
+      "size": "wide",
+      "caption": "Design Brief to support the discovery and design process"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>After a follow-up session with the client and stakeholders, we rounded up the requirements and goals for the creation of a new logo and brand strategy: we needed a symbol that could communicate the friendly and empowering nature of the company while being scalable and abstract enough to support the current and future expansion processes.</p>"
+      ]
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "DESIGN"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Exploring Many Paths…</h3>",
+        "<p>There was a lot of process and critique time with the Megaverse logo. Capturing the correct mood and feel for a startup dedicated to helping other businesses on their way to success requires a lot of insight.</p><p>The ideation and brainstorming began with mind mapping and quick sketches. I went through a lot of different concepts alongside our junior designer, going from the universe concept to monograms, workflow management, and a couple of other crazy ideas. Finally, we had 6 solid options with shapes and reference-only colors, to decide the final concept to work with and turn into a fully functional logo.</p>"
+      ],
+      "label": "Concepts"
+    },
+    {
+      "type": "carousel",
+      "items": [
+        "media/megaverse-branding/02.webp",
+        "media/megaverse-branding/03.webp",
+        "media/megaverse-branding/04.webp",
+        "media/megaverse-branding/05.webp",
+        "media/megaverse-branding/06.webp",
+        "media/megaverse-branding/07.webp"
+      ],
+      "caption": "Initial exploration of concepts for the logo design"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>From the initial concepts, our team wanted to keep working with V.1, while the client chose V.3 because the initial letter idea was easily scalable and very versatile. We decided to keep working and come up with a new, stronger concept that could mix both version.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/08-mixing-different-concepts-to-create-a.webp",
+      "ratio": [
+        "360/159",
+        "984/410",
+        "1080/478",
+        "1440/600"
+      ],
+      "size": "inset",
+      "caption": "Mixing different concepts to create a new one"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>With the final concept, we achieve the goal of representing the friendly and supportive nature of the company through the use of round shapes, which are proven to send a positive emotional message of commitment, protection, and flow.</p><p>Using a subtle perspective and extruding the letter we communicate a sense of power and success, we are a bold brand and we are here to help you grow and achieve your full potential.</p><p>The singularity and memorability aspects are ensured with a customized, designed-from-scratch letter M and the planetary ring add-on to provide a deeper connection with the company's name: Mega-verse.</p>"
+      ],
+      "label": "FINAL<br>COncept"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Done with the creative process. Start with the design work.</h3>",
+        "<p>Having a clearly defined logo concept it was time to dwell into the polishing process of the symbol until we could determine that the isotype was optimal and fully functional for both physical and digital spaces, and all the applications needed.</p><p>The overall shape of the symbol was nearly perfect, only small edits regarding the round corners' radius were needed. However, the ring seemed a little stiff in the design. Was only one ring enough? What if we could rotate it to merge seamlessly with the extruded letter's perspective? </p>"
+      ],
+      "label": "REFINEMENT"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/09-exploring-on-different-variations-of-the.webp",
+      "ratio": [
+        "360/159",
+        "984/410",
+        "1080/478",
+        "1440/600"
+      ],
+      "size": "inset",
+      "caption": "Exploring on different variations of the ring element"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>We had a better composition with V.7.3, the resulting increased white space was an improvement regarding the logo's performance in small sizes, and the sense of movement and flow added value to the new branding.</p><p>Next, we had to test the symbol's volume and boldness to discover the best value so it could work for both a large-scale street banner and a website favicon.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/10-testing-different-boldness-levels-for-the.webp",
+      "ratio": [
+        "360/159",
+        "984/410",
+        "1080/478",
+        "1440/600"
+      ],
+      "size": "inset",
+      "caption": "Testing different boldness levels for the logo"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>Since the symbol is based on an outlined element, testing the line's thickness is core to ensure an optimal performance, we explored thinner values but they took away much of the cool and impactful sense of the isotype, so we decided to only test bolder variations.</p><p>After careful consideration, we kept the original volume since it had just the right amount of balance between black &amp; white space. The bolder versions were good-looking but they started to have performance issues when displayed at 32px and we required optimal performance on as little as 16px. We decided it was not worth it to have multiple values of boldness for this reason.</p>"
+      ]
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>When all the necessary edits and iterations on the symbol design were done, it was time to start exploring different combinations of color and typography for the wordmark. We decided to look for a regular sans-serif typeface that could have good synergy with the isotype and avoid making any changes on it so the symbol could be the main point of focus.</p>"
+      ],
+      "label": "Color &amp;<br>Wordmark"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/11-exploration-for-the-color-and-typography.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Exploration for the color and typography to use"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>We tried a wide range of different color and gradient combinations and finally rounded all options to the 6 most according to the new brand strategy. The client wanted to use red because of the great impact it had but we suggested the blue-green gradient version as the way to go because of the positive connotation of these colors towards technology, empathy, and protection.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/12-final-logo-with-clearspace-and-typography.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Final logo with clearspace and typography selection"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>We chose Plus Jakarta Sans as the wordmark and brand primary typography. A modern geometric sans serif with almost monolinear contrast, pointy curves, and clean-cut forms. The x-height dimension is slightly taller to provide clear spaces, and it's also equipped with open counters and balanced spaces to preserve legibility at a large range of sizes.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/13-comparison-between-the-older-logo-and.webp",
+      "ratio": [
+        "360/159",
+        "984/410",
+        "1080/478",
+        "1440/600"
+      ],
+      "size": "inset",
+      "caption": "Comparison between the older logo and the redesign",
+      "id": "before-after"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "Visual Identity"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>From marketing platforms to internal products, Megaverse’s identity needed to work within a wide variety of different mediums found within their company’s marketing and product ecosystem. The visual identity consists of a fresh and vibrant color palette, simple typography, and a design language that allows the team to create with ease internal and external communicational products.</p>"
+      ],
+      "label": "Brand book"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/14.webp",
+      "ratio": [
+        "360/224",
+        "984/570",
+        "1390/865",
+        "1870/1164"
+      ],
+      "size": "wide"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/megaverse-branding/15.mp4",
+          "ratio": [
+            "360/385",
+            "480/483",
+            "683/624",
+            "923/951"
+          ]
+        },
+        {
+          "src": "media/megaverse-branding/16.webp",
+          "ratio": [
+            "360/385",
+            "480/483",
+            "683/624",
+            "923/951"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/17.webp",
+      "ratio": [
+        "360/162",
+        "984/394",
+        "1390/627",
+        "1870/864"
+      ],
+      "size": "wide"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/megaverse-branding/18.webp",
+          "ratio": [
+            "360/385",
+            "480/442",
+            "683/624",
+            "923/951"
+          ]
+        },
+        {
+          "src": "media/megaverse-branding/19.webp",
+          "ratio": [
+            "360/385",
+            "480/442",
+            "683/624",
+            "923/951"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/20.webp",
+      "ratio": [
+        "360/300",
+        "984/481",
+        "1390/848",
+        "1870/1180"
+      ],
+      "size": "wide"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-branding/21.webp",
+      "ratio": [
+        "360/281",
+        "984/570",
+        "1390/791",
+        "1870/1128"
+      ],
+      "size": "wide"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/megaverse-branding/22.webp",
+          "ratio": [
+            "360/385",
+            "480/531",
+            "683/624",
+            "923/951"
+          ]
+        },
+        {
+          "src": "media/megaverse-branding/23.webp",
+          "ratio": [
+            "360/385",
+            "480/531",
+            "683/624",
+            "923/951"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>Due to the length of this case study the whole process for creating a new landing page design for the Megaverse brand is showcased on a separate page. To continue reading about my work with the Megaverse company use <a href=\"./project-megaverse-web\">this link</a> or the card at the end of the page.</p>"
+      ],
+      "label": "Landing<br>Page"
+    }
+  ],
+  "hero": {
+    "src": "media/megaverse-branding/hero.mp4",
+    "ratio": [
+      "360/321",
+      "984/658",
+      "1390/658",
+      "1870/835"
+    ]
+  },
+  "summary": {
+    "responsibilities": [
+      "Leading the brand redesign process alongside the brand strategist.",
+      "Collaborating closely with the rest of the team to ensure our creative visions were brought to life.",
+      "Creating a new logo, branding guidelines, media assets for a marketing campaign and a new home / landing page design."
+    ],
+    "duration": "March 2024 - May 2024",
+    "role": [
+      "Brand Designer",
+      "Logo Designer",
+      "Graphic Designer"
+    ],
+    "team": [
+      "1 x|Project Manager",
+      "1 x|Brand Strategist",
+      "1 x|Brand Designer (Me)",
+      "1 x|Junior Designer",
+      "1 x|Ad Specialist"
+    ]
+  },
+  "more": [
+    {
+      "href": "project-megaverse-web",
+      "title": "MEGAVERSE CRM",
+      "tags": "UI, Web Design",
+      "year": "2024",
+      "img": "media/megaverse-web/hero.webp"
+    },
+    {
+      "href": "project-tenenbaum-web",
+      "title": "TENENBAUM &amp; S.",
+      "tags": "UX/UI, Web Design",
+      "year": "2023",
+      "img": "media/cards/tenenbaum.webp"
+    }
+  ]
+}

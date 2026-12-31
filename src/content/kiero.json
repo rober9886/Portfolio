@@ -1,0 +1,152 @@
+{
+  "title": "Kiero",
+  "intro": "Kiero Marketplace is one of the major online retail stores in Colombia, next to Mercado Libre &amp; Falabella. They offer a wide range of products and services, both from local and international suppliers.",
+  "meta": [
+    [
+      "Client",
+      "KIERO"
+    ],
+    [
+      "Year",
+      "2021"
+    ],
+    [
+      "Category",
+      "UX/UI Design"
+    ],
+    [
+      "Live Project",
+      "link",
+      "https://kiero.co"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "body": [
+        "<p>Kiero Marketplace needed a revamp in the overall UX/UI design. All of their competitors had intuitive and user-friendly platforms, whereas Kiero's online store lacked a significant number of functionalities, including a shopping cart.</p>"
+      ],
+      "label": "Research"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>For the redesign we maintained the visual style of the existing site, changing it would have been counter-productive since it had a strong presence in the Colombian market because of its low prices, offers, and customer support.</p>"
+      ],
+      "label": "Concept"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/kiero/01.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        },
+        {
+          "src": "media/kiero/02.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/kiero/03.webp",
+      "ratio": [
+        "360/360",
+        "984/600",
+        "1390/658",
+        "1870/910"
+      ],
+      "size": "wide"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>To improve the shopping experience we added a shopping cart, stock indicators, a section dedicated to offers and bundles, and a reviews section. We simplified the payment process and took away unnecessary steps. Finally, we made a design system and UI guidelines for future platform escalation.</p>"
+      ],
+      "label": "Design"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>I collaborated with the development team to support them with all UI and content assets. Afterwards I assisted in the usability testing and quality assurance audit.</p>"
+      ],
+      "label": "Development"
+    },
+    {
+      "type": "pair",
+      "items": [
+        {
+          "src": "media/kiero/04.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        },
+        {
+          "src": "media/kiero/05.webp",
+          "ratio": [
+            "360/360",
+            "480/400",
+            "683/658",
+            "905/895"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/kiero/06.webp",
+      "ratio": [
+        "360/360",
+        "984/600",
+        "1390/658",
+        "1870/910"
+      ],
+      "size": "wide"
+    }
+  ],
+  "hero": {
+    "src": "media/kiero/hero.webp",
+    "ratio": [
+      "360/450",
+      "984/600",
+      "1390/658",
+      "1870/835"
+    ]
+  },
+  "more": [
+    {
+      "href": "project-tenenbaum-web",
+      "title": "Tenenbaum &amp; S.",
+      "tags": "UX/UI, Web Design",
+      "year": "2023",
+      "img": "media/cards/tenenbaum.webp"
+    },
+    {
+      "href": "projects/the-vault",
+      "title": "The Vault",
+      "tags": "Branding, Digital",
+      "year": "2023",
+      "img": "media/cards/the-vault.webp"
+    }
+  ]
+}

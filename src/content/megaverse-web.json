@@ -1,0 +1,317 @@
+{
+  "title": "megaverse CRM",
+  "intro": "Megaverse, a SaaS Startup in Canada dedicated to providing management solutions for businesses through its CRM app, wanted to redesign its home page to reflect the company's new brand image. This is the second part of a large-scale brand redesign project. To see the first stage of the project use <a href=\"./project-megaverse-branding\">this link</a>.",
+  "meta": [
+    [
+      "Client",
+      "Megaverse"
+    ],
+    [
+      "Year",
+      "2024"
+    ],
+    [
+      "Category",
+      "WEB, Interface"
+    ],
+    [
+      "industry",
+      "Startup, saas"
+    ]
+  ],
+  "blocks": [
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "Research"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>As a first approach to creating a new design for the homepage of Megaverse's website, we evaluated the original site, this way we could have a clear view of its problems and how to improve them. For this, we decided to use a variation of the Heuristic Evaluation method by Nielsen Norman but focused on aesthetics, interactivity, and engagement, instead of usability. We took this approach instead of user research because of time constraints, and the fact that the project's goal was more directed towards marketing than user experience.</p>"
+      ],
+      "label": "Heuristic<br>Evaluation"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/01-heuristic-evaluation-done-by-the-ux.webp",
+      "ratio": [
+        "360/235",
+        "984/673",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Heuristic evaluation done by the UX designer"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>We gathered a group of 6 professionals for the evaluation, 3 of them working on the actual project (brand strategist, junior designer, and me), and other 3 experts we asked for help and their insights for this process (UX designer, marketing specialist, and SEM specialist). We were able to receive valuable feedback from this session and use it as a starting point for our design process.</p>"
+      ]
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>Besides the heuristic evaluation, I conducted a competitive analysis on 9 other SaaS companies with CRM products, to identify successful UX/UI design cases and effective marketing strategies. While analyzing the structure of their designs I searched for the following features:</p><ul><li>The layout used in the home page and the distribution of content on each section.</li><li>Amount of interactive components besides buttons and links.</li><li>Level of detail on the micro-interactions and whether they provided actual value for the user or were just decoration.</li><li>Visual style used by each company on their website.</li><li>Consistency with the visual identity guidelines of the brand.</li></ul>"
+      ],
+      "label": "Competitive<br>ANALYSIS"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/02-a-section-of-the-competitive-analysis.webp",
+      "ratio": [
+        "360/265",
+        "984/659",
+        "1390/865",
+        "1870/1164"
+      ],
+      "size": "wide",
+      "caption": "A section of the competitive analysis"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>The problem</h3>",
+        "<p>Megaverse's current homepage and overall website design are not on the same level as its competition because of several aspects, like a generic visual style, the lack of interactive components, and the use of basic marketing strategies without a clear storytelling or value proposition. However the company has achieved considerable growth and part of it through website conversions, so we decided to take into account the positive decisions made by the previous design team.</p>"
+      ],
+      "label": "Insights"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/03-current-homepage-of-the-company-s.webp",
+      "ratio": [
+        "360/256",
+        "984/684",
+        "1080/725",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Current homepage of the company's website"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>The positive</h3>",
+        "<ul><li>The homepage has a clean design, it is not cluttered with information.</li><li>The mix of screenshots from the app to show functionality and images of people is a good decision as a supporting graphic element.</li><li>Clear CTA buttons across the page.</li></ul>",
+        "<h3>The negative</h3>",
+        "<ul><li>Even though the design is clean it feels empty and generic overall compared to the homepage of the different competitors.</li><li>There is almost no use of interactive components besides the CTA buttons to enhance the visual journey.</li><li>No clear storytelling to engage the user and place Megaverse as the solution to their business needs.</li><li>Evident difference in terms of brand maturity and development compared to the competition.</li></ul>",
+        "<h3>What to improve</h3>",
+        "<p>Create a design layout that represents the new vibrant brand of Megaverse, with interactive components that show/hide content and guide the user in visual storytelling about the benefits of our product for their sale workflow and the continuous growth of their business as a whole.</p>"
+      ]
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "DESIGN"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>A foundation for the visual exploration</h3>",
+        "<p>Based on the results from the research phase I created a basic wireframe to determine the necessary functionalities and content, serving as the foundation for the page structure. After sharing the initial structure with stakeholders to gather feedback we all decided not to spend time on refinements at this stage and directly dive into the visual style exploration of the homepage</p>"
+      ],
+      "label": "Wireframe"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/04-wireframe-with-the-initial-layout-of.webp",
+      "ratio": [
+        "360/290",
+        "984/757",
+        "1080/800",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Wireframe with the initial layout of the page"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>I designed multiple versions of the homepage with a primary focus on showcasing the content in interactive and engaging ways. Finally, I developed 3 high-fidelity mockups to highlight the most effective solutions, demonstrating how the design elements integrate to form a cohesive and visually appealing experience.</p>"
+      ],
+      "label": "Visual<br>Exploration"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/05-high-fidelity-mockups-from-the-visual.webp",
+      "ratio": [
+        "360/237",
+        "984/659",
+        "1390/865",
+        "1870/1164"
+      ],
+      "size": "wide",
+      "caption": "High-fidelity mockups from the visual exploration"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>A joyful, yet professional visual style</h3>",
+        "<p>V.1 showcased screenshots of the app combined seamlessly with icons and images of teamwork scenarios, looking for a meaningful way to engage the user's attention and interactively present all the important content. I used solid color and glass backgrounds on components as a way to enhance the readability of text over images and create visually appealing graphics.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/06-first-variation-of-the-homepage-visual.webp",
+      "ratio": [
+        "360/290",
+        "984/757",
+        "1080/800",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "First variation of the homepage visual style"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>V.2 explored the use of 3D graphics elements as a way to support the content on the page. Even though it was functional it was not the optimal solution, but the clients specifically requested this and we made a variation following his inputs.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/07-second-variation-of-the-homepage-visual.webp",
+      "ratio": [
+        "360/290",
+        "984/757",
+        "1080/800",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Second variation of the homepage visual style"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>V.3 represented the colorful and refreshed branding of Megaverse. I followed the basics of Neubrutalism to create a set of colorful components with bold outlines to grab the user's attention and engagingly showcase the content. This would give Megaverse's site a distinctive appeal while keeping consistency with the new brand guidelines.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/08-third-variation-of-the-homepage-visual.webp",
+      "ratio": [
+        "360/290",
+        "984/757",
+        "1080/800",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Third variation of the homepage visual style"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>After sharing all the variations with the team we decided that the best course of action was to create a new version that could have the positive aspects of V1 &amp; V3 and finally create a distinctive style for Megaverse that was not directly linked to a specific UI trend.</p>"
+      ]
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/09-final-solution-for-the-homepage-design.webp",
+      "ratio": [
+        "360/290",
+        "984/757",
+        "1080/800",
+        "1440/999"
+      ],
+      "size": "inset",
+      "caption": "Final solution for the homepage design"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<h3>Iterating on the design solution</h3>",
+        "<p>I made a second in-depth evaluation of the design solution alongside the stakeholders, and we decided to make 3 further changes to address issues regarding brand consistency and the client's input on some features:</p><ul><li>At the start of the design process, we didn't include a social proof section on the wireframe because the company had no content related to the client's success stories, however at this stage of the design process this had changed, and we seized the opportunity to include such critical information on the design.</li><li>The hero section layout seemed unbalanced, so we decided to rearrange the elements on the page to make better use of the white space.</li><li>Even though purple was part of the brand color palette a purple-blue gradient was not, we decided to change it for the brand blue-green gradient and keep consistency with the brand guidelines</li></ul>"
+      ],
+      "label": "Final<br>Details"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/10-iterations-done-to-the-final-solution.webp",
+      "ratio": [
+        "360/265",
+        "984/659",
+        "1390/865",
+        "1870/1164"
+      ],
+      "size": "wide",
+      "caption": "Iterations done to the final solution for better performance"
+    },
+    {
+      "type": "rule"
+    },
+    {
+      "type": "heading",
+      "text": "Prototype"
+    },
+    {
+      "type": "text",
+      "body": [
+        "<p>Finally, I used Figma to create an interactive prototype of the homepage, because even though we designed a single page, it had many interactive components, and it was important to have a visual representation of the specific behavior and functionality of each section to showcase the results to the different stakeholders.</p>"
+      ],
+      "label": "Interactive<br>components"
+    },
+    {
+      "type": "media",
+      "src": "media/megaverse-web/11-prototype-of-the-new-homepage-design.mp4",
+      "ratio": [
+        "360/289",
+        "984/583",
+        "1390/782",
+        "1870/1052"
+      ],
+      "size": "wide",
+      "caption": "Prototype of the new homepage design"
+    }
+  ],
+  "hero": {
+    "src": "media/megaverse-web/hero.webp",
+    "ratio": [
+      "360/400",
+      "984/658",
+      "1390/658",
+      "1870/835"
+    ]
+  },
+  "summary": {
+    "responsibilities": [
+      "Creating a new homepage design for the company's website to increase conversions and the average session duration.",
+      "Collaborating with the brand designer to ensure the redesign was consistent with the new brand guidelines.",
+      "Working alongside the junior designer to create a new home / landing page design with a fresh, engaging visual style."
+    ],
+    "duration": "May 2024",
+    "role": [
+      "UI Designer",
+      "Visual Designer",
+      "Brand Designer"
+    ],
+    "team": [
+      "1 x|Project Manager",
+      "1 x|Brand Strategist",
+      "1 x|UI Designer (Me)",
+      "1 x|Junior Designer",
+      "1 x|Marketing Specialist",
+      "1x|Software Engineer"
+    ]
+  },
+  "more": [
+    {
+      "href": "project-megaverse-branding",
+      "title": "Megaverse CRM",
+      "tags": "Brand Identity, Logo",
+      "year": "2024",
+      "img": "media/megaverse-branding/19.webp"
+    },
+    {
+      "href": "projects/kiero",
+      "title": "Kiero",
+      "tags": "UX/UI",
+      "year": "2021",
+      "img": "media/kiero/02.webp"
+    }
+  ]
+}
