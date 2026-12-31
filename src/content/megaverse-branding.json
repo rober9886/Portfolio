@@ -227,7 +227,8 @@
         "1390/865",
         "1870/1164"
       ],
-      "size": "wide"
+      "size": "wide",
+      "wideHeight": 1162
     },
     {
       "type": "pair",
@@ -261,7 +262,8 @@
         "1390/627",
         "1870/864"
       ],
-      "size": "wide"
+      "size": "wide",
+      "wideHeight": 879
     },
     {
       "type": "pair",
@@ -295,7 +297,8 @@
         "1390/848",
         "1870/1180"
       ],
-      "size": "wide"
+      "size": "wide",
+      "wideHeight": 1162
     },
     {
       "type": "media",
@@ -306,7 +309,8 @@
         "1390/791",
         "1870/1128"
       ],
-      "size": "wide"
+      "size": "wide",
+      "wideHeight": 1162
     },
     {
       "type": "pair",

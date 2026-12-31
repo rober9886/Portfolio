@@ -45,7 +45,8 @@ function img(root, src, { alt = '', sizes = '100vw', eager = false, cls = '' } =
 const video = (root, src, { alt = '', cls = '' } = {}) =>
   `<video${cls && ` class="${cls}"`} data-src="${root}${src}" poster="${root}${src.replace('.mp4', '.poster.jpg')}" muted loop playsinline preload="none" ${alt ? `aria-label="${attr(alt)}"` : 'aria-hidden="true"'}></video>`
 const media = (root, src, opt = {}) => (isVideo(src) ? video : img)(root, src, opt)
-const ratios = r => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}"`
+// "wideHeight" is the fixed image height in px on screens over 1920px (without it the image keeps its shape)
+const ratios = (r, h) => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}${h ? `;--h:${h}px` : ''}"`
 
 const maskLines = lines => lines.map(t => `<span class="mask"><span>${amp(t)}</span></span>`).join('')
 const arrowUpRight = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>'
@@ -238,7 +239,7 @@ const more = (root, list) => `
 </section>`
 
 const SIZES = { inset: '(min-width:1920px) 1440px, (min-width:1280px) 1080px, 100vw', half: '(min-width:810px) 50vw, 100vw' }
-const figure = (root, m, size) => `<figure class="rv"${m.id ? ` id="${m.id}"` : ''}><div class="frame" ${ratios(m.ratio)}>${media(root, m.src, { alt: m.caption, sizes: SIZES[size] })}</div>${m.caption ? `<figcaption>${amp(m.caption)}</figcaption>` : ''}</figure>`
+const figure = (root, m, size) => `<figure class="rv"${m.id ? ` id="${m.id}"` : ''}><div class="frame" ${ratios(m.ratio, m.wideHeight)}>${media(root, m.src, { alt: m.caption, sizes: SIZES[size] })}</div>${m.caption ? `<figcaption>${amp(m.caption)}</figcaption>` : ''}</figure>`
 // Links and images inside text are written from the site root, e.g. "./project-megaverse-web"
 const rich = (root, s) => amp(s).replace(/(src|href)="(?:\.\/)?(?=project|media)/g, `$1="${root}`)
 
@@ -246,7 +247,7 @@ const BLOCKS = {
   rule: () => '<hr class="b-rule">',
   heading: b => `<section class="b-heading"><h2>${maskLines([b.text])}</h2></section>`,
   text: (b, root) => `<section class="b-text${b.label ? ' has-label' : b.body[0].startsWith('<h3') ? ' sub' : ''}">${b.label ? `<h3 class="label">${amp(b.label)}</h3>` : ''}<div class="prose rv">${b.body.map(p => rich(root, p)).join('')}</div></section>`,
-  media: (b, root) => `<section class="b-media ${b.size}${b.caption ? ' cap' : ''}">${figure(root, b, b.size)}</section>`,
+  media: (b, root) => `<section class="b-media ${b.size}${b.caption ? ' cap' : ''}"${b.wideWidth ? ` style="--w:${b.wideWidth}px"` : ''}>${figure(root, b, b.size)}</section>`,
   pair: (b, root) => `<section class="b-media pair">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   stagger: (b, root) => `<section class="b-media stagger cap">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   personas: (b, root) => `<section class="b-media personas cap">${b.items.map(m => figure(root, m, 'inset')).join('')}</section>`,

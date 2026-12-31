@@ -69,7 +69,8 @@
         "1870/1164"
       ],
       "size": "wide",
-      "caption": "A section of the competitive analysis"
+      "caption": "A section of the competitive analysis",
+      "wideHeight": 1170
     },
     {
       "type": "text",
@@ -146,7 +147,8 @@
         "1870/1164"
       ],
       "size": "wide",
-      "caption": "High-fidelity mockups from the visual exploration"
+      "caption": "High-fidelity mockups from the visual exploration",
+      "wideHeight": 1162
     },
     {
       "type": "text",
@@ -239,7 +241,8 @@
         "1870/1164"
       ],
       "size": "wide",
-      "caption": "Iterations done to the final solution for better performance"
+      "caption": "Iterations done to the final solution for better performance",
+      "wideHeight": 1162
     },
     {
       "type": "rule"
@@ -265,7 +268,8 @@
         "1870/1052"
       ],
       "size": "wide",
-      "caption": "Prototype of the new homepage design"
+      "caption": "Prototype of the new homepage design",
+      "wideHeight": 1162
     }
   ],
   "hero": {

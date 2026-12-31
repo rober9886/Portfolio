@@ -234,7 +234,9 @@
         "1870/812"
       ],
       "size": "wide",
-      "caption": "Moodboard selection for the website"
+      "caption": "Moodboard selection for the website",
+      "wideHeight": 812,
+      "wideWidth": 1870
     },
     {
       "type": "rule"
@@ -402,7 +404,9 @@
         "1870/1057"
       ],
       "size": "wide",
-      "caption": "Interactive prototype of one of the key user flows"
+      "caption": "Interactive prototype of one of the key user flows",
+      "wideHeight": 1074,
+      "wideWidth": 1900
     }
   ],
   "hero": {
