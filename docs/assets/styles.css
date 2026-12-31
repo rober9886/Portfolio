@@ -648,7 +648,7 @@ figcaption,.caption{margin-top:10px;text-align:center;font-size:13px;line-height
 @media (min-width:1920.02px){
 .hero-foot p:last-child{width:auto}
 .latest-head{padding:0 64px;align-items:flex-end}
-.latest-head>p{margin-right:calc(50vw - 664px)}
+.latest-head>p{margin-right:calc(50% - 600px)}
 .project:nth-of-type(odd){margin-left:calc(50% - 280px)}
 .project:nth-of-type(even){margin-left:calc(50% - 640px)}
 .split,.exp{grid-template-columns:1fr 1156px;column-gap:0}
@@ -663,7 +663,7 @@ figcaption,.caption{margin-top:10px;text-align:center;font-size:13px;line-height
 .case-hero .frame{aspect-ratio:auto;height:835px}
 .case-short .case-hero{margin-left:40px;margin-right:40px}
 .summary{grid-template-columns:1fr 570px 570px}
-.b-text{grid-template-columns:calc(469px + 60vw - 1152px) 1fr}
+.b-text{grid-template-columns:calc(60% - 606px) 1fr}
 .case-short .b-text{grid-template-columns:1fr 1156px}
 .stagger{gap:24px}
 .stagger+.b-text.b-text.has-label{margin-top:170px}
