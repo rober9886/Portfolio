@@ -50,6 +50,13 @@ const ratios = (r, h) => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}${h
 
 const maskLines = lines => lines.map(t => `<span class="mask"><span>${amp(t)}</span></span>`).join('')
 const arrowUpRight = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>'
+// Text whose letters roll up one after another on hover. KERN keeps the font's own letter spacing for split words.
+const KERN = { WO: -.044, AB: -.013, TA: -.115, AC: -.049, CT: -.04, AT: -.089 }
+const roll = text => `<span class="roll" aria-hidden="true">${[...text].map((c, i) => {
+  const k = KERN[((text[i - 1] || '') + c).toUpperCase()], ch = c === ' ' ? '&nbsp;' : attr(c)
+  return `<i data-c="${ch}" style="--i:${i}${k ? `;margin-left:${k}em` : ''}">${ch}</i>`
+}).join('')}</span>`
+const pill = (href, text) => `<a class="pill" href="${href}" aria-label="${attr(text)}">${roll(text)}</a>`
 const chevron = '<svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 5l7 7-7 7"/></svg>'
 
 // ---------- shared sections ----------
@@ -64,8 +71,8 @@ const nav = (root, page) => `
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <button class="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M5 5l14 14M19 5L5 19"/></svg></button>
-  <nav aria-label="Main">${NAV.map(([t, h, id]) => `
-    <a href="${link(root, h)}"${id === page ? ' aria-current="page"' : ''}><span>${t}${id === page ? '<sup aria-hidden="true">(1)</sup>' : ''}</span></a>`).join('')}
+  <nav aria-label="Main">${NAV.map(([t, h, id], i) => `
+    <a href="${link(root, h)}" aria-label="${t}"${id === page ? ' aria-current="page"' : ''}><span class="up">${roll(t)}<sup aria-hidden="true">(${i + 1})</sup></span></a>`).join('')}
   </nav>
   <p class="menu-foot"><span>${site.copyright}</span><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn</a></p>
 </div>`
@@ -74,7 +81,7 @@ const cta = root => `
 <section class="cta">
   <p>Think I’d fit your project?</p>
   <h2>${maskLines(['Get in touch!'])}</h2>
-  <a class="pill" href="${root}contact"><span>Let's chat!</span></a>
+  ${pill(root + 'contact', "Let's chat!")}
 </section>`
 
 const footer = () => {
@@ -141,7 +148,14 @@ ${notFound ? `<script>document.write('<base href="' + (location.hostname.endsWit
 <link rel="icon" href="${root}media/favicon.png">
 <link rel="preload" href="${root}assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/styles.css?v=${VERSION}">
-<script>document.documentElement.className = 'js'</script>
+<script>document.documentElement.className = 'js'${id === 'home' ? `
+// The greeting plays when Home is the first page opened or is refreshed, not when coming from another page of the site
+;(() => {
+  const type = performance.getEntriesByType('navigation')[0]?.type, inside = document.referrer.startsWith(location.origin + '/')
+  let seen = false
+  try { seen = sessionStorage.greeted; sessionStorage.greeted = 1 } catch {}
+  if (type === 'reload' || (type !== 'back_forward' && !inside && !seen)) document.documentElement.className += ' greet'
+})()` : ''}</script>
 <script src="${root}assets/lenis.min.js" defer></script>
 <script src="${root}assets/main.js?v=${VERSION}" defer></script>
 </head>
@@ -246,7 +260,7 @@ const rich = (root, s) => amp(s).replace(/(src|href)="(?:\.\/)?(?=project|media)
 const BLOCKS = {
   rule: () => '<hr class="b-rule">',
   heading: b => `<section class="b-heading"><h2>${maskLines([b.text])}</h2></section>`,
-  text: (b, root) => `<section class="b-text${b.label ? ' has-label' : b.body[0].startsWith('<h3') ? ' sub' : ''}">${b.label ? `<h3 class="label">${amp(b.label)}</h3>` : ''}<div class="prose rv">${b.body.map(p => rich(root, p)).join('')}</div></section>`,
+  text: (b, root) => `<section class="b-text${b.label ? ' has-label' : b.body[0].startsWith('<h3') ? ' sub' : ''}">${b.label ? `<h3 class="label">${amp(b.label).replace(/\s*<br>/g, ' <br>')}</h3>` : ''}<div class="prose rv">${b.body.map(p => rich(root, p)).join('')}</div></section>`,
   media: (b, root) => `<section class="b-media ${b.size}${b.caption ? ' cap' : ''}"${b.wideWidth ? ` style="--w:${b.wideWidth}px"` : ''}>${figure(root, b, b.size)}</section>`,
   pair: (b, root) => `<section class="b-media pair">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   stagger: (b, root) => `<section class="b-media stagger cap">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
@@ -276,7 +290,7 @@ ${d.blocks.map(b => BLOCKS[b.type](b, root)).join('\n')}${more(root, d.more)}
 </article>`
 
 const missing = () => `
-<section class="missing"><h1>Page not found</h1><a class="pill" href="./"><span>Go home</span></a></section>`
+<section class="missing"><h1>Page not found</h1>${pill('./', 'Go home')}</section>`
 
 // ---------- write everything ----------
 rmSync(OUT, { recursive: true, force: true })

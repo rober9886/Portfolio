@@ -57,14 +57,17 @@
   }), { rootMargin: '200px' })
   $$('video').forEach(v => videos.observe(v))
 
-  // Home greeting
+  // Home greeting (a small script in the page head decides if it plays)
+  const FIRST = 700, EACH = 450 // milliseconds each greeting stays on screen
   const loader = $('.preloader')
-  if (loader && !calm) {
+  if (loader && !calm && document.documentElement.classList.contains('greet')) {
     const greetings = JSON.parse(loader.dataset.words), p = $('p', loader)
+    const end = FIRST + EACH * (greetings.length - 1)
+    loader.style.setProperty('--load', end + 'ms')
     lenis?.stop()
-    greetings.slice(1).forEach((w, i) => setTimeout(() => { p.textContent = w }, 2300 + i * 200))
-    setTimeout(() => { loader.classList.add('done'); lenis?.start(); startReveals() }, 3800)
-    setTimeout(() => loader.remove(), 4900)
+    greetings.slice(1).forEach((w, i) => setTimeout(() => { p.textContent = w }, FIRST + i * EACH))
+    setTimeout(() => { loader.classList.add('done'); lenis?.start(); startReveals() }, end)
+    setTimeout(() => loader.remove(), end + 1100)
   } else {
     loader?.remove()
     startReveals()
