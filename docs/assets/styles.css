@@ -7,7 +7,7 @@
 @media (min-width:810px){:root{--mx:40px}}
 @media (min-width:1920px){:root{--mx:64px}}
 *,*::before,*::after{box-sizing:border-box}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);overflow-x:clip;-webkit-text-size-adjust:100%}
 body{margin:0;color:#fff;font:500 16px/1.5 var(--it);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
 h1,h2,h3{font-family:var(--is);text-transform:uppercase}
@@ -25,9 +25,10 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 @media (max-width:809.98px){.not-sm{display:none!important}}
 .mask{display:block;overflow:hidden;padding:.12em .06em;margin:-.12em -.06em}
 .mask>span{display:block}
-.js .mask>span{transform:translateY(125%);transition:transform .9s var(--ease)}
+.js .mask>span{transform:translateY(125%);transition:transform .9s var(--ease) var(--d,0s)}
 .js .mask.in>span{transform:none}
-.js .rv{opacity:0;transform:translateY(50px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.js .rv{opacity:0;transform:translateY(var(--rise,50px));transition:opacity .9s var(--soft) var(--d,0s),transform 1s var(--ease) var(--d,0s)}
+.foot{--rise:20px}
 .js .rv.in{opacity:1;transform:none}
 .ul,.line{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;margin-bottom:-3px;transition:background-size .4s var(--ease)}
 .ul:hover,a:hover>.line{background-size:100% 2px}
@@ -302,6 +303,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 .card h3{font-size:20px;line-height:28px;font-weight:600}
 .card p{margin-top:6px;font-size:18px;line-height:20px;color:#949494}
 .card time{font-size:16px;line-height:20px;letter-spacing:.5px;color:rgb(255 255 255/.75);margin-top:4px}
+.split h2 .mask+.mask{margin-top:-.24em}
 .about-head{padding-top:184px;text-align:center}
 @media (min-width:810px){.about-head{padding-top:272px}}
 @media (min-width:1280px){.about-head{padding-top:260px}}
@@ -397,7 +399,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 .contact textarea{height:160.8px;resize:vertical}
 .contact ::placeholder{color:#949494;opacity:1}
 .contact button{height:70.4px;border-radius:10px;background:#fff;color:#000;font-weight:600;text-transform:uppercase}
-.contact button:disabled{opacity:.5;cursor:default}
+.js .contact button:disabled{opacity:.5;cursor:default}
 .form-note{color:#dbdbdb}
 .contact-img{height:394px;margin-top:87px}
 @media (min-width:810px){.contact-img{height:676px;margin-top:90px}}
@@ -442,7 +444,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 @media (min-width:1280px){.frame{aspect-ratio:var(--r2)}}
 @media (min-width:1920px){.frame{aspect-ratio:var(--r3)}}
 .frame>*{width:100%;height:100%;object-fit:cover}
-.js .rv .frame>*{transform:scale(1.06);transition:transform 1.2s var(--ease)}
+.js .rv .frame>*{transform:scale(1.06);transition:transform 1.2s var(--ease) var(--d,0s)}
 .js .rv.in .frame>*{transform:none}
 .summary{margin:70px var(--mx) 70px;display:grid;grid-template-columns:1fr 1fr;gap:0;grid-template-areas:"h h" "r r" "d o" "t t";grid-template-rows:none}
 @media (min-width:810px){.summary{margin:90px var(--mx) 104px;gap:0 40px;grid-template-areas:"h h" "r r" "d t" "o t"}}

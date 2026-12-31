@@ -56,7 +56,7 @@ const roll = text => `<span class="roll" aria-hidden="true">${[...text].map((c, 
   const k = KERN[((text[i - 1] || '') + c).toUpperCase()], ch = c === ' ' ? '&nbsp;' : attr(c)
   return `<i data-c="${ch}" style="--i:${i}${k ? `;margin-left:${k}em` : ''}">${ch}</i>`
 }).join('')}</span>`
-const pill = (href, text) => `<a class="pill" href="${href}" aria-label="${attr(text)}">${roll(text)}</a>`
+const pill = (href, text) => `<a class="pill rv" href="${href}" aria-label="${attr(text)}">${roll(text)}</a>`
 const chevron = '<svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 5l7 7-7 7"/></svg>'
 
 // ---------- shared sections ----------
@@ -79,7 +79,7 @@ const nav = (root, page) => `
 
 const cta = root => `
 <section class="cta">
-  <p>Think I’d fit your project?</p>
+  <p class="rv">Think I’d fit your project?</p>
   <h2>${maskLines(['Get in touch!'])}</h2>
   ${pill(root + 'contact', "Let's chat!")}
 </section>`
@@ -88,11 +88,11 @@ const footer = () => {
   const set = `<span>${site.marquee.map(amp).join(' • ')} • </span>`
   return `
 <footer class="footer">
-  <div class="marquee big" aria-hidden="true"><div class="track">${set.repeat(4)}</div></div>
+  <div class="marquee big rv" aria-hidden="true"><div class="track">${set.repeat(4)}</div></div>
   <div class="foot">
-    <p>${site.copyright}</p>
-    <a class="ul" href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${roll('LinkedIn')}${arrowUpRight}</a>
-    <a class="ul" href="#top" data-top aria-label="Go back to top">${roll('Go back to top')}</a>
+    <p class="rv">${site.copyright}</p>
+    <div class="rv"><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${roll('LinkedIn')}${arrowUpRight}</a></div>
+    <div class="rv"><a class="ul" href="#top" data-top aria-label="Go back to top">${roll('Go back to top')}</a></div>
   </div>
 </footer>`
 }
@@ -100,11 +100,11 @@ const footer = () => {
 const logos = root => {
   const set = [1, 2, 3, 4, 5, 6, 7].map(i => `<div class="logo-${i}"><img src="${root}media/logos/logo-${i}.webp" alt="" loading="lazy"></div>`).join('')
   return `
-<section class="logos" aria-hidden="true"><div class="track">${set.repeat(4)}</div></section>`
+<section class="logos rv" aria-hidden="true"><div class="track">${set.repeat(4)}</div></section>`
 }
 
 const card = (root, c) => `
-<a class="card" href="${root}${c.href}">
+<a class="card rv" href="${root}${c.href}">
   <div class="card-img">${media(root, c.img, { sizes: '(min-width:810px) 50vw, 100vw' })}</div>
   <div class="card-text"><div><h3>${amp(c.title)}</h3><p>${amp(c.tags)}</p></div><time>${c.year}</time></div>
 </a>`
@@ -177,26 +177,26 @@ const home = root => {
 <div class="preloader" aria-hidden="true" data-words="${attr(JSON.stringify(site.greetings))}"><p>${site.greetings[0]}</p><i></i></div>
 <section class="hero">
   <h1 class="vh">${site.name}, UX/UI &amp; Brand Designer</h1>
-  <p class="hero-intro">${amp(h.intro)}</p>
-  <div class="hero-word" aria-hidden="true">${h.words.map((w, i) => `<span${i ? '' : ' class="on"'}>${w}</span>`).join('')}</div>
-  <p class="hero-role" aria-hidden="true">${h.role}</p>
-  <div class="hero-foot"><p>${h.left}</p><p>${amp(h.right)}</p></div>
+  <p class="hero-intro rv">${amp(h.intro)}</p>
+  <div class="hero-word rv" aria-hidden="true">${h.words.map((w, i) => `<span${i ? '' : ' class="on"'}>${w}</span>`).join('')}</div>
+  <p class="hero-role rv" aria-hidden="true">${h.role}</p>
+  <div class="hero-foot"><p class="rv">${h.left}</p><p class="rv">${amp(h.right)}</p></div>
 </section>
-<section class="hero-video">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</section>${logos(root)}
+<section class="hero-video rv">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</section>${logos(root)}
 <section class="latest">
-  <div class="latest-head"><h2>${maskLines(['Latest', 'projects'])}</h2><p>${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
-  <a class="project" href="${root}${p.href}">
+  <div class="latest-head"><h2>${maskLines(['Latest', 'projects'])}</h2><p class="rv">${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
+  <a class="project rv" href="${root}${p.href}">
     <p class="project-n">(0${i + 1}) (Case Study)</p>
     <div class="project-img">${media(root, p.media, { sizes: '(min-width:1920px) 920px, (min-width:1280px) 720px, 100vw' })}</div>
     <div class="project-text"><div><p class="client">${amp(p.client)}</p><h3>${amp(p.title)}</h3><p>${amp(p.text)}</p></div>
     <ul>${p.tags.map(t => `<li>${amp(t)}</li>`).join('')}</ul></div>
   </a>`).join('')}
 </section>
-<section class="other"><a href="${root}work" aria-label="Other work"><span class="line">${roll('Other work')}</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
+<section class="other rv"><a href="${root}work" aria-label="Other work"><span class="line">${roll('Other work')}</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
 }
 
 const work = root => `
-<section class="work-head"><p>${site.work.years}</p><h1>${maskLines(site.work.title)}</h1></section>
+<section class="work-head"><p class="rv">${site.work.years}</p><h1>${maskLines(site.work.title)}</h1></section>
 <section class="cards">${site.work.cards.map(c => card(root, c)).join('')}
 </section>`
 
@@ -205,7 +205,7 @@ const about = root => {
   return `
 <section class="about-head"><h1>${maskLines(a.title)}</h1></section>
 <section class="about-intro">
-  <div class="portrait">${img(root, 'media/about/portrait.webp', { alt: 'Portrait of Rob Rodriguez', eager: true })}</div>
+  <div class="portrait rv">${img(root, 'media/about/portrait.webp', { alt: 'Portrait of Rob Rodriguez', eager: true })}</div>
   <p class="lead rv">${amp(a.lead)}</p>
   <p class="rv">${amp(a.text)}</p>
 </section>${logos(root)}
@@ -216,9 +216,9 @@ const about = root => {
       ? `<p class="not-sm">${amp(e.text)}</p><p class="sm-only">${amp(e.short)}</p>` : `<p>${amp(e.text)}</p>`}</article>`).join('')}
   </div>
 </section>
-<section class="split tools"><h2>Favourite<br>tools</h2><ul>${a.tools.map(t => `<li><img src="${root}media/tools/${t.toLowerCase().replace(' ', '-')}.webp" alt="${t}" loading="lazy"></li>`).join('')}</ul></section>
-<section class="split playlist"><h2>My<br>playlist</h2><iframe src="${amp(a.playlist)}" title="Rob's Spotify playlist" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
-<section class="split motivation"><h2>Motivation</h2><div>${a.motivation.map(t => `<p class="rv">${amp(t)}</p>`).join('')}</div></section>${zoom(root, 'media/about/web-layouts.webp', 'zoom-web')}${experience(true)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
+<section class="split tools"><h2>${maskLines(['Favourite', 'tools'])}</h2><ul>${a.tools.map(t => `<li class="rv"><img src="${root}media/tools/${t.toLowerCase().replace(' ', '-')}.webp" alt="${t}" loading="lazy"></li>`).join('')}</ul></section>
+<section class="split playlist"><h2>${maskLines(['My', 'playlist'])}</h2><iframe class="rv" src="${amp(a.playlist)}" title="Rob's Spotify playlist" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
+<section class="split motivation"><h2>${maskLines(['Motivation'])}</h2><div>${a.motivation.map(t => `<p class="rv">${amp(t)}</p>`).join('')}</div></section>${zoom(root, 'media/about/web-layouts.webp', 'zoom-web')}${experience(true)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
 }
 
 const contact = root => {
@@ -226,18 +226,18 @@ const contact = root => {
   return `
 <section class="contact">
   <div class="contact-form">
-    <h1>${c.title}</h1><p>${amp(c.text)}</p><h2>${c.formTitle}</h2>
+    <h1>${maskLines([c.title])}</h1><p class="rv">${amp(c.text)}</p><h2 class="rv">${c.formTitle}</h2>
     <form action="${site.formEndpoint}" method="post">
-      <input name="name" type="text" placeholder="Name" aria-label="Name" autocomplete="name" required>
-      <input name="email" type="email" placeholder="E-Mail" aria-label="E-mail" autocomplete="email" required>
-      <textarea name="message" placeholder="Message" aria-label="Message" required></textarea>
-      <button type="submit" aria-label="Send email">${roll('Send email')}</button>
+      <input class="rv" name="name" type="text" placeholder="Name" aria-label="Name" autocomplete="name" required>
+      <input class="rv" name="email" type="email" placeholder="E-Mail" aria-label="E-mail" autocomplete="email" required>
+      <textarea class="rv" name="message" placeholder="Message" aria-label="Message" required></textarea>
+      <button class="rv" type="submit" aria-label="Send email">${roll('Send email')}</button>
       <p class="form-note" role="status"></p>
     </form>
   </div>
-  <div class="contact-img">${img(root, 'media/contact/say-hello.webp', { cls: 'not-sm', eager: true })}${img(root, 'media/contact/say-hello-mobile.webp', { cls: 'sm-only' })}</div>
+  <div class="contact-img rv">${img(root, 'media/contact/say-hello.webp', { cls: 'not-sm', eager: true })}${img(root, 'media/contact/say-hello-mobile.webp', { cls: 'sm-only' })}</div>
 </section>
-<section class="info">
+<section class="info rv">
   <div><h2>Follow me</h2><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${roll('LinkedIn')}</a></div>
   <div><h2>Current location</h2><p>${site.location}</p></div>${site.email ? `
   <div><h2>Email me</h2><p class="email">${site.email}</p></div>` : ''}
@@ -247,7 +247,7 @@ const contact = root => {
 // ---------- case studies ----------
 const more = (root, list) => `
 <section class="more">
-  <div class="marquee works" aria-hidden="true"><div class="track">${'<span>More Works</span><span class="dim">More Works</span>'.repeat(8)}</div></div>
+  <div class="marquee works rv" aria-hidden="true"><div class="track">${'<span>More Works</span><span class="dim">More Works</span>'.repeat(8)}</div></div>
   <h2 class="vh">More works</h2>
   <div class="cards">${list.map(c => card(root, c)).join('')}</div>
 </section>`
@@ -258,15 +258,15 @@ const figure = (root, m, size) => `<figure class="rv"${m.id ? ` id="${m.id}"` : 
 const rich = (root, s) => amp(s).replace(/(src|href)="(?:\.\/)?(?=project|media)/g, `$1="${root}`)
 
 const BLOCKS = {
-  rule: () => '<hr class="b-rule">',
+  rule: () => '<hr class="b-rule rv">',
   heading: b => `<section class="b-heading"><h2>${maskLines([b.text])}</h2></section>`,
-  text: (b, root) => `<section class="b-text${b.label ? ' has-label' : b.body[0].startsWith('<h3') ? ' sub' : ''}">${b.label ? `<h3 class="label">${amp(b.label).replace(/\s*<br>/g, ' <br>')}</h3>` : ''}<div class="prose rv">${b.body.map(p => rich(root, p)).join('')}</div></section>`,
+  text: (b, root) => `<section class="b-text${b.label ? ' has-label' : b.body[0].startsWith('<h3') ? ' sub' : ''}">${b.label ? `<h3 class="label rv">${amp(b.label).replace(/\s*<br>/g, ' <br>')}</h3>` : ''}<div class="prose rv">${b.body.map(p => rich(root, p)).join('')}</div></section>`,
   media: (b, root) => `<section class="b-media ${b.size}${b.caption ? ' cap' : ''}"${b.wideWidth ? ` style="--w:${b.wideWidth}px"` : ''}>${figure(root, b, b.size)}</section>`,
   pair: (b, root) => `<section class="b-media pair">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   stagger: (b, root) => `<section class="b-media stagger cap">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   personas: (b, root) => `<section class="b-media personas cap">${b.items.map(m => figure(root, m, 'inset')).join('')}</section>`,
   stats: (b, root) => `<section class="b-stats">${b.items.map(s => `<div class="rv"><img src="${root}${s.icon}" alt="" loading="lazy"><p>${amp(s.text)}</p></div>`).join('')}</section>`,
-  carousel: (b, root) => `<section class="b-media carousel cap" aria-roledescription="carousel" aria-label="${attr(b.caption)}">
+  carousel: (b, root) => `<section class="b-media carousel cap rv" aria-roledescription="carousel" aria-label="${attr(b.caption)}">
   <div class="slides" tabindex="0">${b.items.map((s, i) => `<div class="slide">${img(root, s, { alt: `${b.caption}, ${i + 1} of ${b.items.length}`, sizes: '(min-width:1280px) 823px, 100vw' })}</div>`).join('')}</div>
   <div class="slide-ui"><button type="button" class="prev" aria-label="Previous">${chevron}</button><div class="slide-dots">${b.items.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}"></button>`).join('')}</div><button type="button" class="next" aria-label="Next">${chevron}</button></div>
   <p class="caption">${amp(b.caption)}</p></section>`,
@@ -275,22 +275,22 @@ const BLOCKS = {
 const caseStudy = (d, kind) => root => `
 <article class="case ${kind}">
 <section class="case-head">
-  <div><h1>${amp(d.title)}</h1><p>${rich(root, d.intro)}</p></div>
-  <dl>${d.meta.map(([k, v, href]) => `<div><dt>${amp(k)}</dt><dd>${href ? `<a class="ul" href="${amp(href)}" target="_blank" rel="noopener" aria-label="${attr(k)}: ${attr(v)}">${roll(v)}${arrowUpRight}</a>` : amp(v)}</dd></div>`).join('')}</dl>
+  <div><h1>${maskLines([d.title])}</h1><p class="rv">${rich(root, d.intro)}</p></div>
+  <dl>${d.meta.map(([k, v, href]) => `<div class="rv"><dt>${amp(k)}</dt><dd>${href ? `<a class="ul" href="${amp(href)}" target="_blank" rel="noopener" aria-label="${attr(k)}: ${attr(v)}">${roll(v)}${arrowUpRight}</a>` : amp(v)}</dd></div>`).join('')}</dl>
 </section>
-<section class="case-hero"><div class="frame" ${ratios(d.hero.ratio)}>${media(root, d.hero.src, { alt: `${d.title} project cover`, eager: true })}</div></section>${d.summary ? `
+<section class="case-hero rv"><div class="frame" ${ratios(d.hero.ratio)}>${media(root, d.hero.src, { alt: `${d.title} project cover`, eager: true })}</div></section>${d.summary ? `
 <section class="summary">
-  <h2>Quick summary</h2>
-  <div class="s-resp"><h3>Key responsibilities</h3><ul>${d.summary.responsibilities.map(r => `<li>${amp(r)}</li>`).join('')}</ul></div>
-  <div class="s-dur"><h3>Duration</h3><p>${d.summary.duration}</p></div>
-  <div class="s-role"><h3>Role</h3>${d.summary.role.map(r => `<p>${amp(r)}</p>`).join('')}</div>
-  <div class="s-team"><h3>Team</h3><ul>${d.summary.team.map(t => t.split('|')).map(([n, r]) => `<li><span>${n.replace(/\s*x/, ' x')}</span>${amp(r)}</li>`).join('')}</ul></div>
+  <h2>${maskLines(['Quick summary'])}</h2>
+  <div class="s-resp rv"><h3>Key responsibilities</h3><ul>${d.summary.responsibilities.map(r => `<li>${amp(r)}</li>`).join('')}</ul></div>
+  <div class="s-dur rv"><h3>Duration</h3><p>${d.summary.duration}</p></div>
+  <div class="s-role rv"><h3>Role</h3>${d.summary.role.map(r => `<p>${amp(r)}</p>`).join('')}</div>
+  <div class="s-team rv"><h3>Team</h3><ul>${d.summary.team.map(t => t.split('|')).map(([n, r]) => `<li><span>${n.replace(/\s*x/, ' x')}</span>${amp(r)}</li>`).join('')}</ul></div>
 </section>` : ''}
 ${d.blocks.map(b => BLOCKS[b.type](b, root)).join('\n')}${more(root, d.more)}
 </article>`
 
 const missing = () => `
-<section class="missing"><h1>Page not found</h1>${pill('./', 'Go home')}</section>`
+<section class="missing"><h1>${maskLines(['Page not found'])}</h1>${pill('./', 'Go home')}</section>`
 
 // ---------- write everything ----------
 rmSync(OUT, { recursive: true, force: true })

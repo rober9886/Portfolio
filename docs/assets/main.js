@@ -41,12 +41,27 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu() })
   addEventListener('pageshow', e => { if (e.persisted) closeMenu() })
 
-  // Reveals: play when entering the screen, reset once the block is back below it
-  const reveal = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting, boundingClientRect: r }) => {
-    if (isIntersecting) target.classList.add('in')
-    else if (r.top > 0) target.classList.remove('in')
-  }))
-  const startReveals = () => $$('.rv, .mask, .zoom > div').forEach(el => reveal.observe(el))
+  // Reveals: play a little after entering the screen, reset once the block is back below it
+  const show = els => els.forEach((el, i) => {
+    if (el.classList.contains('in')) return
+    el.style.setProperty('--d', Math.min(i, 6) * 80 + 'ms')
+    el.classList.add('in')
+  })
+  const enter = new IntersectionObserver(entries => show(entries.filter(e => e.isIntersecting).map(e => e.target)), { rootMargin: '0px 0px -8%' })
+  const edge = new IntersectionObserver(entries => {
+    show(entries.filter(e => e.isIntersecting && e.target.closest('.foot')).map(e => e.target))
+    entries.forEach(({ target, isIntersecting, boundingClientRect: r }) => {
+      if (!isIntersecting && r.top > 0) target.classList.remove('in')
+    })
+  })
+  const startReveals = () => {
+    const all = $$('.rv, .mask, .zoom > div')
+    all.forEach(el => { enter.observe(el); edge.observe(el) })
+    // At the end of the page nothing can stay hidden near the bottom edge
+    const atEnd = () => { if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) show(all.filter(el => el.getBoundingClientRect().top < innerHeight)) }
+    addEventListener('scroll', atEnd, { passive: true })
+    setTimeout(atEnd, 300)
+  }
 
   // Videos load and play only while visible
   const videos = new IntersectionObserver(entries => entries.forEach(({ target: v, isIntersecting }) => {
@@ -95,12 +110,12 @@
       <svg class="go" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.75" d="M4 12h15M13 6l6 6-6 6"/></svg>`
     document.body.append(badge)
     document.documentElement.classList.add('has-badge')
-    const show = e => {
+    const follow = e => {
       badge.style.transform = `translate(${e.clientX}px,${e.clientY}px)`
       badge.classList.toggle('on', !!e.target.closest?.('.project, .card'))
     }
-    addEventListener('pointermove', show, { passive: true })
-    addEventListener('pointerover', show, { passive: true }) // also when the page scrolls under a still mouse
+    addEventListener('pointermove', follow, { passive: true })
+    addEventListener('pointerover', follow, { passive: true }) // also when the page scrolls under a still mouse
     document.documentElement.addEventListener('pointerleave', () => badge.classList.remove('on'))
     addEventListener('pageshow', () => badge.classList.remove('on'))
   }
