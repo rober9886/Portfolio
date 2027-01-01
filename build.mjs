@@ -108,6 +108,29 @@ const card = (root, c) => `
   <div class="card-text"><div><h3>${amp(c.title)}</h3><p>${amp(c.tags)}</p></div><time>${c.year}</time></div>
 </a>`
 
+// Project with summary (Work page)
+const project = (root, p, i) => `
+  <a class="project rv" href="${root}${p.href}">
+    <p class="project-n">(0${i + 1}) (${p.kind || 'Case study'})</p>
+    <div class="project-img">${media(root, p.media, { sizes: '(min-width:1920px) 920px, (min-width:1280px) 720px, 100vw' })}</div>
+    <div class="project-text"><div><p class="client">${amp(p.client)}</p><h2>${amp(p.title)}</h2><p>${amp(p.text)}</p></div>
+    <ul>${p.tags.map(t => `<li>${amp(t)}</li>`).join('')}</ul></div>
+  </a>`
+
+// Latest projects on Home: layers on a curved wall that turns while scrolling (src/main.js). Every layer has a copy for the floor reflection
+const ride = (root, list) => `
+  <div class="ride" style="--count:${list.length}"><div class="stage">${list.map((p, i) => {
+    const pic = media(root, p.media, { sizes: '(min-width:810px) 45vw, 90vw' }), still = media(root, p.media.replace('.mp4', '.poster.jpg'), { sizes: '(min-width:810px) 45vw, 90vw' })
+    return `
+    <a class="piece" href="${root}${p.href}" aria-label="${attr(`${p.name}: ${p.title}`)}">
+      <div class="piece-name"><span>${amp(p.name)}</span><span class="mirror" aria-hidden="true">${amp(p.name)}</span></div>
+      <div class="piece-img"><div>${pic}</div><div class="mirror" aria-hidden="true">${still}</div></div>
+      <div class="piece-info"><p><b>(0${i + 1})</b> ${amp(p.kind)} — ${p.year}</p><h3>${amp(p.title)}</h3></div>
+      <p class="piece-tags">${p.tags.map(amp).join(' · ')}</p>
+    </a>`
+  }).join('')}
+  </div></div>`
+
 const experience = about => `
 <section class="split exp${about ? ' exp-about' : ''}">
   <h2>${maskLines(['Experience'])}</h2>
@@ -183,20 +206,14 @@ const home = root => {
 </section>
 <section class="hero-video rv"><div class="frame">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</div></section>${logos(root)}
 <section class="latest">
-  <div class="latest-head"><h2>${maskLines(['Latest', 'Projects'])}</h2><p class="rv">${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
-  <a class="project rv" href="${root}${p.href}">
-    <p class="project-n">(0${i + 1}) (Case study)</p>
-    <div class="project-img">${media(root, p.media, { sizes: '(min-width:1920px) 920px, (min-width:1280px) 720px, 100vw' })}</div>
-    <div class="project-text"><div><p class="client">${amp(p.client)}</p><h3>${amp(p.title)}</h3><p>${amp(p.text)}</p></div>
-    <ul>${p.tags.map(t => `<li>${amp(t)}</li>`).join('')}</ul></div>
-  </a>`).join('')}
+  <div class="latest-head"><h2>${maskLines(['Latest', 'Projects'])}</h2><p class="rv">${amp(h.projectsText)}</p></div>${ride(root, h.projects)}
 </section>
 <section class="other rv"><a href="${root}work" aria-label="Other Work"><span class="line">${roll('Other Work')}</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
 }
 
 const work = root => `
 <section class="work-head"><p class="rv">${site.work.years}</p><h1>${maskLines(site.work.title)}</h1></section>
-<section class="cards">${site.work.cards.map(c => card(root, c)).join('')}
+<section class="projects">${site.work.projects.map((p, i) => project(root, p, i)).join('')}
 </section>`
 
 const about = root => {

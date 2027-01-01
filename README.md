@@ -25,3 +25,5 @@ When the site goes live on robertdrodriguez.com, a `CNAME` file in this folder h
 Font: DM Sans (SIL Open Font License). Type styles are defined once, at the top of `src/styles.css`. Headlines are in sentence case, buttons and the moving bands in title case (except "Get in touch"), only the small labels in all caps. Smooth scrolling: Lenis (MIT).
 
 The animated roles in the Home title live in `src/hero.js` (one scene per role, with its mouse reaction); their colors are at the top of that file.
+
+"Latest Projects" on Home turns on a curved wall while scrolling (`ride` in `build.mjs`, motion in `src/main.js`); its texts are `home.projects` in `src/content/site.json`. The Work page uses `work.projects` in the same file, with summaries.

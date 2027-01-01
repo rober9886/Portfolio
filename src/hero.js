@@ -13,7 +13,7 @@
   const GLYPHS = {'B':'M45 0V-700H320Q393 -700 442 -677Q492 -654 518 -614Q543 -573 543 -520Q543 -467 520 -431Q497 -395 459 -376Q441 -367 421 -361Q451 -355 477 -339Q515 -315 537 -276Q559 -238 559 -191Q559 -136 532 -92Q505 -49 454 -24Q403 0 329 0ZM165 -98H312Q371 -98 404 -126Q437 -154 437 -204Q437 -254 403 -284Q369 -313 310 -313H165ZM165 -404H303Q360 -404 390 -430Q420 -457 420 -504Q420 -550 390 -576Q360 -603 301 -603H165Z','r':'M40 0V-496H143L153 -388H157Q180 -440 206 -466Q231 -492 264 -500Q297 -508 341 -508V-382H309Q273 -382 245 -373Q216 -364 198 -347Q179 -329 170 -301Q160 -274 160 -235V0Z','a':'M203 12Q144 12 106 -8Q67 -29 48 -64Q30 -98 30 -139Q30 -186 54 -220Q79 -255 127 -274Q175 -294 246 -294H373Q373 -335 362 -362Q350 -388 326 -400Q303 -413 268 -413Q227 -413 196 -394Q166 -374 160 -333H42Q47 -387 77 -426Q107 -465 156 -486Q206 -508 269 -508Q340 -508 390 -484Q441 -459 467 -414Q493 -369 493 -305V0H394L381 -80H377Q363 -56 344 -39Q325 -22 304 -11Q282 0 256 6Q231 12 203 12ZM240 -83Q270 -83 294 -94Q317 -104 333 -123Q349 -142 358 -166Q368 -190 370 -217H259Q223 -217 200 -208Q177 -199 166 -184Q156 -168 156 -148Q156 -127 166 -112Q177 -98 196 -90Q214 -83 240 -83Z','n':'M40 0V-496H143L153 -416H157Q182 -459 224 -484Q265 -508 326 -508Q386 -508 429 -482Q472 -457 495 -406Q518 -356 518 -282V0H399V-270Q399 -336 371 -372Q344 -407 287 -407Q250 -407 222 -389Q193 -371 176 -338Q160 -304 160 -256V0Z','d':'M258 12Q187 12 135 -22Q82 -56 54 -115Q25 -173 25 -248Q25 -322 54 -381Q82 -440 136 -474Q190 -508 264 -508Q325 -508 369 -484Q412 -460 436 -426V-700H556V0H456L448 -90H444Q425 -57 397 -34Q369 -12 334 0Q300 12 258 12ZM291 -88Q336 -88 369 -108Q401 -129 419 -165Q438 -201 438 -249Q438 -296 419 -332Q401 -368 368 -389Q336 -409 291 -409Q248 -409 215 -388Q182 -368 164 -332Q146 -296 146 -249Q146 -201 164 -165Q182 -129 215 -108Q248 -88 291 -88Z','G':'M350 12Q257 12 186 -33Q114 -78 75 -158Q35 -239 35 -347Q35 -454 77 -536Q119 -619 197 -665Q276 -712 383 -712Q505 -712 586 -654Q667 -595 690 -491H555Q540 -543 497 -572Q453 -601 383 -601Q312 -601 261 -570Q211 -540 184 -482Q157 -425 157 -346Q157 -267 184 -210Q211 -153 260 -124Q309 -94 375 -94Q473 -94 523 -149Q573 -204 582 -292H401V-383H703V0H594L583 -126H579Q555 -81 521 -50Q487 -19 445 -4Q402 12 350 12Z','p':'M45 200V-496H146L153 -406H157Q177 -439 205 -462Q233 -484 268 -496Q303 -508 344 -508Q414 -508 467 -474Q519 -440 548 -381Q576 -323 576 -248Q576 -173 548 -115Q519 -56 465 -22Q412 12 337 12Q276 12 233 -12Q189 -36 165 -70V200ZM310 -87Q354 -87 387 -107Q419 -128 437 -164Q455 -200 455 -248Q455 -295 437 -331Q419 -367 387 -388Q354 -408 310 -408Q266 -408 233 -388Q200 -367 182 -331Q164 -295 164 -248Q164 -200 182 -164Q200 -128 233 -107Q266 -87 310 -87Z','h':'M45 0V-700H163V-413H167Q195 -460 237 -484Q279 -508 335 -508Q394 -508 436 -482Q478 -457 501 -406Q523 -356 523 -282V0H404V-270Q404 -336 378 -372Q351 -407 294 -407Q258 -407 228 -389Q198 -371 182 -338Q165 -304 165 -256V0Z','i':'M56 0V-496H176V0ZM116 -569Q83 -569 62 -590Q40 -610 40 -641Q40 -671 61 -691Q83 -712 116 -712Q149 -712 171 -691Q193 -671 193 -640Q193 -610 171 -590Q149 -569 116 -569Z','c':'M282 12Q203 12 146 -21Q88 -54 57 -113Q25 -171 25 -248Q25 -325 58 -383Q91 -441 149 -475Q208 -508 283 -508Q377 -508 441 -459Q505 -410 522 -325H396Q386 -366 355 -388Q324 -409 281 -409Q245 -409 214 -391Q184 -372 166 -336Q147 -300 147 -248Q147 -210 157 -181Q167 -152 186 -131Q204 -111 228 -100Q252 -89 281 -89Q310 -89 333 -99Q357 -109 373 -127Q390 -145 396 -171H522Q505 -88 440 -38Q376 12 282 12Z'}
   const BASE = .916 // baseline of the line, in em
   const COLORS = ['#ffd60a', '#ff5c47', '#5b8cff']
-  const HOLD = 1500 // milliseconds a finished word stays before the next one
+  const HOLD = 1000 // milliseconds between the end of an animation (or of the visitor's play) and the next word
   const OUT = 'cubic-bezier(.22,.8,.2,1)', SOFT = 'cubic-bezier(.45,0,.15,1)', POP = 'cubic-bezier(.3,1.5,.5,1)'
 
   const stacked = () => getComputedStyle(title).flexDirection === 'column' // two lines on phones
@@ -219,6 +219,7 @@
     },
 
     web: {
+      tail: 300,
       async enter(w) {
         const win = el('win', w, '<s><u></u><u></u><u></u></s><em>390</em><div class="page"><div class="wf-word"></div><div class="site">' + SITE + '</div></div><i class="bar"></i>')
         const word = win.querySelector('.wf-word'), line = el('line', word), solid = el('solid', word), size = win.querySelector('em'), page = win.querySelector('.page'), site = win.querySelector('.site')
@@ -230,6 +231,33 @@
         // the word lives inside the page, exactly over its place in the title
         const a = w.getBoundingClientRect(), c = page.getBoundingClientRect()
         word.style.cssText = `left:${a.left - c.left}px;top:${a.top - c.top}px;width:${w.wide}em`
+        // the demo scroll below stops as soon as the visitor takes over
+        let mine = false
+        const taken = () => { mine = true; busy = performance.now() + 1800 }
+        for (const n of ['wheel', 'touchstart', 'touchmove']) page.addEventListener(n, taken, { passive: true })
+        let goal = 0, on = false, last = 0, mineNow = false
+        const glide = () => {
+          const d = goal - page.scrollTop
+          if (Math.abs(d) < 1 || !page.isConnected) { on = false; return }
+          page.scrollTop += Math.sign(d) * Math.max(1, Math.abs(d) * .18)
+          requestAnimationFrame(glide)
+        }
+        // While the mouse is on the browser the wheel moves only the small site and the real page keeps still.
+        // A new turn of the wheel that starts at the end of the small site moves the real page again
+        const wheel = e => {
+          const max = page.scrollHeight - page.clientHeight, fresh = e.timeStamp - last > 220
+          last = e.timeStamp
+          if (!on) goal = page.scrollTop
+          if (fresh) mineNow = e.deltaY > 0 ? goal < max - 1 : goal > 1
+          if (!mineNow) return
+          e.preventDefault()
+          e.stopPropagation()
+          taken()
+          goal = clamp(goal + e.deltaY * (e.deltaMode ? 30 : 1) * .6, 0, max)
+          if (!on) { on = true; requestAnimationFrame(glide) }
+        }
+        w.addEventListener('wheel', wheel, { passive: false })
+        w.unwheel = () => w.removeEventListener('wheel', wheel)
         const set = (t, px) => {
           const s = mix(small, 1, t)
           win.style.width = mix(phone, full, t) + 'em'
@@ -258,11 +286,8 @@
         bar.style.top = page.offsetTop + 'px'
         page.addEventListener('scroll', sync, { passive: true })
         sync()
-        // a first scroll shows that it moves; it stops as soon as the visitor takes over
-        let mine = false
-        const taken = () => { mine = true; busy = performance.now() + 1800 }
-        for (const n of ['wheel', 'touchstart', 'touchmove']) page.addEventListener(n, taken, { passive: true })
         w.page = page
+        // a first scroll shows that it moves
         const far = page.scrollHeight - page.clientHeight, ease = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2
         const roll = t => { if (!mine) page.scrollTop = far * .6 * t }
         await tween(1000, roll, ease)
@@ -270,27 +295,9 @@
         await tween(900, t => roll(1 - t), ease)
       },
       play(w) {
-        const page = w.page
-        let goal = page.scrollTop, on = false
-        const glide = () => {
-          const d = goal - page.scrollTop
-          if (Math.abs(d) < 1 || !page.isConnected) { on = false; return }
-          page.scrollTop += Math.sign(d) * Math.max(1, Math.abs(d) * .18)
-          requestAnimationFrame(glide)
-        }
-        // The wheel moves the small site first; at its ends the real page scrolls on
-        const wheel = e => {
-          const max = page.scrollHeight - page.clientHeight
-          if (!on) goal = page.scrollTop
-          if (e.deltaY > 0 ? goal >= max - 1 : goal <= 1) return
-          e.preventDefault()
-          e.stopPropagation()
-          goal = clamp(goal + e.deltaY * (e.deltaMode ? 30 : 1) * .6, 0, max)
-          if (!on) { on = true; requestAnimationFrame(glide) }
-        }
-        w.addEventListener('wheel', wheel, { passive: false })
+        const { page } = w
         return { end: async () => {
-          w.removeEventListener('wheel', wheel)
+          w.unwheel()
           const from = page.scrollTop
           if (from) await tween(450, t => { page.scrollTop = from * (1 - t) })
           w.letters.forEach(b => { b.style.opacity = 1 })
@@ -301,7 +308,7 @@
     },
 
     brand: {
-      hold: 500, // the curtain of Graphic follows quickly
+      tail: 200, // time its lines take to leave, part of HOLD
       async enter(w) {
         const ends = [w.letters[0].spot.x + .045, w.letters.at(-1).spot.x + w.letters.at(-1).spot.w - .012]
         const grid = ['cap', 'mid', 'base'].map(n => el('rule ' + n, w))
@@ -445,9 +452,10 @@
         game = scene.play(w)
         if (inside) game.over?.()
       }
-      for (let left = scene.hold || HOLD; left > 0; left -= 100) {
+      const hold = HOLD - (scene.tail || 0)
+      for (let left = hold; left > 0; left -= 100) {
         await wait(100)
-        if (inside || held || !visible || document.hidden || performance.now() < busy) left = Math.max(left, 900)
+        if (inside || held || !visible || document.hidden || performance.now() < busy) left = hold
       }
       const last = mouse ? game : scene.play(w)
       game = null

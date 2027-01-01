@@ -37,6 +37,53 @@
     "projects": [
       {
         "href": "project-megaverse-web",
+        "name": "Megaverse",
+        "kind": "Web",
+        "year": "2024",
+        "title": "Helping a startup stand out",
+        "tags": [
+          "Brand design",
+          "UI design",
+          "Visual design"
+        ],
+        "media": "media/cards/megaverse-web.webp"
+      },
+      {
+        "href": "project-megaverse-branding",
+        "name": "Megaverse",
+        "kind": "Branding",
+        "year": "2024",
+        "title": "Introducing a new Megaverse",
+        "tags": [
+          "Brand design",
+          "Logo design",
+          "Graphic design"
+        ],
+        "media": "media/cards/megaverse-logo.mp4"
+      },
+      {
+        "href": "project-tenenbaum-web",
+        "name": "Tenenbaum",
+        "kind": "Web",
+        "year": "2023",
+        "title": "Transforming a law firm website",
+        "tags": [
+          "UX/UI design",
+          "Interaction design",
+          "Visual design"
+        ],
+        "media": "media/tenenbaum-web/hero.webp"
+      }
+    ]
+  },
+  "work": {
+    "years": "(2020 - 2024)",
+    "title": [
+      "Selected Work"
+    ],
+    "projects": [
+      {
+        "href": "project-megaverse-web",
         "client": "Megaverse CRM",
         "title": "Helping a startup stand out",
         "text": "Megaverse, a SaaS Startup in Canada that provides business management solutions through its CRM app, wanted to redesign its home / landing page to reflect the company's new brand identity.",
@@ -70,56 +117,42 @@
           "Visual design"
         ],
         "media": "media/cards/tenenbaum-phone.webp"
-      }
-    ]
-  },
-  "work": {
-    "years": "(2020 - 2024)",
-    "title": [
-      "Selected Work"
-    ],
-    "cards": [
-      {
-        "href": "project-megaverse-web",
-        "title": "Megaverse CRM",
-        "tags": "Web, interface",
-        "year": "2024",
-        "img": "media/cards/megaverse-web.webp"
-      },
-      {
-        "href": "project-megaverse-branding",
-        "title": "Megaverse CRM",
-        "tags": "Brand identity, logo",
-        "year": "2024",
-        "img": "media/cards/megaverse-branding.webp"
-      },
-      {
-        "href": "project-tenenbaum-web",
-        "title": "Tenenbaum & S.",
-        "tags": "UX/UI, web design",
-        "year": "2023",
-        "img": "media/cards/tenenbaum-phone.webp"
       },
       {
         "href": "projects/the-vault",
-        "title": "The Vault",
-        "tags": "Branding, digital",
-        "year": "2023",
-        "img": "media/cards/the-vault.webp"
+        "client": "The Vault",
+        "title": "A digital identity for sneaker culture",
+        "text": "The Vault is Fort Lauderdale's premier destination for sneaker and streetwear enthusiasts. Their curated selection embodies both classic styles and everyday fashion, seamlessly blending the best of both worlds.",
+        "tags": [
+          "Branding",
+          "Digital"
+        ],
+        "media": "media/cards/the-vault.webp",
+        "kind": "Project"
       },
       {
         "href": "projects/cerec-depot",
-        "title": "Cerec Depot",
-        "tags": "Branding, web",
-        "year": "2022",
-        "img": "media/cards/cerec-depot.webp"
+        "client": "Cerec Depot",
+        "title": "Branding a dental supply store",
+        "text": "Cerec Depot is a online store focused in high-quality dental CAD/CAM supplies and accessories. They serve dental professionals and laboratories with products to enhance their precision, efficiency, and patient care.",
+        "tags": [
+          "Branding",
+          "Web design"
+        ],
+        "media": "media/cards/cerec-depot.webp",
+        "kind": "Project"
       },
       {
         "href": "projects/kiero",
-        "title": "Kiero",
-        "tags": "UX/UI, web design",
-        "year": "2021",
-        "img": "media/cards/kiero-phone.webp"
+        "client": "Kiero",
+        "title": "Designing a major online marketplace",
+        "text": "Kiero Marketplace is one of the major online retail stores in Colombia, next to Mercado Libre & Falabella. They offer a wide range of products and services, both from local and international suppliers.",
+        "tags": [
+          "UX/UI design",
+          "Web design"
+        ],
+        "media": "media/cards/kiero-phone.webp",
+        "kind": "Project"
       }
     ]
   },

@@ -40,6 +40,64 @@
     size()
   }
 
+  // Latest projects: the layers hang on the inside of a cylinder around the visitor. Scrolling turns it; layers at
+  // different depths and speeds give the parallax, and the mouse adds a little more
+  const ride = $('.ride')
+  if (ride && !calm) {
+    ride.classList.add('on')
+    const pieces = $$('.piece', ride), stage = $('.stage', ride), mouse = { x: 0, y: 0 }, soft = { x: 0, y: 0, at: null }
+    // depth: how far in front of the wall, speed: how fast it passes by
+    const KINDS = { 'piece-name': { depth: 0, speed: 1 }, 'piece-img': { depth: .05, speed: 1.16 }, 'piece-info': { depth: .02, speed: .86 }, 'piece-tags': { depth: .03, speed: 1.3 } }
+    let layers = [], unit = 0, active = false
+    const measure = () => {
+      unit = pieces[0].offsetWidth
+      layers = pieces.map(p => [...p.children].map(e => ({ e, ...KINDS[e.className], x: e.offsetLeft + e.offsetWidth / 2 - unit / 2 })))
+    }
+    // Which project is in front: 0, 1, 2… It lingers a little on every project
+    const where = () => {
+      const r = ride.getBoundingClientRect(), h = innerHeight, span = ride.offsetHeight - h, n = pieces.length - 1
+      if (r.top > 0) return -.55 * Math.min(1, r.top / h)
+      const v = Math.min(1, -r.top / span) * n, i = Math.min(n - 1, Math.floor(v)), t = v - i
+      return i + .45 * t + .55 * t * t * t * (t * (t * 6 - 15) + 10)
+    }
+    const draw = () => {
+      if (!active) return
+      const goal = where()
+      if (soft.at === null) soft.at = goal
+      soft.at += (goal - soft.at) * .14
+      soft.x += (mouse.x - soft.x) * .06
+      soft.y += (mouse.y - soft.y) * .06
+      const R = unit * 2.4, step = Math.max(1.25 * unit, .95 * innerWidth) / R
+      layers.forEach((list, i) => {
+        const d = i - soft.at, far = Math.abs(d)
+        pieces[i].classList.toggle('now', far < .5)
+        pieces[i].style.visibility = far > 1.15 ? 'hidden' : ''
+        if (far > 1.15) return
+        list.forEach(l => {
+          const turn = l.x / R + d * step * l.speed - soft.x * (.005 + l.depth * .12)
+          l.e.style.transform = `translate(${-l.x}px,${-soft.y * l.depth * 220}px) translateZ(${R}px) rotateY(${-turn}rad) translateZ(${-R + l.depth * unit}px)`
+          if (l.e.className === 'piece-img') l.e.style.filter = far > .02 ? `brightness(${(1 - far * .75).toFixed(3)})` : ''
+          else l.e.style.opacity = Math.max(0, 1 - far * (l.e.className === 'piece-name' ? 1 : 2)).toFixed(3)
+        })
+      })
+      requestAnimationFrame(draw)
+    }
+    measure()
+    document.fonts?.ready.then(measure)
+    addEventListener('resize', measure)
+    addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1 } }, { passive: true })
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !active) { active = true; soft.at = null; draw() } else if (!e.isIntersecting) active = false
+    }, { rootMargin: '10% 0px' }).observe(ride)
+    // Keyboard: bring the focused project to the front
+    pieces.forEach((p, i) => p.addEventListener('focus', () => {
+      if (!p.matches(':focus-visible')) return
+      stage.scrollLeft = 0
+      const y = ride.getBoundingClientRect().top + scrollY + (ride.offsetHeight - innerHeight) * i / (pieces.length - 1)
+      lenis ? lenis.scrollTo(y) : scrollTo(0, y)
+    }))
+  }
+
   // Menu
   const menu = $('.menu'), dots = $('.dots')
   const behind = [nav, $('main'), $('.footer')]
@@ -110,7 +168,7 @@
   }
 
   // Over a project card the mouse cursor turns into a round "Go check it" badge
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && $('.project, .card')) {
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && $('.piece, .project, .card')) {
     const badge = document.createElement('div')
     badge.className = 'badge'
     badge.setAttribute('aria-hidden', 'true')
@@ -120,7 +178,7 @@
     document.documentElement.classList.add('has-badge')
     const follow = e => {
       badge.style.transform = `translate(${e.clientX}px,${e.clientY}px)`
-      badge.classList.toggle('on', !!e.target.closest?.('.project, .card'))
+      badge.classList.toggle('on', !!e.target.closest?.('.piece, .project, .card'))
     }
     addEventListener('pointermove', follow, { passive: true })
     addEventListener('pointerover', follow, { passive: true }) // also when the page scrolls under a still mouse
