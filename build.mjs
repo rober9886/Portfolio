@@ -156,7 +156,8 @@ ${notFound ? `<script>document.write('<base href="' + (location.hostname.endsWit
   if (type === 'reload' || (type !== 'back_forward' && !inside && !seen)) document.documentElement.className += ' greet'
 })()` : ''}</script>
 <script src="${root}assets/lenis.min.js" defer></script>
-<script src="${root}assets/main.js?v=${VERSION}" defer></script>
+${id === 'home' ? `<script src="${root}assets/hero.js?v=${VERSION}" defer></script>
+` : ''}<script src="${root}assets/main.js?v=${VERSION}" defer></script>
 </head>
 <body class="page-${id}">
 <a class="skip" href="#main">Skip to content</a>${nav(root, id)}
@@ -177,8 +178,7 @@ const home = root => {
 <section class="hero">
   <h1 class="vh">${site.name}, UX/UI &amp; Brand Designer</h1>
   <p class="hero-intro rv">${amp(h.intro)}</p>
-  <div class="hero-word rv" aria-hidden="true">${h.words.map((w, i) => `<span${i ? '' : ' class="on"'}>${w}</span>`).join('')}</div>
-  <p class="hero-role rv" aria-hidden="true">${h.role}</p>
+  <div class="hero-title rv" aria-hidden="true"><div class="hero-word">${h.words.map((w, i) => `<span data-scene="${['ux', 'web', 'brand', 'graphic'][i]}"${i ? '' : ' class="on"'}>${w}</span>`).join('')}</div><p class="hero-role">${h.role}</p></div>
   <div class="hero-foot"><p class="rv">${h.left}</p><p class="rv">${amp(h.right)}</p></div>
 </section>
 <section class="hero-video rv">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</section>${logos(root)}
@@ -294,10 +294,11 @@ const missing = () => `
 rmSync(OUT, { recursive: true, force: true })
 for (const dir of ['media', 'assets']) cpSync(SRC + dir, OUT + dir, { recursive: true })
 const css = expandCss(read(SRC + 'styles.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')).replace(/\n\s*\n+/g, '\n')
-const js = read(SRC + 'main.js', 'utf8')
+const js = read(SRC + 'main.js', 'utf8'), heroJs = read(SRC + 'hero.js', 'utf8')
 writeFileSync(OUT + 'assets/styles.css', css)
 writeFileSync(OUT + 'assets/main.js', js)
-const VERSION = createHash('sha1').update(css + js).digest('hex').slice(0, 8)
+writeFileSync(OUT + 'assets/hero.js', heroJs)
+const VERSION = createHash('sha1').update(css + js + heroJs).digest('hex').slice(0, 8)
 
 page('index.html', { id: 'home', body: home })
 page('work.html', { id: 'work', body: work })

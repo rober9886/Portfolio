@@ -23,3 +23,5 @@ Copy a file in `src/content/`, add its name to `CASES` or `PROJECTS` at the top 
 When the site goes live on robertdrodriguez.com, a `CNAME` file in this folder holds the domain. The build copies it into `docs/`.
 
 Font: DM Sans (SIL Open Font License). Type styles are defined once, at the top of `src/styles.css`. Headlines are in sentence case, buttons and the moving bands in title case (except "Get in touch"), only the small labels in all caps. Smooth scrolling: Lenis (MIT).
+
+The animated roles in the Home title live in `src/hero.js` (one scene per role, with its mouse reaction); their colors are at the top of that file.

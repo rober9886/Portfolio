@@ -61,6 +61,7 @@
     const atEnd = () => { if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) show(all.filter(el => el.getBoundingClientRect().top < innerHeight)) }
     addEventListener('scroll', atEnd, { passive: true })
     setTimeout(atEnd, 300)
+    document.dispatchEvent(new Event('site:ready')) // starts the Home title (hero.js)
   }
 
   // Videos load and play only while visible
@@ -86,19 +87,6 @@
   } else {
     loader?.remove()
     startReveals()
-  }
-
-  // Rotating word in the hero
-  const words = $$('.hero-word span')
-  if (words.length && !calm) {
-    let i = 0
-    setInterval(() => {
-      const from = words[i], to = words[i = (i + 1) % words.length]
-      words.forEach(w => { if (w !== from) w.className = '' })
-      to.offsetWidth
-      from.className = 'move out'
-      to.className = 'move on'
-    }, 1350)
   }
 
   // Over a project card the mouse cursor turns into a round "Go check it" badge
