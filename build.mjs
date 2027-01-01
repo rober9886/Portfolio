@@ -51,7 +51,7 @@ const ratios = (r, h) => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}${h
 const maskLines = lines => lines.map(t => `<span class="mask"><span>${amp(t)}</span></span>`).join('')
 const arrowUpRight = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>'
 // Text whose letters roll up one after another on hover. KERN keeps the font's own letter spacing for split words.
-const KERN = { Wo: -.052, To: -.041, et: -.014, to: -.014, Le: -.022, at: -.011, ke: -.038 }
+const KERN = { Wo: -.052, To: -.091, et: -.014, to: -.014, Le: -.022, at: -.011, ke: -.038 }
 const roll = text => `<span class="roll" aria-hidden="true">${[...text].map((c, i) => {
   const k = KERN[(text[i - 1] || '') + c], ch = c === ' ' ? '&nbsp;' : attr(c)
   return `<i data-c="${ch}" style="--i:${i}${k ? `;margin-left:${k}em` : ''}">${ch}</i>`
@@ -183,7 +183,7 @@ const home = root => {
 </section>
 <section class="hero-video rv">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</section>${logos(root)}
 <section class="latest">
-  <div class="latest-head"><h2>${maskLines(['Latest', 'projects'])}</h2><p class="rv">${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
+  <div class="latest-head"><h2>${maskLines(['Latest', 'Projects'])}</h2><p class="rv">${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
   <a class="project rv" href="${root}${p.href}">
     <p class="project-n">(0${i + 1}) (Case study)</p>
     <div class="project-img">${media(root, p.media, { sizes: '(min-width:1920px) 920px, (min-width:1280px) 720px, 100vw' })}</div>
@@ -209,14 +209,14 @@ const about = root => {
   <p class="rv">${amp(a.text)}</p>
 </section>${logos(root)}
 <section class="expertise">
-  <h2>${maskLines(['My', 'expertise'])}</h2>
+  <h2>${maskLines(['My', 'Expertise'])}</h2>
   <div class="exp-cards">${a.expertise.map((e, i) => `
     <article class="rv"><p>(${i + 1})</p><h3>${amp(e.title)}</h3>${e.short
       ? `<p class="not-sm">${amp(e.text)}</p><p class="sm-only">${amp(e.short)}</p>` : `<p>${amp(e.text)}</p>`}</article>`).join('')}
   </div>
 </section>
-<section class="split tools"><h2>${maskLines(['Favourite', 'tools'])}</h2><ul>${a.tools.map(t => `<li class="rv"><img src="${root}media/tools/${t.toLowerCase().replace(' ', '-')}.webp" alt="${t}" loading="lazy"></li>`).join('')}</ul></section>
-<section class="split playlist"><h2>${maskLines(['My', 'playlist'])}</h2><iframe class="rv" src="${amp(a.playlist)}" title="Rob's Spotify playlist" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
+<section class="split tools"><h2>${maskLines(['Favourite', 'Tools'])}</h2><ul>${a.tools.map(t => `<li class="rv"><img src="${root}media/tools/${t.toLowerCase().replace(' ', '-')}.webp" alt="${t}" loading="lazy"></li>`).join('')}</ul></section>
+<section class="split playlist"><h2>${maskLines(['My', 'Playlist'])}</h2><iframe class="rv" src="${amp(a.playlist)}" title="Rob's Spotify playlist" height="352" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
 <section class="split motivation"><h2>${maskLines(['Motivation'])}</h2><div>${a.motivation.map(t => `<p class="rv">${amp(t)}</p>`).join('')}</div></section>${zoom(root, 'media/about/web-layouts.webp', 'zoom-web')}${experience(true)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
 }
 
@@ -278,7 +278,7 @@ const caseStudy = (d, kind) => root => `
 </section>
 <section class="case-hero rv"><div class="frame" ${ratios(d.hero.ratio)}>${media(root, d.hero.src, { alt: `${d.title} project cover`, eager: true })}</div></section>${d.summary ? `
 <section class="summary">
-  <h2>${maskLines(['Quick summary'])}</h2>
+  <h2>${maskLines(['Quick Summary'])}</h2>
   <div class="s-resp rv"><h3>Key responsibilities</h3><ul>${d.summary.responsibilities.map(r => `<li>${amp(r)}</li>`).join('')}</ul></div>
   <div class="s-dur rv"><h3>Duration</h3><p>${d.summary.duration}</p></div>
   <div class="s-role rv"><h3>Role</h3>${d.summary.role.map(r => `<p>${amp(r)}</p>`).join('')}</div>

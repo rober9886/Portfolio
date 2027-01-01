@@ -32,7 +32,7 @@
     ],
     "role": "Designer",
     "left": "Based in Florida, USA",
-    "right": "Huge fan of digital products, <span>interactive designs</span> & creating cool stuff",
+    "right": "In love with digital products, <span>interactive designs</span> & creating cool stuff",
     "projectsText": "In my 5+ years of work I've learned that exceptional results come from close collaboration, adaptability, effective time management, and lots of ASAP's.",
     "projects": [
       {
@@ -76,8 +76,7 @@
   "work": {
     "years": "(2020 - 2024)",
     "title": [
-      "Some past",
-      "projects"
+      "Selected Work"
     ],
     "cards": [
       {
@@ -126,31 +125,31 @@
   },
   "about": {
     "title": [
-      "A little",
-      "introduction"
+      "A Little",
+      "Introduction"
     ],
     "lead": "I'm a UX/UI & Brand Designer in Florida, USA. However my design journey started in a printing studio, with a lot of solvent ink and fine art Epson photo paper.",
     "text": "Now, as a professional with 5+ years of experience, my expertise covers various areas of the design industry: UX/UI Design, Web Design, Branding and Visual Identity, Motion Graphics, Digital Marketing, and Printed Media.",
     "expertise": [
       {
-        "title": "UX/UI design",
+        "title": "UX/UI Design",
         "text": "Design the overall experience of a digital product, with a focus on usability and user satisfaction."
       },
       {
-        "title": "Web design",
+        "title": "Web Design",
         "text": "Understand client's goals & create user-friendly, engaging websites to reach their target audience."
       },
       {
-        "title": "Brand identity",
+        "title": "Brand Identity",
         "text": "Create and design the visual elements that represent a brand, across all platforms and spaces."
       },
       {
-        "title": "Digital marketing",
+        "title": "Digital Marketing",
         "text": "Create compelling visual content to convert target audiences, including digital ads, landing pages, email marketing design, social media and video content.",
         "short": "Create visual content, including digital ads, landing pages, social media assets, and video content."
       },
       {
-        "title": "Motion graphics",
+        "title": "Motion Graphics",
         "text": "Develop animated visual elements for different products, including social media content, advertising videos, websites, and mobile applications.",
         "short": "Develop animated content for social media, advertising videos, websites, and mobile applications."
       }
@@ -186,7 +185,7 @@
       "text": "Design agency dedicated to brand & identity design, web design, interior design and advertising campaigns."
     },
     {
-      "company": "Kiero marketplace",
+      "company": "Kiero Marketplace",
       "role": "Junior UX/UI & Brand Designer",
       "dates": "2020 – 2022",
       "text": "Online retail store with additional marketing services, including landing page design, sale funnel design and digital advertising."
@@ -200,7 +199,7 @@
     }
   ],
   "contact": {
-    "title": "Project in mind?",
+    "title": "Got a project in mind?",
     "text": "I’m always passionate about sharing knowledge and meeting new people. If you have any questions about me or my work just let me know.",
     "formTitle": "Let's get in touch."
   }
