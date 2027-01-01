@@ -1,14 +1,17 @@
-// Home title: each role acts itself out, then reacts to the mouse while it stays on screen.
-//   UX / UI  a cursor drags the word into place and clicks it · drag it yourself
-//   Web      a browser grows from phone to desktop, then the outline fills in · slide between outline and solid
-//   Brand    drawn from construction lines, then tries the brand colors · each letter takes a color
-//   Graphic  built from solid shapes and printed out of register · the print layers follow the mouse
+// Home title: each role acts itself out, then visitors can play with it while it stays on screen.
+//   UX / UI  a cursor drags the word into place · move it, scale it by the corners, rotate it just outside them
+//   Web      a browser grows from phone to desktop around the word · scroll the wireframe site inside
+//   Brand    each letter is drawn from its own outline and tries the brand colors · a handle changes the weight
+//   Graphic  stamped in cyan, magenta, yellow and black until it turns white · the mouse brings the print dots back
 // Sizes are in em, so everything scales with the title. main.js sends "site:ready" when the page may start moving.
 (() => {
   const title = document.querySelector('.hero-title')
   if (!title || matchMedia('(prefers-reduced-motion: reduce)').matches) return
   const slot = title.querySelector('.hero-word'), words = [...slot.children]
   const mouse = matchMedia('(hover: hover) and (pointer: fine)').matches
+  // Outlines of the letters in Brand and Graphic: DM Sans SemiBold, 1000 units per em, baseline at 0
+  const GLYPHS = {'B':'M45 0V-700H320Q393 -700 442 -677Q492 -654 518 -614Q543 -573 543 -520Q543 -467 520 -431Q497 -395 459 -376Q441 -367 421 -361Q451 -355 477 -339Q515 -315 537 -276Q559 -238 559 -191Q559 -136 532 -92Q505 -49 454 -24Q403 0 329 0ZM165 -98H312Q371 -98 404 -126Q437 -154 437 -204Q437 -254 403 -284Q369 -313 310 -313H165ZM165 -404H303Q360 -404 390 -430Q420 -457 420 -504Q420 -550 390 -576Q360 -603 301 -603H165Z','r':'M40 0V-496H143L153 -388H157Q180 -440 206 -466Q231 -492 264 -500Q297 -508 341 -508V-382H309Q273 -382 245 -373Q216 -364 198 -347Q179 -329 170 -301Q160 -274 160 -235V0Z','a':'M203 12Q144 12 106 -8Q67 -29 48 -64Q30 -98 30 -139Q30 -186 54 -220Q79 -255 127 -274Q175 -294 246 -294H373Q373 -335 362 -362Q350 -388 326 -400Q303 -413 268 -413Q227 -413 196 -394Q166 -374 160 -333H42Q47 -387 77 -426Q107 -465 156 -486Q206 -508 269 -508Q340 -508 390 -484Q441 -459 467 -414Q493 -369 493 -305V0H394L381 -80H377Q363 -56 344 -39Q325 -22 304 -11Q282 0 256 6Q231 12 203 12ZM240 -83Q270 -83 294 -94Q317 -104 333 -123Q349 -142 358 -166Q368 -190 370 -217H259Q223 -217 200 -208Q177 -199 166 -184Q156 -168 156 -148Q156 -127 166 -112Q177 -98 196 -90Q214 -83 240 -83Z','n':'M40 0V-496H143L153 -416H157Q182 -459 224 -484Q265 -508 326 -508Q386 -508 429 -482Q472 -457 495 -406Q518 -356 518 -282V0H399V-270Q399 -336 371 -372Q344 -407 287 -407Q250 -407 222 -389Q193 -371 176 -338Q160 -304 160 -256V0Z','d':'M258 12Q187 12 135 -22Q82 -56 54 -115Q25 -173 25 -248Q25 -322 54 -381Q82 -440 136 -474Q190 -508 264 -508Q325 -508 369 -484Q412 -460 436 -426V-700H556V0H456L448 -90H444Q425 -57 397 -34Q369 -12 334 0Q300 12 258 12ZM291 -88Q336 -88 369 -108Q401 -129 419 -165Q438 -201 438 -249Q438 -296 419 -332Q401 -368 368 -389Q336 -409 291 -409Q248 -409 215 -388Q182 -368 164 -332Q146 -296 146 -249Q146 -201 164 -165Q182 -129 215 -108Q248 -88 291 -88Z','G':'M350 12Q257 12 186 -33Q114 -78 75 -158Q35 -239 35 -347Q35 -454 77 -536Q119 -619 197 -665Q276 -712 383 -712Q505 -712 586 -654Q667 -595 690 -491H555Q540 -543 497 -572Q453 -601 383 -601Q312 -601 261 -570Q211 -540 184 -482Q157 -425 157 -346Q157 -267 184 -210Q211 -153 260 -124Q309 -94 375 -94Q473 -94 523 -149Q573 -204 582 -292H401V-383H703V0H594L583 -126H579Q555 -81 521 -50Q487 -19 445 -4Q402 12 350 12Z','p':'M45 200V-496H146L153 -406H157Q177 -439 205 -462Q233 -484 268 -496Q303 -508 344 -508Q414 -508 467 -474Q519 -440 548 -381Q576 -323 576 -248Q576 -173 548 -115Q519 -56 465 -22Q412 12 337 12Q276 12 233 -12Q189 -36 165 -70V200ZM310 -87Q354 -87 387 -107Q419 -128 437 -164Q455 -200 455 -248Q455 -295 437 -331Q419 -367 387 -388Q354 -408 310 -408Q266 -408 233 -388Q200 -367 182 -331Q164 -295 164 -248Q164 -200 182 -164Q200 -128 233 -107Q266 -87 310 -87Z','h':'M45 0V-700H163V-413H167Q195 -460 237 -484Q279 -508 335 -508Q394 -508 436 -482Q478 -457 501 -406Q523 -356 523 -282V0H404V-270Q404 -336 378 -372Q351 -407 294 -407Q258 -407 228 -389Q198 -371 182 -338Q165 -304 165 -256V0Z','i':'M56 0V-496H176V0ZM116 -569Q83 -569 62 -590Q40 -610 40 -641Q40 -671 61 -691Q83 -712 116 -712Q149 -712 171 -691Q193 -671 193 -640Q193 -610 171 -590Q149 -569 116 -569Z','c':'M282 12Q203 12 146 -21Q88 -54 57 -113Q25 -171 25 -248Q25 -325 58 -383Q91 -441 149 -475Q208 -508 283 -508Q377 -508 441 -459Q505 -410 522 -325H396Q386 -366 355 -388Q324 -409 281 -409Q245 -409 214 -391Q184 -372 166 -336Q147 -300 147 -248Q147 -210 157 -181Q167 -152 186 -131Q204 -111 228 -100Q252 -89 281 -89Q310 -89 333 -99Q357 -109 373 -127Q390 -145 396 -171H522Q505 -88 440 -38Q376 12 282 12Z'}
+  const BASE = .916 // baseline of the line, in em
   const COLORS = ['#ffd60a', '#ff5c47', '#5b8cff']
   const HOLD = 1500 // milliseconds a finished word stays before the next one
   const OUT = 'cubic-bezier(.22,.8,.2,1)', SOFT = 'cubic-bezier(.45,0,.15,1)', POP = 'cubic-bezier(.3,1.5,.5,1)'
@@ -25,9 +28,23 @@
   // Animates, keeps the last frame as plain style, and resolves when finished
   const move = (e, frames, duration, easing = OUT, delay = 0) => {
     const a = e.animate(frames, { duration, easing, delay, fill: 'both' })
-    return a.finished.then(() => { if (e.isConnected) { a.commitStyles(); a.cancel() } }, () => {})
+    return a.finished.then(() => { if (e.getClientRects().length) { a.commitStyles(); a.cancel() } }, () => {})
   }
   const at = (x, y, rest = '') => ({ transform: `translate(${x}em,${y}em) ${rest}` })
+
+  // Calls fn(0…1) on every frame for the given time
+  const tween = (ms, fn, ease = t => 1 - (1 - t) ** 3) => new Promise(done => {
+    const t0 = performance.now()
+    const frame = now => {
+      const t = Math.min(1, Math.max(0, (now - t0) / ms))
+      fn(ease(t))
+      t < 1 ? requestAnimationFrame(frame) : done()
+    }
+    requestAnimationFrame(frame)
+  })
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
+  const mix = (a, b, t) => a + (b - a) * t
+  let busy = 0 // the word stays at least until this time (touch scrolling)
 
   // Splits a word into letters without losing the font's own kerning
   const split = w => {
@@ -50,6 +67,87 @@
       w.append(b)
       return b
     }).filter(b => b.textContent.trim())
+  }
+
+  // The wireframe site inside the browser: layout blocks only
+  const SITE = `<div class="wf-nav"><b></b><span><b></b><b></b><b></b></span><b class="wf-key"></b></div>
+    <div class="wf-hero"><div><b></b><b></b><b class="wf-thin"></b><b class="wf-key"></b></div><div class="wf-img"></div></div>
+    <div class="wf-cards">${'<div><div class="wf-img"></div><b></b><b class="wf-thin"></b></div>'.repeat(3)}</div>
+    <div class="wf-row"><div class="wf-img"></div><div><b></b><b class="wf-thin"></b><b class="wf-thin"></b><b class="wf-thin"></b></div></div>
+    <div class="wf-band"><b></b><b class="wf-key"></b></div>
+    <div class="wf-foot"><b></b><b></b><b></b><b></b></div>`
+
+  // Draws a word as a halftone print: one turned grid of dots per ink, cut to the letters. The process inks add up
+  // to white on the black page, so full dots give a solid white word; smaller dots show the separate inks.
+  const printer = w => {
+    const size = parseFloat(getComputedStyle(w).fontSize), dpr = Math.min(2, devicePixelRatio || 1), k = size * dpr
+    const pad = .3, W = Math.ceil((w.wide + pad * 2) * k), H = Math.ceil((1.15 + pad * 2) * k), step = Math.max(.034, 4.2 / size) * k
+    const canvas = document.createElement('canvas'), holder = el('print', w)
+    canvas.width = W
+    canvas.height = H
+    holder.style.cssText = `left:${-pad}em;top:${-pad}em;width:${W / k}em;height:${H / k}em`
+    holder.append(canvas)
+    const ctx = canvas.getContext('2d'), shape = new Path2D()
+    w.letters.forEach(b => shape.addPath(new Path2D(GLYPHS[b.dataset.c]), new DOMMatrix([k / 1000, 0, 0, k / 1000, (pad + b.spot.x) * k, (pad + BASE) * k])))
+    ctx.lineWidth = .11 * k // only dots on or near the letters are kept
+    const plates = [
+      { ink: 'rgb(0,174,239)', chip: '#00aeef', angle: 15, dx: -.03, dy: -.014, tilt: -7 },
+      { ink: 'rgb(236,0,140)', chip: '#ec008c', angle: 75, dx: .028, dy: -.01, tilt: 6 },
+      { ink: 'rgb(255,242,0)', chip: '#fff200', angle: 0, dx: .002, dy: .03, tilt: -5 },
+      { ink: '#000', chip: '#0a0a0a', angle: 45, dx: 0, dy: 0, tilt: 4, key: true },
+    ].map(p => {
+      const c = document.createElement('canvas')
+      c.width = W
+      c.height = H
+      const a = p.angle * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a), dots = [], n = Math.ceil(Math.hypot(W, H) / 2 / step)
+      for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
+        const x = W / 2 + (i * cos - j * sin) * step, y = H / 2 + (i * sin + j * cos) * step
+        if (ctx.isPointInPath(shape, x, y) || ctx.isPointInStroke(shape, x, y)) dots.push(x, y)
+      }
+      return { ...p, c, x2: c.getContext('2d'), dots, alpha: 0, scale: 1, turn: 0 }
+    })
+    const print = { canvas: holder, plates, tone: .3, off: 1, jolt: 0, spot: null }
+    print.draw = () => {
+      const s = print.spot, sx = s && (s.x + pad) * k, sy = s && (s.y + pad) * k, reach = .85 * k
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.clearRect(0, 0, W, H)
+      for (const p of plates) {
+        if (!p.alpha) continue
+        const g = p.x2, off = s ? s.on * .5 : print.off
+        g.globalCompositeOperation = 'source-over'
+        g.clearRect(0, 0, W, H)
+        g.fillStyle = p.ink
+        g.beginPath()
+        for (let i = 0; i < p.dots.length; i += 2) {
+          const x = p.dots[i], y = p.dots[i + 1]
+          let tone = print.tone
+          if (s) {
+            const d = Math.hypot(x - sx, y - sy) / reach
+            tone = d < 1 ? 1 - s.on * .78 * (1 - d * d * (3 - 2 * d)) : 1
+          } else tone = clamp(tone + (y / H - .5) * .35 * (1 - tone), 0, 1) // a little heavier towards the bottom
+          const r = p.key ? step * .42 * (1 - tone) : step * mix(.16, .76, tone)
+          if (r < .25) continue
+          g.moveTo(x + r, y)
+          g.arc(x, y, r, 0, 6.2832)
+        }
+        g.fill()
+        g.globalCompositeOperation = 'destination-in'
+        g.fillStyle = '#000'
+        g.setTransform(1, 0, 0, 1, p.dx * off * k, p.dy * off * k)
+        g.fill(shape)
+        g.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.globalCompositeOperation = p.key ? 'destination-out' : 'lighter'
+        ctx.globalAlpha = p.alpha
+        ctx.setTransform(1, 0, 0, 1, W / 2, H / 2 + print.jolt * k)
+        ctx.rotate(p.turn * Math.PI / 180)
+        ctx.scale(p.scale, p.scale)
+        ctx.drawImage(p.c, -W / 2, -H / 2)
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+      }
+      ctx.globalAlpha = 1
+      ctx.globalCompositeOperation = 'source-over'
+    }
+    return print
   }
 
   const scenes = {
@@ -82,152 +180,230 @@
         move(hand, [{ ...at(x, .72), opacity: 1 }, { ...at(x + .9, 1.5), opacity: 0 }], 700, SOFT)
       },
       play(w) {
-        let from = null, x = 0, y = 0
-        const show = on => move(w.box, [{ opacity: getComputedStyle(w.box).opacity }, { opacity: on ? 1 : 0 }], 200)
-        const drop = () => {
-          if (!from) return
-          from = null
-          slot.classList.remove('held')
-          move(w, [{ transform: `translate(${x}px,${y}px)` }, { transform: 'none' }], 650, POP)
+        const box = w.box, tag = el('tag', box)
+        box.insertAdjacentHTML('afterbegin', '<q></q><q></q><q></q><q></q>') // rotation zones around the corners
+        const now = { x: 0, y: 0, r: 0, s: 1 }
+        let grip = null
+        const show = on => move(box, [{ opacity: getComputedStyle(box).opacity }, { opacity: on ? 1 : 0 }], 200)
+        const draw = () => {
+          w.style.transform = `translate(${now.x}px,${now.y}px) rotate(${now.r}deg) scale(${now.s})`
+          w.style.setProperty('--s', now.s)
         }
+        const label = on => { tag.innerHTML = on ? `<em>${on}</em>` : '' }
         slot.classList.add('grab')
+        box.classList.add('live-box')
         return {
           over: () => show(true),
-          out: () => { if (!from) show(false) },
-          down: e => { from = e; x = y = 0; slot.classList.add('held'); slot.setPointerCapture(e.pointerId); e.preventDefault() },
-          move: e => { if (from) { x = e.clientX - from.clientX; y = e.clientY - from.clientY; w.style.transform = `translate(${x}px,${y}px)` } },
-          up: drop,
-          end: () => { drop(); slot.classList.remove('grab') },
+          out: () => { if (!grip) show(false) },
+          down: e => {
+            const r = w.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2
+            const kind = e.target.matches?.('.pick u') ? 'scale' : e.target.matches?.('.pick q') ? 'rotate' : 'move'
+            grip = { kind, cx, cy, px: e.clientX, py: e.clientY, far: Math.hypot(e.clientX - cx, e.clientY - cy) || 1, turn: Math.atan2(e.clientY - cy, e.clientX - cx), ...now }
+            slot.style.cursor = kind === 'move' ? 'grabbing' : getComputedStyle(e.target).cursor
+            slot.setPointerCapture(e.pointerId)
+            e.preventDefault()
+          },
+          move: e => {
+            if (!grip) return
+            if (grip.kind === 'move') {
+              now.x = grip.x + e.clientX - grip.px
+              now.y = grip.y + e.clientY - grip.py
+            } else if (grip.kind === 'scale') {
+              now.s = clamp(grip.s * Math.hypot(e.clientX - grip.cx, e.clientY - grip.cy) / grip.far, .3, 2)
+              label(`${Math.round(w.offsetWidth * now.s)} × ${Math.round(w.offsetHeight * now.s)}`)
+            } else {
+              const turn = Math.atan2(e.clientY - grip.cy, e.clientX - grip.cx) - grip.turn
+              now.r = ((grip.r + turn * 180 / Math.PI + 540) % 360) - 180
+              if (Math.abs(now.r) < 3) now.r = 0
+              label(Math.round(now.r) + '°')
+            }
+            draw()
+          },
+          up: () => { grip = null; slot.style.cursor = ''; label() },
+          end: async () => {
+            slot.classList.remove('grab')
+            if (now.x || now.y || now.r || now.s !== 1) await move(w, [{ transform: w.style.transform }, { transform: 'translate(0,0) rotate(0deg) scale(1)' }], 650, POP)
+          },
         }
       },
     },
 
     web: {
       async enter(w) {
-        const line = el('line', w), full = w.wide + .3, phone = .74
-        const solid = el('solid', w)
+        const win = el('win', w, '<s><u></u><u></u><u></u></s><em>390</em><div class="page"><div class="site">' + SITE + '</div></div><i class="bar"></i>')
+        const line = el('line', w), solid = el('solid', w), size = win.querySelector('em'), page = win.querySelector('.page')
+        const full = w.wide + .3, phone = .74, small = (phone - .24) / w.wide
         w.letters.forEach(b => { line.append(b.cloneNode(true)); solid.append(b.cloneNode(true)); b.style.opacity = 0 })
-        const win = el('win', w, '<s><u></u><u></u><u></u></s><em>390</em>'), size = win.querySelector('em')
         w.style.setProperty('--fill', 0)
-        const small = (phone - .24) / w.wide
-        const steps = [[phone, small, 390], [phone + (full - phone) * .45, small + (1 - small) * .45, 810], [full, 1, 1440]]
-        await Promise.all([move(win, [{ opacity: 0, width: phone + 'em' }, { opacity: 1, width: phone + 'em' }], 350), move(line, [{ opacity: 0, transform: `scale(${small})` }, { opacity: 1, transform: `scale(${small})` }], 350)])
-        for (let i = 1; i < 3; i++) {
-          const [a, b] = [steps[i - 1], steps[i]], t0 = performance.now(), ms = 620
-          const count = () => {
-            const t = Math.min(1, (performance.now() - t0) / ms)
-            size.textContent = Math.round(a[2] + (b[2] - a[2]) * (1 - (1 - t) ** 3))
-            if (t < 1 && win.isConnected) requestAnimationFrame(count)
-          }
-          count()
-          await Promise.all([move(win, [{ width: a[0] + 'em' }, { width: b[0] + 'em' }], ms), move(line, [{ transform: `scale(${a[1]})` }, { transform: `scale(${b[1]})` }], ms)])
-          await wait(120)
+        title.classList.add('tall')
+        const set = (t, px) => {
+          const s = mix(small, 1, t)
+          win.style.width = mix(phone, full, t) + 'em'
+          line.style.transform = `scale(${s})`
+          page.style.top = .26 + .74 * s + 'em'
+          size.textContent = Math.round(px)
         }
+        set(0, 390)
+        line.style.opacity = 0
+        move(line, [{ opacity: 0 }, { opacity: 1 }], 350)
+        await move(win, [{ opacity: 0 }, { opacity: 1 }], 350)
+        await wait(150)
+        await tween(620, t => set(t * .45, mix(390, 810, t)))
+        await wait(140)
+        await tween(620, t => set(mix(.45, 1, t), mix(810, 1440, t)))
+        win.classList.add('done')
         w.style.transition = '--fill .75s ' + SOFT
         w.style.setProperty('--fill', 1)
         await wait(650)
-        move(win, [{ opacity: 1 }, { opacity: 0 }], 400)
-        await wait(150)
         w.style.transition = ''
+        const bar = win.querySelector('.bar'), sync = () => {
+          const h = page.clientHeight / page.scrollHeight
+          bar.style.height = h * page.clientHeight + 'px'
+          bar.style.transform = `translateY(${page.scrollTop * h}px)`
+        }
+        bar.style.top = page.offsetTop + 'px'
+        page.addEventListener('scroll', sync, { passive: true })
+        sync()
+        // a first scroll shows that it moves; it stops as soon as the visitor takes over
+        let mine = false
+        const taken = () => { mine = true; busy = performance.now() + 1800 }
+        for (const n of ['wheel', 'touchstart', 'touchmove']) page.addEventListener(n, taken, { passive: true })
+        w.page = page
+        const far = (page.scrollHeight - page.clientHeight) * .55
+        await tween(1000, t => { if (!mine) page.scrollTop = far * t }, t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2)
       },
       play(w) {
-        const bar = el('bar', w)
-        const back = () => { w.style.transition = '--fill .6s ' + OUT; w.style.setProperty('--fill', 1); bar.classList.remove('on') }
-        return {
-          move: e => {
-            const r = w.getBoundingClientRect(), p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width / 1.06))
-            w.style.transition = '--fill .15s linear'
-            w.style.setProperty('--fill', p)
-            bar.classList.add('on')
-          },
-          out: back, end: back,
+        const page = w.page
+        let goal = page.scrollTop, on = false
+        const glide = () => {
+          const d = goal - page.scrollTop
+          if (Math.abs(d) < 1 || !page.isConnected) { on = false; return }
+          page.scrollTop += Math.sign(d) * Math.max(1, Math.abs(d) * .18)
+          requestAnimationFrame(glide)
         }
+        // The wheel moves the small site first; at its ends the real page scrolls on
+        const wheel = e => {
+          const max = page.scrollHeight - page.clientHeight
+          if (!on) goal = page.scrollTop
+          if (e.deltaY > 0 ? goal >= max - 1 : goal <= 1) return
+          e.preventDefault()
+          e.stopPropagation()
+          goal = clamp(goal + e.deltaY * (e.deltaMode ? 30 : 1) * .6, 0, max)
+          if (!on) { on = true; requestAnimationFrame(glide) }
+        }
+        w.addEventListener('wheel', wheel, { passive: false })
+        return { end: () => { w.removeEventListener('wheel', wheel); title.classList.remove('tall'); return move(w.querySelector('.win'), [{ opacity: 1 }, { opacity: 0 }], 300) } }
       },
     },
 
     brand: {
       async enter(w) {
+        const ends = [w.letters[0].spot.x + .045, w.letters.at(-1).spot.x + w.letters.at(-1).spot.w - .012]
         const grid = ['cap', 'mid', 'base'].map(n => el('rule ' + n, w))
-        const rings = w.letters.filter(b => 'adn'.includes(b.dataset.c)).map(b => {
-          const r = el('circle', w, '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49.5" pathLength="1"/></svg>')
-          r.style.left = b.spot.x + b.spot.w / 2 - .27 - (b.dataset.c === 'd' ? .03 : 0) + 'em'
-          return r.querySelector('circle')
-        })
-        const posts = [w.letters[0].spot.x + .075, w.letters.at(-1).spot.x + w.letters.at(-1).spot.w - .05].map(x => { const p = el('rule post', w); p.style.left = x + 'em'; return p })
-        const line = el('line', w)
-        w.letters.forEach(b => line.append(b.cloneNode(true)))
-        w.style.setProperty('--fill', 1)
+        const posts = ends.map(x => { const p = el('rule post', w); p.style.left = x + 'em'; return p })
+        // every contour of every letter is one line that draws itself
+        const art = el('glyphs', w, `<svg viewBox="0 0 ${w.wide * 1000} 1150">${w.letters.map(b => `<g transform="translate(${b.spot.x * 1000} ${BASE * 1000})"><path class="fill" d="${GLYPHS[b.dataset.c]}"/>${GLYPHS[b.dataset.c].split(/(?=M)/).map(d => `<path class="edge" pathLength="1" d="${d}"/>`).join('')}</g>`).join('')}</svg>`)
+        const groups = [...art.querySelectorAll('g')]
         w.letters.forEach(b => { b.style.opacity = 0 })
-        line.style.opacity = 0
         grid.forEach((g, i) => move(g, [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], 700, OUT, i * 90))
         posts.forEach((g, i) => move(g, [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 600, OUT, 200 + i * 90))
-        rings.forEach((c, i) => move(c, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], 800, SOFT, 250 + i * 120))
-        await wait(650)
-        await Promise.all([...line.children].map((b, i) => move(b, [{ opacity: 0 }, { opacity: 1 }], 350, OUT, i * 70)).concat(move(line, [{ opacity: 0 }, { opacity: 1 }], 200)))
-        await wait(150)
-        move(line, [{ opacity: 1 }, { opacity: 0 }], 200, OUT, 60)
-        // filled in, one palette after the other, ending in white
+        await wait(300)
+        await Promise.all(groups.flatMap((g, i) => [...g.querySelectorAll('.edge')].map((p, n) => move(p, [{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], 1050, SOFT, i * 120 + n * 160))))
+        await wait(80)
+        // filled in, one color after the other, ending in white
+        groups.forEach((g, i) => g.querySelectorAll('.edge').forEach(p => move(p, [{ opacity: 1 }, { opacity: 0 }], 200, OUT, i * 35)))
         for (const c of [...COLORS, '#fff']) {
-          w.letters.forEach((b, i) => setTimeout(() => { b.style.color = c; b.style.opacity = 1 }, i * 35))
-          await wait(c === '#fff' ? 200 : 230)
+          groups.forEach((g, i) => setTimeout(() => { g.firstChild.style.fill = c; g.firstChild.style.opacity = 1 }, i * 35))
+          await wait(c === '#fff' ? 260 : 230)
         }
-        const away = [...grid, ...posts].map(g => move(g, [{ opacity: 1 }, { opacity: 0 }], 450)).concat(rings.map(c => move(c, [{ opacity: 1 }, { opacity: 0 }], 450)))
-        line.remove()
-        await Promise.all(away)
+        // from here on it is live text, so the weight can change
+        const text = el('live', w, w.letters.map(b => b.dataset.c).join(''))
+        art.remove()
+        w.lines = [...grid, ...posts]
+        w.weigh = v => {
+          w.weight = v
+          text.style.fontWeight = Math.round(v)
+          const wide = text.offsetWidth / parseFloat(getComputedStyle(w).fontSize)
+          slot.style.width = wide + 'em'
+          posts[1].style.left = wide + .035 + 'em'
+          w.dial?.style.setProperty('--at', (v - 100) / 900)
+          if (w.dial) w.dial.querySelector('em').textContent = 'Weight ' + Math.round(v)
+        }
+        slot.style.transition = 'none'
+        if (mouse && !stacked()) {
+          w.dial = el('dial', w, '<u></u><em></em>')
+          move(w.dial, [{ opacity: 0 }, { opacity: 1 }], 300)
+        }
+        w.weigh(600)
+        const swing = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2
+        for (const [a, b, ms] of [[600, 200, 520], [200, 950, 760], [950, 600, 480]]) await tween(ms, t => w.weigh(mix(a, b, t)), swing)
       },
       play(w) {
-        let n = 0, last = null
-        w.letters.forEach(b => { b.style.transition = 'color .25s, transform .45s ' + POP })
-        const calm = () => { last = null; w.letters.forEach(b => { b.style.color = '#fff'; b.style.transform = '' }) }
+        let drag = false
+        const set = e => { const r = w.dial.getBoundingClientRect(); w.weigh(100 + 900 * clamp((e.clientX - r.left) / r.width, 0, 1)) }
         return {
-          move: e => {
-            const r = w.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * w.wide
-            const b = w.letters.findLast(l => l.spot.x <= x) || w.letters[0]
-            if (b === last) return
-            if (last) last.style.transform = ''
-            last = b
-            b.style.color = COLORS[n++ % COLORS.length]
-            b.style.transform = 'translateY(-.05em)'
+          down: e => { if (!e.target.closest('.dial')) return; drag = true; slot.setPointerCapture(e.pointerId); slot.style.cursor = 'ew-resize'; set(e); e.preventDefault() },
+          move: e => { if (drag) set(e) },
+          up: () => { drag = false; slot.style.cursor = '' },
+          end: async () => {
+            const from = w.weight
+            if (w.dial) move(w.dial, [{ opacity: 1 }, { opacity: 0 }], 250)
+            if (from !== 600) await tween(450, t => w.weigh(mix(from, 600, t)))
           },
-          out: calm, end: calm,
         }
+      },
+      leave(w) {
+        w.lines.forEach(g => move(g, [{ opacity: 1 }, { opacity: 0 }], 250))
+        slot.style.transition = ''
+        return wait(200)
       },
     },
 
     graphic: {
       async enter(w) {
-        const shapes = ['disc', 'quarter', 'square', 'half', 'disc', 'square', 'quarter']
-        w.classList.add('print')
-        w.style.setProperty('--px', -1)
-        w.style.setProperty('--py', .6)
-        await Promise.all(w.letters.map(async (b, i) => {
-          b.style.opacity = 0
-          const s = el('shape ' + shapes[i], w), side = Math.min(.5, Math.max(.3, b.spot.w * .86))
-          s.style.cssText = `left:${b.spot.x + b.spot.w / 2 - side / 2}em;width:${side}em;height:${side}em;top:${.915 - side}em;background:${COLORS[i % 3]}`
-          await move(s, [{ transform: 'translateY(.5em) rotate(-90deg) scale(0)' }, { transform: 'none' }], 620, POP, i * 65)
-          await wait(160)
-          move(s, [{ transform: 'none', opacity: 1 }, { transform: 'scale(.5) rotate(45deg)', opacity: 0 }], 260, SOFT)
-          await move(b, [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], 380, POP, 60)
-          b.style.transform = ''
-          s.remove()
-        }))
-        await wait(260)
-        // the color layers slide into register
-        w.style.transition = `--px .7s ${POP}, --py .7s ${POP}`
-        w.style.setProperty('--px', 0)
-        w.style.setProperty('--py', 0)
-        await wait(600)
+        const print = w.print = printer(w), { plates } = print
+        w.letters.forEach(b => { b.style.opacity = 0 })
+        const chips = el('chips', w, plates.map(p => `<u style="--ink:${p.chip}"></u>`).join(''))
+        // four stamps, each one printed slightly off
+        for (const [i, p] of plates.entries()) {
+          setTimeout(() => chips.children[i].classList.add('on'), 170)
+          await tween(210, t => { p.alpha = Math.min(1, t * 1.6); p.scale = mix(1.5, 1, t); p.turn = mix(p.tilt, 0, t); print.draw() }, t => t * t * t)
+          tween(220, t => { print.jolt = (1 - t) * .022; print.draw() })
+          await wait(190)
+        }
+        await wait(380)
+        // the dots swell and slide into register until only white is left
+        await tween(900, t => { print.tone = mix(.3, 1, t); print.off = 1 - t; print.draw() }, t => t < .5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3)
+        w.letters.forEach(b => { b.style.opacity = 1 })
+        print.canvas.style.opacity = 0
+        move(chips, [{ opacity: 1 }, { opacity: 0 }], 300)
       },
       play(w) {
-        const set = (x, y, t) => { w.style.transition = `--px ${t}, --py ${t}`; w.style.setProperty('--px', x); w.style.setProperty('--py', y) }
-        const calm = () => set(0, 0, '.7s ' + POP)
-        return {
-          move: e => {
-            const r = w.getBoundingClientRect(), c = v => Math.max(-1, Math.min(1, v))
-            set(c((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 1.3, c((e.clientY - r.top - r.height / 2) / (r.height / 2)), '.2s ease-out')
-          },
-          out: calm, end: calm,
+        const { print } = w, spot = { x: 0, y: 0, on: 0 }, goal = { x: 0, y: 0, on: 0 }
+        let running = false
+        const frame = () => {
+          if (!print.canvas.isConnected) return
+          spot.x += (goal.x - spot.x) * .2
+          spot.y += (goal.y - spot.y) * .2
+          spot.on += (goal.on - spot.on) * .12
+          const done = !goal.on && spot.on < .01
+          w.letters.forEach(b => { b.style.opacity = done ? 1 : 0 })
+          print.canvas.style.opacity = done ? 0 : 1
+          if (done) { running = false; return }
+          print.spot = spot
+          print.draw()
+          requestAnimationFrame(frame)
         }
+        const go = () => { if (!running) { running = true; requestAnimationFrame(frame) } }
+        const follow = e => {
+          const r = w.getBoundingClientRect(), f = r.width / w.wide
+          goal.x = (e.clientX - r.left) / f
+          goal.y = (e.clientY - r.top) / f
+          if (spot.on < .02) { spot.x = goal.x; spot.y = goal.y }
+          goal.on = 1
+          go()
+        }
+        return { move: follow, out: () => { goal.on = 0 }, end: () => { goal.on = 0 } }
       },
     },
   }
@@ -246,7 +422,8 @@
   const clean = w => {
     w.getAnimations({ subtree: true }).forEach(a => a.cancel())
     w.querySelectorAll('i').forEach(i => i.remove())
-    w.classList.remove('print', 'on')
+    w.classList.remove('on')
+    w.dial = null
     w.removeAttribute('style')
     w.style.width = w.wide + 'em'
     w.letters.forEach(b => { b.style.cssText = `left:${b.spot.x}em` })
@@ -264,10 +441,13 @@
       }
       for (let left = HOLD; left > 0; left -= 100) {
         await wait(100)
-        if (inside || held || !visible || document.hidden) left = Math.max(left, 900)
+        if (inside || held || !visible || document.hidden || performance.now() < busy) left = Math.max(left, 900)
       }
-      game?.end?.()
+      const last = mouse ? game : scene.play(w)
       game = null
+      await last?.end?.()
+      await scene.leave?.(w)
+      w.letters.forEach(b => { b.style.opacity = 1 })
       w.querySelectorAll('i').forEach(i => i.remove())
       await Promise.all(w.letters.map((b, n) => move(b, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-.3em)' }], 320, 'cubic-bezier(.5,0,.8,.4)', n * 28)))
       clean(w)
