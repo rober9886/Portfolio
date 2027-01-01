@@ -89,7 +89,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .hero{display:flex;flex-direction:column;justify-content:center;min-height:@[max(540px,86svh)|max(560px,86svh)|max(560px,86svh)|max(700px,86svh)];padding-top:@[110px|120px|130px|150px];text-align:center;overflow-x:clip}
 .hero-intro{margin-top:auto;font:var(--label);text-transform:uppercase;color:rgb(255 255 255/.8)}
 /* One line, as wide as the screen allows; two lines on phones. The tight letter spacing is from the Figma file */
-.hero-title{font:600 @[68px|12.4vw|12.4vw|min(12.4vw,212px)]/1.15 var(--sans);letter-spacing:-.047em;margin:@[44px 0 auto|10px 0 0|10px 0 0|10px 0 0];display:flex;flex-direction:@[column|row|row|row];justify-content:center;align-items:center;white-space:pre;-webkit-user-select:none;user-select:none}
+.hero-title{font:600 @[82px|12.4vw|12.4vw|min(12.4vw,212px)]/1.15 var(--sans);letter-spacing:-.047em;margin:@[44px 0 auto|10px 0 0|10px 0 0|10px 0 0];display:flex;flex-direction:@[column|row|row|row];justify-content:center;align-items:center;white-space:pre;-webkit-user-select:none;user-select:none}
 .hero-role{margin:@[-.16em 0 0|0 0 0 .222em|0 0 0 .222em|0 0 0 .222em]}
 .hero-word{display:block;position:relative;height:1.15em}
 .hero-word>span{display:none;position:relative}
@@ -131,7 +131,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 [data-scene=web] .line{clip-path:inset(-20% -10% -20% calc(var(--fill)*106%))}
 /* Browser with a wireframe site; the word is the headline of that site and scrolls with it */
 .hero-role{transition:transform .7s var(--ease)}
-.tall .hero-role{transform:translateY(@[.3em|0|0|0])}
+.tall .hero-role{transform:translateY(@[.15em|0|0|0])}
 .win{left:-.15em;top:.02em;background:var(--bg);border:2px solid rgb(255 255 255/.3);border-right-color:var(--accent);border-radius:.06em;transition:border-color .4s}
 .hero-word .win{pointer-events:auto;cursor:default}
 .win s{display:flex;gap:.035em;padding:.045em .06em}
@@ -171,7 +171,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .glyphs{inset:0}
 .glyphs svg{display:block;width:100%;height:100%;overflow:visible}
 .glyphs .edge{fill:none;stroke:#fff;stroke-width:12;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
-.glyphs .fill{opacity:0}
+.glyphs .fill{opacity:0;transition:fill .55s cubic-bezier(.16,.84,.3,1)}
 .hero-word .live{left:0;top:0}
 /* Weight handle */
 .dial{left:0;top:1.2em;width:2.1em;height:2px;background:rgb(255 255 255/.35)}
@@ -220,33 +220,35 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .latest h2,.expertise h2{font:var(--h2)}
 .latest h2{flex:1;text-align:@[center|center|left|left]}
 .latest-head>p{font:var(--lead);display:@[none|none|block|block];width:@[0|0|400px|600px];margin-right:@[0|0|144px|320px];color:#dbdbdb}
-/* Latest projects on Home. Without motion the pieces are simply stacked; with class "on" main.js turns them past on a curved wall. --u is 1% of the layout width */
-.ride{--u:@[1vw|min(.94vw,1.7svh)|min(.94vw,1.7svh)|min(.94vw,1.7svh)]}
+/* Latest projects on Home. Without motion the pieces are simply stacked; with class "on" main.js puts each one on a side
+   of a turning cube. --u is 1% of the layout width, --pic the top of the image; the texts above it hang from that line */
+.ride{--u:@[1vw|min(.94vw,1.7svh)|min(.94vw,1.7svh)|min(.94vw,1.7svh)];--pic:@[116px|88px|88px|96px]}
 .stage{overflow:clip}
-.piece{display:block;position:relative;width:calc(100*var(--u));height:@[150vw|calc(56*var(--u))|calc(56*var(--u))|calc(56*var(--u))];margin:0 auto}
+.piece{display:block;position:relative;width:calc(100*var(--u));height:calc(var(--pic) + @[72|33|33|33]*var(--u));margin:0 auto}
 .piece>*{position:absolute}
-.piece-name{font:600 calc(@[17|10.3|10.3|10.3]*var(--u))/1 var(--sans);letter-spacing:-.047em;white-space:nowrap;top:@[14vw|calc(28.4*var(--u))|calc(28.4*var(--u))|calc(28.4*var(--u))]}
-.piece-img{width:calc(@[86|43|43|43]*var(--u));top:@[29vw|calc(12*var(--u))|calc(12*var(--u))|calc(12*var(--u))]}
+.piece-img{width:calc(@[71.2|33|33|33]*var(--u));top:var(--pic)}
 .piece-img>div{aspect-ratio:16/10;overflow:hidden;border-radius:@[6px|8px|8px|8px]}
 .piece-img img,.piece-img video{width:100%;height:100%;object-fit:cover}
-.piece-info{top:@[90vw|calc(2*var(--u))|calc(3.5*var(--u))|calc(3.5*var(--u))]}
-.piece-info p,.piece-tags{font:var(--label);font-size:@[13px|14px|16px|16px];text-transform:uppercase;color:var(--grey);white-space:nowrap}
+.piece-name{font:600 calc(@[14.4|8|8|8]*var(--u))/1 var(--sans);letter-spacing:-.047em;white-space:nowrap;top:calc(var(--pic) + @[47|12.6|12.6|12.6]*var(--u))}
+.piece-info{bottom:calc(100% - var(--pic) + @[40px|20px|20px|24px])}
+.piece-info p,.piece-tags{font:var(--label);font-size:@[12px|13px|14px|16px];text-transform:uppercase;color:var(--grey);white-space:nowrap}
 .piece-info b{color:#ffd60a;font-weight:inherit}
-.piece-info h3{font:var(--h4);margin-top:@[8px|10px|12px|12px]}
-.piece-tags{color:#dbdbdb;top:@[calc(90vw + 102px)|calc(2*var(--u))|calc(3.5*var(--u))|calc(3.5*var(--u))]}
-.piece:nth-child(odd) .piece-name,.piece:nth-child(odd) .piece-info{left:calc(@[7|4.5|4.5|4.5]*var(--u))}
-.piece:nth-child(odd) .piece-name{left:calc(@[7|6.5|6.5|6.5]*var(--u))}
-.piece:nth-child(odd) .piece-img{right:calc(@[7|4.5|4.5|4.5]*var(--u))}
-.piece:nth-child(even) .piece-img,.piece:nth-child(even) .piece-info{left:calc(@[7|3|3|3]*var(--u))}
-.piece:nth-child(even) .piece-name{left:@[7vw|auto|auto|auto];right:@[auto|calc(3*var(--u))|calc(3*var(--u))|calc(3*var(--u))]}
-.piece:nth-child(n) .piece-tags{left:@[7vw|auto|auto|auto];right:@[auto|calc(5.5*var(--u))|calc(5.5*var(--u))|calc(5.5*var(--u))]}
+.piece-info h3{font:var(--h4);font-size:@[20px|21px|22px|28px];max-width:@[73vw|none|none|none];margin-top:@[6px|4px|6px|6px]}
+.piece-tags{color:#dbdbdb;bottom:calc(100% - var(--pic) + @[16px|51px|20px|24px])}
+/* Image on the right (1, 3) or on the left (2); the image covers the edge of the name a little */
+.piece-info,.piece-name{left:calc(@[14.4|16.5|16.5|16.5]*var(--u))}
+.piece-img{left:calc(@[14.4|50.5|50.5|50.5]*var(--u))}
+.piece-tags{left:@[14.4vw|auto|auto|auto];right:@[auto|calc(16.5*var(--u))|calc(16.5*var(--u))|calc(16.5*var(--u))]}
+.piece:nth-child(odd) .piece-name{left:@[14.4vw|auto|auto|auto];right:@[auto|calc(48.3*var(--u))|calc(48.3*var(--u))|calc(48.3*var(--u))]}
+.piece:nth-child(even) .piece-img{left:calc(@[14.4|16.5|16.5|16.5]*var(--u))}
+.piece:nth-child(even) .piece-name{left:calc(@[14.4|49.8|49.8|49.8]*var(--u))}
 /* Floor reflection */
 .mirror{position:absolute;left:0;right:0;top:100%;transform:scaleY(-1);opacity:.28;filter:blur(1.5px);-webkit-mask:linear-gradient(transparent 45%,#000);mask:linear-gradient(transparent 45%,#000)}
-.piece-img .mirror{margin-top:@[6px|10px|12px|14px]}
+.piece-img .mirror{margin-top:@[6px|8px|9px|12px];opacity:@[.16|.28|.28|.28]}
 .piece-name .mirror{opacity:.12;margin-top:calc(-.02em)}
-.ride.on{height:calc(100svh + (var(--count) - 1)*110svh)}
-.on .stage{position:sticky;top:0;height:100svh;perspective:calc(150*var(--u))}
-.on .piece{position:absolute;left:50%;top:50%;margin:calc(@[-62vw|-27*var(--u)|-27*var(--u)|-27*var(--u)]) calc(-50*var(--u));transform-style:preserve-3d;pointer-events:none}
+.ride.on{height:calc(100svh + (var(--count) - 1)*130svh)}
+.on .stage{position:sticky;top:0;height:100svh}
+.on .piece{position:absolute;left:50%;top:calc(50% - (var(--pic) + @[66|27|27|27]*var(--u))/2);margin:0 calc(-50*var(--u));transform-style:preserve-3d;pointer-events:none}
 .on .piece>*{will-change:transform,opacity}
 .on .piece.now>*{pointer-events:auto}
 .project{display:block;width:@[350px|934px|720px|920px];max-width:calc(100% - 40px);margin:0 auto @[100px|140px|200px|200px]}
@@ -305,7 +307,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .js .zoom .in img{transform:none}
 .cta{margin-top:30px;padding:@[80px 20px 60px|120px 40px 80px|110px 40px 80px|110px 40px 80px];text-align:center}
 .cta>p{font:var(--label);text-transform:uppercase;color:rgb(255 255 255/.8)}
-.cta h2{font:var(--h1);margin-top:@[16px|24px|24px|24px];white-space:nowrap}
+.cta h2{font:var(--h1);letter-spacing:-.054em;margin-top:@[16px|24px|24px|24px];white-space:nowrap}
 .pill{font:500 18px/1.4 var(--sans);display:inline-grid;place-items:center;position:relative;overflow:hidden;margin-top:@[32px|48px|48px|48px];width:154px;height:48px;border-radius:40px;background:#fff;color:#000;vertical-align:top}
 .pill::before{content:"";position:absolute;inset:0;background:#000;border:1px solid #fff;border-radius:inherit;clip-path:circle(0);transition:clip-path .7s var(--soft)}
 
@@ -334,7 +336,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 /* Work */
 .work-head{padding-top:@[200px|240px|240px|260px];text-align:center}
 .work-head p{font:var(--label);text-transform:uppercase;color:rgb(255 255 255/.7)}
-.work-head h1{font:var(--h1);margin-top:30px}
+.work-head h1{font:var(--h1);letter-spacing:-.054em;margin-top:30px}
 .cards{display:grid;grid-template-columns:@[1fr|1fr 1fr|1fr 1fr|1fr 1fr];gap:@[48px|24px|24px|24px];padding:0 @[20px|25px|25px|25px]}
 .projects{margin-top:@[82px|120px|200px|220px]}
 .card{display:block}
@@ -346,7 +348,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 
 /* About */
 .about-head{padding-top:@[184px|272px|260px|240px];text-align:center}
-.about-head h1{font:var(--h1)}
+.about-head h1{font:var(--h1);letter-spacing:-.054em}
 .about-intro{text-align:center;padding-top:@[84px|192px|180px|160px]}
 .portrait{width:@[320px|480px|480px|560px];aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover}
@@ -524,7 +526,7 @@ figcaption,.caption{font:400 14px/1.4 var(--sans);margin-top:10px;text-align:cen
 .case-short .more .cards{padding:0 @[20px|25px|25px|40px]}
 
 .missing{min-height:80vh;display:grid;place-content:center;justify-items:center;padding:140px 20px 40px;text-align:center}
-.missing h1{font:var(--h1)}
+.missing h1{font:var(--h1);letter-spacing:-.054em}
 
 /* Very wide screens (over 1920px): text columns move right, images stop growing in height */
 @media (min-width:1920.02px){

@@ -40,49 +40,57 @@
     size()
   }
 
-  // Latest projects: the layers hang on the inside of a cylinder around the visitor. Scrolling turns it; layers at
-  // different depths and speeds give the parallax, and the mouse adds a little more
+  // Latest projects: every project sits on a side of a cube that turns while scrolling. Its parts stand out from that
+  // side in layers (texts at the back, then the name, then the image) and follow the turn each at its own pace
   const ride = $('.ride')
   if (ride && !calm) {
     ride.classList.add('on')
-    const pieces = $$('.piece', ride), stage = $('.stage', ride), mouse = { x: 0, y: 0 }, soft = { x: 0, y: 0, at: null }
-    // depth: how far in front of the wall, speed: how fast it passes by
-    const KINDS = { 'piece-name': { depth: 0, speed: 1 }, 'piece-img': { depth: .05, speed: 1.16 }, 'piece-info': { depth: .02, speed: .86 }, 'piece-tags': { depth: .03, speed: 1.3 } }
-    let layers = [], unit = 0, active = false
+    const pieces = $$('.piece', ride), stage = $('.stage', ride), mouse = { x: 0, y: 0 }
+    // depth: distance from the side of the cube (1 = the layout width), lag: seconds it takes to catch up with the scroll
+    const KINDS = { 'piece-info': { depth: 0, lag: .26 }, 'piece-tags': { depth: .07, lag: .22 }, 'piece-name': { depth: .17, lag: .17 }, 'piece-img': { depth: .31, lag: .12 } }
+    const names = Object.keys(KINDS), pace = Object.fromEntries(names.map(n => [n, { a: 0, b: 0 }])), sway = { x: 0, y: 0 }
+    let layers = [], unit = 0, eye = 0, active = false, then = 0
     const measure = () => {
       unit = pieces[0].offsetWidth
-      // on phones the labels sit right under the title, which can take one or two lines
-      pieces.forEach(p => {
-        const info = $('.piece-info', p), tags = $('.piece-tags', p)
-        tags.style.top = innerWidth < 810 ? info.offsetTop + info.offsetHeight + 12 + 'px' : ''
-      })
-      layers = pieces.map(p => [...p.children].map(e => ({ e, ...KINDS[e.className], x: e.offsetLeft + e.offsetWidth / 2 - unit / 2 })))
+      eye = unit * (innerWidth < 810 ? 2 : 1.5) // distance of the viewer
+      stage.style.perspective = eye + 'px'
+      layers = pieces.map(p => [...p.children].map(e => ({
+        e, kind: e.className, z: KINDS[e.className].depth * unit,
+        x: e.offsetLeft + e.offsetWidth / 2 - unit / 2, y: p.offsetTop + e.offsetTop + e.offsetHeight / 2 - stage.offsetHeight / 2
+      })))
     }
-    // Which project is in front: 0, 1, 2… It lingers a little on every project
+    // Which project is in front: 0, 1, 2… It slows down a little on every project
     const where = () => {
       const r = ride.getBoundingClientRect(), h = innerHeight, span = ride.offsetHeight - h, n = pieces.length - 1
-      if (r.top > 0) return -.55 * Math.min(1, r.top / h)
+      if (r.top > 0) return -.8 * Math.min(1, r.top / h)
       const v = Math.min(1, -r.top / span) * n, i = Math.min(n - 1, Math.floor(v)), t = v - i
-      return i + .45 * t + .55 * t * t * t * (t * (t * 6 - 15) + 10)
+      return i + .45 * t + .55 * t * t * (3 - 2 * t)
     }
-    const draw = () => {
+    const draw = now => {
       if (!active) return
-      const goal = where()
-      if (soft.at === null) soft.at = goal
-      soft.at += (goal - soft.at) * .14
-      soft.x += (mouse.x - soft.x) * .06
-      soft.y += (mouse.y - soft.y) * .06
-      const R = unit * 2.4, step = Math.max(1.25 * unit, .95 * innerWidth) / R
+      const goal = where(), dt = Math.min(.05, (now - then) / 1000), first = !then
+      then = now
+      // two steps of easing, so every layer also starts and stops softly
+      for (const n of names) {
+        const p = pace[n], k = first ? 1 : 1 - Math.exp(-dt / (KINDS[n].lag / 2))
+        p.a += (goal - p.a) * k
+        p.b += (p.a - p.b) * k
+      }
+      const s = 1 - Math.exp(-dt / .25)
+      sway.x += (mouse.x - sway.x) * s
+      sway.y += (mouse.y - sway.y) * s
+      const half = unit * .39, edge = half / (eye + half) // a side faces the viewer while cos(turn) is above "edge"
       layers.forEach((list, i) => {
-        const d = i - soft.at, far = Math.abs(d)
-        pieces[i].classList.toggle('now', far < .5)
-        pieces[i].style.visibility = far > 1.15 ? 'hidden' : ''
-        if (far > 1.15) return
+        const front = Math.abs(i - pace['piece-name'].b)
+        pieces[i].classList.toggle('now', front < .5)
+        pieces[i].style.visibility = front > 1.05 ? 'hidden' : ''
+        if (front > 1.05) return
         list.forEach(l => {
-          const turn = l.x / R + d * step * l.speed - soft.x * (.005 + l.depth * .12)
-          l.e.style.transform = `translate(${-l.x}px,${-soft.y * l.depth * 220}px) translateZ(${R}px) rotateY(${-turn}rad) translateZ(${-R + l.depth * unit}px)`
-          if (l.e.className === 'piece-img') l.e.style.filter = far > .02 ? `brightness(${(1 - far * .75).toFixed(3)})` : ''
-          else l.e.style.opacity = Math.max(0, 1 - far * (l.e.className === 'piece-name' ? 1 : 2)).toFixed(3)
+          const turn = (i - pace[l.kind].b) * Math.PI / 2 + sway.x * .05, c = 1 - l.z / eye // c keeps the size on screen when facing front
+          const lit = Math.min(1, Math.max(0, (Math.cos(turn) - edge) / (.72 - edge)))
+          l.e.style.transform = `translate(${-l.x}px,${-l.y}px) rotateX(${-sway.y * .025}rad) translateZ(${-half}px) rotateY(${turn}rad) translate3d(${l.x * c}px,${l.y * c}px,${half + l.z}px) scale(${c})`
+          l.e.style.opacity = Math.min(1, lit * 4).toFixed(3)
+          l.e.style.filter = lit < .995 ? `brightness(${(.25 + .75 * lit).toFixed(3)})` : ''
         })
       })
       requestAnimationFrame(draw)
@@ -92,7 +100,7 @@
     addEventListener('resize', measure)
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1 } }, { passive: true })
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !active) { active = true; soft.at = null; draw() } else if (!e.isIntersecting) active = false
+      if (e.isIntersecting && !active) { active = true; then = 0; requestAnimationFrame(draw) } else if (!e.isIntersecting) active = false
     }, { rootMargin: '10% 0px' }).observe(ride)
     // Keyboard: bring the focused project to the front
     pieces.forEach((p, i) => p.addEventListener('focus', () => {

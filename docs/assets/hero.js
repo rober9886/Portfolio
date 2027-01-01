@@ -94,7 +94,16 @@
     holder.append(canvas)
     const ctx = canvas.getContext('2d'), shape = new Path2D()
     w.letters.forEach(b => shape.addPath(new Path2D(GLYPHS[b.dataset.c]), new DOMMatrix([k / 1000, 0, 0, k / 1000, (pad + b.spot.x) * k, (pad + BASE) * k])))
-    ctx.lineWidth = .11 * k // only dots on or near the letters are kept
+    // only dots on or near the letters are kept: a small picture of the thickened word tells which
+    const m = Math.min(1, 24 / k), mw = Math.ceil(W * m), map = document.createElement('canvas'), mx = map.getContext('2d', { willReadFrequently: true })
+    map.width = mw
+    map.height = Math.ceil(H * m)
+    mx.scale(m, m)
+    mx.lineWidth = .2 * k
+    mx.lineJoin = 'round'
+    mx.fill(shape)
+    mx.stroke(shape)
+    const ground = mx.getImageData(0, 0, mw, map.height).data
     const plates = INKS.map(p => {
       const c = document.createElement('canvas')
       c.width = W
@@ -102,7 +111,7 @@
       const a = p.angle * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a), dots = [], n = Math.ceil(Math.hypot(W, H) / 2 / step)
       for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) {
         const x = W / 2 + (i * cos - j * sin) * step, y = H / 2 + (i * sin + j * cos) * step
-        if (ctx.isPointInPath(shape, x, y) || ctx.isPointInStroke(shape, x, y)) dots.push(x, y)
+        if (x > 0 && x < W && y > 0 && y < H && ground[((y * m | 0) * mw + (x * m | 0)) * 4 + 3]) dots.push(x, y)
       }
       return { ...p, c, x2: c.getContext('2d'), dots }
     })
@@ -138,6 +147,14 @@
       ctx.globalCompositeOperation = 'source-over'
     }
     return print
+  }
+
+  // The print of a word takes a moment to prepare, so it is made once, ahead of time, and kept until the size changes
+  let kept = null
+  const prints = w => {
+    const size = getComputedStyle(w).fontSize
+    if (kept?.size !== size) { kept = { size, print: printer(w) }; kept.print.canvas.remove() }
+    return kept.print
   }
 
   const scenes = {
@@ -226,7 +243,7 @@
         const full = w.wide + .3, phone = .74, small = (phone - .24) / w.wide
         w.letters.forEach(b => { line.append(b.cloneNode(true)); solid.append(b.cloneNode(true)); b.style.opacity = 0 })
         w.style.setProperty('--fill', 0)
-        win.style.height = full * 10 / 17 + 'em' // about 16:9 once it is at full width
+        win.style.height = 1.135 + 'em'
         title.classList.add('tall')
         // the word lives inside the page, exactly over its place in the title
         const a = w.getBoundingClientRect(), c = page.getBoundingClientRect()
@@ -322,11 +339,11 @@
         await wait(300)
         await Promise.all(groups.flatMap((g, i) => [...g.querySelectorAll('.edge')].map((p, n) => move(p, [{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], 1050, SOFT, i * 120 + n * 160))))
         await wait(80)
-        // filled in, one color after the other, ending in white
-        groups.forEach((g, i) => g.querySelectorAll('.edge').forEach(p => move(p, [{ opacity: 1 }, { opacity: 0 }], 200, OUT, i * 35)))
-        for (const c of [...COLORS, '#fff']) {
+        // filled in, one color melting into the next and slowing down towards white
+        groups.forEach((g, i) => g.querySelectorAll('.edge').forEach(p => move(p, [{ opacity: 1 }, { opacity: 0 }], 300, OUT, i * 35)))
+        for (const [c, ms] of [[COLORS[0], 260], [COLORS[1], 320], [COLORS[2], 400], ['#fff', 560]]) {
           groups.forEach((g, i) => setTimeout(() => { g.firstChild.style.fill = c; g.firstChild.style.opacity = 1 }, i * 35))
-          await wait(c === '#fff' ? 260 : 230)
+          await wait(ms)
         }
         // from here on it is live text, so the weight can change
         const text = el('live', w, w.letters.map(b => b.dataset.c).join(''))
@@ -381,21 +398,23 @@
         w.letters.forEach(b => { const c = b.cloneNode(true); c.style.opacity = 1; text.append(c) })
         await Promise.all([...sheets, text].map((c, i) => {
           const last = i >= 3
-          if (sheets[i]) setTimeout(() => chips.children[i].classList.add('on'), 250 + i * 110)
-          return move(c, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], 850, SOFT, (last ? 3 : i) * 110).then(() => { if (!i) passed() })
+          if (sheets[i]) setTimeout(() => chips.children[i].classList.add('on'), 200 + i * 80)
+          return move(c, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], 700, SOFT, (last ? 3 : i) * 80).then(() => { if (!i) passed() })
         }))
         w.letters.forEach(b => { b.style.opacity = 1 })
         curtain.remove()
       },
       play(w) {
-        let print = null
+        const print = prints(w)
+        w.append(print.canvas)
+        print.canvas.style.opacity = 0
         const spot = { x: 0, y: 0, on: 0 }, goal = { x: 0, y: 0, on: 0 }
         let running = false
         const frame = () => {
           if (!w.contains(print.canvas)) return
-          spot.x += (goal.x - spot.x) * .2
-          spot.y += (goal.y - spot.y) * .2
-          spot.on += (goal.on - spot.on) * .12
+          spot.x += (goal.x - spot.x) * .3
+          spot.y += (goal.y - spot.y) * .3
+          spot.on += (goal.on - spot.on) * (goal.on ? .34 : .14)
           const done = !goal.on && spot.on < .01
           w.letters.forEach(b => { b.style.opacity = done ? 1 : 0 })
           print.canvas.style.opacity = done ? 0 : 1
@@ -406,7 +425,6 @@
         }
         const go = () => { if (!running) { running = true; requestAnimationFrame(frame) } }
         const follow = e => {
-          print ||= printer(w)
           const r = w.getBoundingClientRect(), f = r.width / w.wide
           goal.x = (e.clientX - r.left) / f
           goal.y = (e.clientY - r.top) / f
@@ -414,12 +432,14 @@
           goal.on = 1
           go()
         }
-        return { move: follow, out: () => { goal.on = 0 }, end: () => { goal.on = 0; return move(w.chips, [{ opacity: 1 }, { opacity: 0 }], 250) } }
+        return { over: follow, move: follow, out: () => { goal.on = 0 }, end: () => { goal.on = 0; return move(w.chips, [{ opacity: 1 }, { opacity: 0 }], 250) } }
       },
     },
   }
 
   // ---------- running order ----------
+  let lastMove = null // where the mouse is, for words that start under it
+  addEventListener('pointermove', e => { lastMove = e }, { passive: true })
   let inside = false, visible = true, held = false, game = null
   if (mouse) {
     slot.addEventListener('pointerenter', e => { inside = true; game?.over?.(e) })
@@ -446,11 +466,12 @@
       const w = words[i], scene = scenes[w.dataset.scene]
       slot.style.width = w.wide + 'em'
       w.classList.add('on')
+      if (mouse && w.dataset.scene === 'brand') { const g = words.find(x => x.dataset.scene === 'graphic'); (window.requestIdleCallback || setTimeout)(() => prints(g)) }
       const passed = () => { if (before) clean(before); before = null }
       await scene.enter(w, passed)
       if (mouse) {
         game = scene.play(w)
-        if (inside) game.over?.()
+        if (inside) game.over?.(lastMove)
       }
       const hold = HOLD - (scene.tail || 0)
       for (let left = hold; left > 0; left -= 100) {

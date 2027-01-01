@@ -26,4 +26,4 @@ Font: DM Sans (SIL Open Font License). Type styles are defined once, at the top 
 
 The animated roles in the Home title live in `src/hero.js` (one scene per role, with its mouse reaction); their colors are at the top of that file.
 
-"Latest Projects" on Home turns on a curved wall while scrolling (`ride` in `build.mjs`, motion in `src/main.js`); its texts are `home.projects` in `src/content/site.json`. The Work page uses `work.projects` in the same file, with summaries.
+"Latest Projects" on Home sits on the sides of a cube that turns while scrolling (`ride` in `build.mjs`, motion in `src/main.js`); its texts are `home.projects` in `src/content/site.json`. The Work page uses `work.projects` in the same file, with summaries.
