@@ -51,13 +51,12 @@ const ratios = (r, h) => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}${h
 const maskLines = lines => lines.map(t => `<span class="mask"><span>${amp(t)}</span></span>`).join('')
 const arrowUpRight = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>'
 // Text whose letters roll up one after another on hover. KERN keeps the font's own letter spacing for split words.
-const KERN = { Wo: -.052, et: -.014, to: -.014, Le: -.022, at: -.011, ke: -.038, wo: -.018 }
+const KERN = { Wo: -.052, To: -.041, et: -.014, to: -.014, Le: -.022, at: -.011, ke: -.038 }
 const roll = text => `<span class="roll" aria-hidden="true">${[...text].map((c, i) => {
   const k = KERN[(text[i - 1] || '') + c], ch = c === ' ' ? '&nbsp;' : attr(c)
   return `<i data-c="${ch}" style="--i:${i}${k ? `;margin-left:${k}em` : ''}">${ch}</i>`
 }).join('')}</span>`
 const pill = (href, text) => `<a class="pill rv" href="${href}" aria-label="${attr(text)}">${roll(text)}</a>`
-const chevron = '<svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 5l7 7-7 7"/></svg>'
 
 // ---------- shared sections ----------
 const NAV = [['Home', '', 'home'], ['Work', 'work', 'work'], ['About', 'about', 'about'], ['Contact', 'contact', 'contact']]
@@ -67,7 +66,7 @@ const nav = (root, page) => `
 <header class="nav" id="top">
   <a class="logo" href="${link(root, '')}" aria-label="Home"><img src="${root}media/logo.svg" alt="" width="56" height="40"></a>
   <button class="dots" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><i></i></button>
-  <a class="nav-cta" href="${root}contact" aria-label="Get in touch"><span class="line">${roll('Get in touch')}</span></a>
+  <a class="nav-cta" href="${root}contact" aria-label="Get in Touch"><span class="line">${roll('Get in Touch')}</span></a>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <button class="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -81,7 +80,7 @@ const cta = root => `
 <section class="cta">
   <p class="rv">Think I’d fit your project?</p>
   <h2>${maskLines(['Get in touch!'])}</h2>
-  ${pill(root + 'contact', "Let's chat!")}
+  ${pill(root + 'contact', "Let's Chat!")}
 </section>`
 
 const footer = () => {
@@ -92,7 +91,7 @@ const footer = () => {
   <div class="foot">
     <p class="rv">${site.copyright}</p>
     <div class="rv"><a class="ul" href="${site.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${roll('LinkedIn')}${arrowUpRight}</a></div>
-    <div class="rv"><a class="ul" href="#top" data-top aria-label="Go back to top">${roll('Go back to top')}</a></div>
+    <div class="rv"><a class="ul" href="#top" data-top aria-label="Go Back to Top">${roll('Go Back to Top')}</a></div>
   </div>
 </footer>`
 }
@@ -192,7 +191,7 @@ const home = root => {
     <ul>${p.tags.map(t => `<li>${amp(t)}</li>`).join('')}</ul></div>
   </a>`).join('')}
 </section>
-<section class="other rv"><a href="${root}work" aria-label="Other work"><span class="line">${roll('Other work')}</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
+<section class="other rv"><a href="${root}work" aria-label="Other Work"><span class="line">${roll('Other Work')}</span>${arrowUpRight}</a></section>${experience(false)}${zoom(root, 'media/home/posters.webp')}${cta(root)}`
 }
 
 const work = root => `
@@ -231,7 +230,7 @@ const contact = root => {
       <input class="rv" name="name" type="text" placeholder="Name" aria-label="Name" autocomplete="name" required>
       <input class="rv" name="email" type="email" placeholder="E-Mail" aria-label="E-mail" autocomplete="email" required>
       <textarea class="rv" name="message" placeholder="Message" aria-label="Message" required></textarea>
-      <button class="rv" type="submit" aria-label="Send email">${roll('Send email')}</button>
+      <button class="rv" type="submit" aria-label="Send Email">${roll('Send Email')}</button>
       <p class="form-note" role="status"></p>
     </form>
   </div>
@@ -247,7 +246,7 @@ const contact = root => {
 // ---------- case studies ----------
 const more = (root, list) => `
 <section class="more">
-  <div class="marquee works rv" aria-hidden="true"><div class="track">${'<span>More works</span><span class="dim">More works</span>'.repeat(8)}</div></div>
+  <div class="marquee works rv" aria-hidden="true"><div class="track">${'<span>More Works</span><span class="dim">More Works</span>'.repeat(8)}</div></div>
   <h2 class="vh">More works</h2>
   <div class="cards">${list.map(c => card(root, c)).join('')}</div>
 </section>`
@@ -266,10 +265,9 @@ const BLOCKS = {
   stagger: (b, root) => `<section class="b-media stagger cap">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   personas: (b, root) => `<section class="b-media personas cap">${b.items.map(m => figure(root, m, 'inset')).join('')}</section>`,
   stats: (b, root) => `<section class="b-stats">${b.items.map(s => `<div class="rv"><img src="${root}${s.icon}" alt="" loading="lazy"><p>${amp(s.text)}</p></div>`).join('')}</section>`,
-  carousel: (b, root) => `<section class="b-media carousel cap rv" aria-roledescription="carousel" aria-label="${attr(b.caption)}">
-  <div class="slides" tabindex="0">${b.items.map((s, i) => `<div class="slide">${img(root, s, { alt: `${b.caption}, ${i + 1} of ${b.items.length}`, sizes: '(min-width:1280px) 823px, 100vw' })}</div>`).join('')}</div>
-  <div class="slide-ui"><button type="button" class="prev" aria-label="Previous">${chevron}</button><div class="slide-dots">${b.items.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}"></button>`).join('')}</div><button type="button" class="next" aria-label="Next">${chevron}</button></div>
-  <p class="caption">${amp(b.caption)}</p></section>`,
+  // Thumbnails that grow into a large view when clicked (main.js). Without scripts they open the image file.
+  gallery: (b, root) => `<section class="b-media gallery cap"><ul>${b.items.map((s, i) => `<li class="rv"><a class="thumb" href="${root}${s}" aria-label="Enlarge image ${i + 1} of ${b.items.length}">${img(root, s, { alt: `${b.caption}, ${i + 1} of ${b.items.length}`, sizes: '(min-width:1280px) 480px, 50vw' })}</a></li>`).join('')}</ul>
+  <p class="caption rv">${amp(b.caption)}</p></section>`,
 }
 
 const caseStudy = (d, kind) => root => `
@@ -290,7 +288,7 @@ ${d.blocks.map(b => BLOCKS[b.type](b, root)).join('\n')}${more(root, d.more)}
 </article>`
 
 const missing = () => `
-<section class="missing"><h1>${maskLines(['Page not found'])}</h1>${pill('./', 'Go home')}</section>`
+<section class="missing"><h1>${maskLines(['Page not found'])}</h1>${pill('./', 'Go Home')}</section>`
 
 // ---------- write everything ----------
 rmSync(OUT, { recursive: true, force: true })

@@ -120,23 +120,72 @@
     addEventListener('pageshow', () => badge.classList.remove('on'))
   }
 
-  // Image carousels
-  $$('.carousel').forEach(c => {
-    const track = $('.slides', c), slides = $$('.slide', c), marks = $$('.slide-dots button', c)
-    let at = 0
-    const step = () => slides[1].offsetLeft - slides[0].offsetLeft
-    const go = i => track.scrollTo({ left: step() * i, behavior: calm ? 'auto' : 'smooth' })
-    const sync = () => {
-      at = Math.round(track.scrollLeft / step())
-      $('.prev', c).disabled = at === 0
-      $('.next', c).disabled = at === slides.length - 1
-      marks.forEach((m, i) => i === at ? m.setAttribute('aria-current', 'true') : m.removeAttribute('aria-current'))
+  // Thumbnail grids: a click makes the image grow from its place in the grid to a large view
+  $$('.gallery').forEach(gallery => {
+    const thumbs = $$('.thumb', gallery), view = document.createElement('dialog')
+    const chevron = '<svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 5l7 7-7 7"/></svg>'
+    view.className = 'viewer'
+    view.setAttribute('aria-label', $('.caption', gallery).textContent)
+    view.innerHTML = `<img alt=""><button type="button" class="close" aria-label="Close"><svg viewBox="0 0 24 24" width="20" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M5 5l14 14M19 5L5 19"/></svg></button>
+      <button type="button" class="prev" aria-label="Previous image">${chevron}</button><button type="button" class="next" aria-label="Next image">${chevron}</button><p aria-live="polite"></p>`
+    gallery.append(view)
+    const big = $('img', view)
+    let at = 0, closing = false
+    const put = i => {
+      thumbs[at].style.visibility = ''
+      at = (i + thumbs.length) % thumbs.length
+      const small = $('img', thumbs[at])
+      thumbs[at].style.visibility = 'hidden'
+      big.style.backgroundImage = `url("${small.currentSrc || small.src}")`
+      big.src = thumbs[at].href
+      big.alt = small.alt
+      $('p', view).textContent = `${at + 1} / ${thumbs.length}`
     }
-    marks.forEach((m, i) => m.addEventListener('click', () => go(i)))
-    $('.prev', c).addEventListener('click', () => go(at - 1))
-    $('.next', c).addEventListener('click', () => go(at + 1))
-    track.addEventListener('scroll', sync, { passive: true })
-    sync()
+    // Moves the large image between the thumbnail's place and the middle of the screen
+    const grow = back => {
+      const a = thumbs[at].getBoundingClientRect(), b = big.getBoundingClientRect()
+      const small = { transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px, ${a.top + a.height / 2 - b.top - b.height / 2}px) scale(${a.width / b.width})` }
+      return big.animate(back ? [{ transform: 'none' }, small] : [small, { transform: 'none' }], { duration: calm ? 0 : back ? 400 : 600, easing: 'cubic-bezier(.22,.8,.2,1)', fill: back ? 'forwards' : 'none' })
+    }
+    const close = async () => {
+      if (closing) return
+      closing = true
+      view.classList.remove('on')
+      const move = grow(true)
+      await move.finished
+      thumbs[at].style.visibility = ''
+      view.close()
+      move.cancel()
+      document.documentElement.style.overflow = ''
+      lenis?.start()
+      thumbs[at].focus({ preventScroll: true })
+      closing = false
+    }
+    const step = n => {
+      if (closing) return
+      put(at + n)
+      big.animate([{ opacity: 0, transform: `translateX(${calm ? 0 : n * 40}px)` }, { opacity: 1, transform: 'none' }], { duration: 350, easing: 'ease-out' })
+    }
+    thumbs.forEach((t, i) => t.addEventListener('click', e => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return
+      e.preventDefault()
+      put(i)
+      lenis?.stop()
+      document.documentElement.style.overflow = 'hidden'
+      view.showModal()
+      grow()
+      view.offsetWidth // register the start state so the fade runs
+      view.classList.add('on')
+    }))
+    $('.prev', view).addEventListener('click', () => step(-1))
+    $('.next', view).addEventListener('click', () => step(1))
+    view.addEventListener('click', e => { if (e.target === view || e.target.closest('.close')) close() })
+    view.addEventListener('cancel', e => { e.preventDefault(); close() })
+    view.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); close() }
+      if (e.key === 'ArrowLeft') step(-1)
+      if (e.key === 'ArrowRight') step(1)
+    })
   })
 
   // Contact form
