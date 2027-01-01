@@ -70,7 +70,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .greet .preloader.done{transform:translateY(-100%)}
 .preloader p{font:600 48px/60px var(--sans)}
 .preloader i{width:124px;height:4px;background:rgb(255 255 255/.25);overflow:hidden}
-.preloader i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 0;animation:load var(--load,3.85s) linear both}
+.preloader i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 0;animation:load var(--load,3.12s) linear both}
 @keyframes load{from{transform:scaleX(0)}}
 .hero{padding-top:195px;text-align:center}
 @media (min-width:810px){.hero{padding-top:243px}}

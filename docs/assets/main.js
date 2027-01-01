@@ -73,7 +73,7 @@
   $$('video').forEach(v => videos.observe(v))
 
   // Home greeting (a small script in the page head decides if it plays)
-  const FIRST = 700, EACH = 450 // milliseconds each greeting stays on screen
+  const FIRST = 600, EACH = 360 // milliseconds each greeting stays on screen
   const loader = $('.preloader')
   if (loader && !calm && document.documentElement.classList.contains('greet')) {
     const greetings = JSON.parse(loader.dataset.words), p = $('p', loader)
