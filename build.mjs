@@ -66,7 +66,7 @@ const nav = (root, page) => `
 <header class="nav" id="top">
   <a class="logo" href="${link(root, '')}" aria-label="Home"><img src="${root}media/logo.svg" alt="" width="56" height="40"></a>
   <button class="dots" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i><i></i></button>
-  <a class="nav-cta" href="${root}contact" aria-label="Get in Touch"><span class="line">${roll('Get in Touch')}</span></a>
+  <a class="nav-cta" href="${root}contact" aria-label="Get in touch"><span class="line">${roll('Get in touch')}</span></a>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <button class="menu-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M5 5l14 14M19 5L5 19"/></svg></button>
