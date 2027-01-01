@@ -4,7 +4,7 @@
   "meta": [
     [
       "Client",
-      "KIERO"
+      "Kiero"
     ],
     [
       "Year",
@@ -12,11 +12,11 @@
     ],
     [
       "Category",
-      "UX/UI Design"
+      "UX/UI design"
     ],
     [
-      "Live Project",
-      "link",
+      "Live project",
+      "Link",
       "https://kiero.co"
     ]
   ],
@@ -143,14 +143,14 @@
     {
       "href": "project-tenenbaum-web",
       "title": "Tenenbaum &amp; S.",
-      "tags": "UX/UI, Web Design",
+      "tags": "UX/UI, web design",
       "year": "2023",
       "img": "media/cards/tenenbaum.webp"
     },
     {
       "href": "projects/the-vault",
       "title": "The Vault",
-      "tags": "Branding, Digital",
+      "tags": "Branding, digital",
       "year": "2023",
       "img": "media/cards/the-vault.webp"
     }

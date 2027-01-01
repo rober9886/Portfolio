@@ -1,5 +1,5 @@
 {
-  "title": "megaverse Crm",
+  "title": "Megaverse CRM",
   "intro": "This is a detailed case study about the creative process towards developing a new brand identity for Megaverse Valet, a SaaS Startup in Canada that wanted to reintroduce itself to the industry to accurately reflect the company’s updated scale and value proposition. To see the final solution directly use <a href=\"./project-megaverse-branding#before-after\">this link</a>.",
   "meta": [
     [
@@ -12,11 +12,11 @@
     ],
     [
       "Category",
-      "Brand Identity, Logo"
+      "Brand identity, logo"
     ],
     [
-      "industry",
-      "Startup, saas"
+      "Industry",
+      "Startup, SaaS"
     ]
   ],
   "blocks": [
@@ -25,14 +25,14 @@
     },
     {
       "type": "heading",
-      "text": "DISCOVERY"
+      "text": "Discovery"
     },
     {
       "type": "text",
       "body": [
         "<p>We started the project by giving the Megaverse team a worksheet with short-answer questions and clickable multiple-choice options. It’s an efficient way to get to know the brand, and the exercises help the client give language to aspects of their business they might not have articulated before. The answers serve as a creative brief we can refer back to during the brand creation process. </p>"
       ],
-      "label": "DESIGN BRIEF"
+      "label": "Design brief"
     },
     {
       "type": "media",
@@ -57,12 +57,12 @@
     },
     {
       "type": "heading",
-      "text": "DESIGN"
+      "text": "Design"
     },
     {
       "type": "text",
       "body": [
-        "<h3>Exploring Many Paths…</h3>",
+        "<h3>Exploring many paths…</h3>",
         "<p>There was a lot of process and critique time with the Megaverse logo. Capturing the correct mood and feel for a startup dedicated to helping other businesses on their way to success requires a lot of insight.</p><p>The ideation and brainstorming began with mind mapping and quick sketches. I went through a lot of different concepts alongside our junior designer, going from the universe concept to monograms, workflow management, and a couple of other crazy ideas. Finally, we had 6 solid options with shapes and reference-only colors, to decide the final concept to work with and turn into a fully functional logo.</p>"
       ],
       "label": "Concepts"
@@ -102,7 +102,7 @@
       "body": [
         "<p>With the final concept, we achieve the goal of representing the friendly and supportive nature of the company through the use of round shapes, which are proven to send a positive emotional message of commitment, protection, and flow.</p><p>Using a subtle perspective and extruding the letter we communicate a sense of power and success, we are a bold brand and we are here to help you grow and achieve your full potential.</p><p>The singularity and memorability aspects are ensured with a customized, designed-from-scratch letter M and the planetary ring add-on to provide a deeper connection with the company's name: Mega-verse.</p>"
       ],
-      "label": "FINAL<br>COncept"
+      "label": "Final<br>concept"
     },
     {
       "type": "text",
@@ -110,7 +110,7 @@
         "<h3>Done with the creative process. Start with the design work.</h3>",
         "<p>Having a clearly defined logo concept it was time to dwell into the polishing process of the symbol until we could determine that the isotype was optimal and fully functional for both physical and digital spaces, and all the applications needed.</p><p>The overall shape of the symbol was nearly perfect, only small edits regarding the round corners' radius were needed. However, the ring seemed a little stiff in the design. Was only one ring enough? What if we could rotate it to merge seamlessly with the extruded letter's perspective? </p>"
       ],
-      "label": "REFINEMENT"
+      "label": "Refinement"
     },
     {
       "type": "media",
@@ -153,7 +153,7 @@
       "body": [
         "<p>When all the necessary edits and iterations on the symbol design were done, it was time to start exploring different combinations of color and typography for the wordmark. We decided to look for a regular sans-serif typeface that could have good synergy with the isotype and avoid making any changes on it so the symbol could be the main point of focus.</p>"
       ],
-      "label": "Color &amp;<br>Wordmark"
+      "label": "Color &amp;<br>wordmark"
     },
     {
       "type": "media",
@@ -209,7 +209,7 @@
     },
     {
       "type": "heading",
-      "text": "Visual Identity"
+      "text": "Visual identity"
     },
     {
       "type": "text",
@@ -340,7 +340,7 @@
       "body": [
         "<p>Due to the length of this case study the whole process for creating a new landing page design for the Megaverse brand is showcased on a separate page. To continue reading about my work with the Megaverse company use <a href=\"./project-megaverse-web\">this link</a> or the card at the end of the page.</p>"
       ],
-      "label": "Landing<br>Page"
+      "label": "Landing<br>page"
     }
   ],
   "hero": {
@@ -375,15 +375,15 @@
   "more": [
     {
       "href": "project-megaverse-web",
-      "title": "MEGAVERSE CRM",
-      "tags": "UI, Web Design",
+      "title": "Megaverse CRM",
+      "tags": "UI, web design",
       "year": "2024",
       "img": "media/megaverse-web/hero.webp"
     },
     {
       "href": "project-tenenbaum-web",
-      "title": "TENENBAUM &amp; S.",
-      "tags": "UX/UI, Web Design",
+      "title": "Tenenbaum &amp; S.",
+      "tags": "UX/UI, web design",
       "year": "2023",
       "img": "media/cards/tenenbaum.webp"
     }

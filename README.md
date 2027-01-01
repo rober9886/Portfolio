@@ -22,4 +22,4 @@ Copy a file in `src/content/`, add its name to `CASES` or `PROJECTS` at the top 
 
 When the site goes live on robertdrodriguez.com, a `CNAME` file in this folder holds the domain. The build copies it into `docs/`.
 
-Fonts: Instrument Sans and Inter Tight (SIL Open Font License). Smooth scrolling: Lenis (MIT).
+Font: DM Sans (SIL Open Font License). Type styles are defined once, at the top of `src/styles.css`. Headlines are in sentence case; only the small labels are all caps. Smooth scrolling: Lenis (MIT).

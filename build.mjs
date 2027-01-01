@@ -51,9 +51,9 @@ const ratios = (r, h) => `style="${r.map((v, i) => `--r${i}:${v}`).join(';')}${h
 const maskLines = lines => lines.map(t => `<span class="mask"><span>${amp(t)}</span></span>`).join('')
 const arrowUpRight = '<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>'
 // Text whose letters roll up one after another on hover. KERN keeps the font's own letter spacing for split words.
-const KERN = { WO: -.044, AB: -.013, TA: -.115, AC: -.049, CT: -.04, AT: -.089, TO: -.054, OT: -.054, BA: -.022 }
+const KERN = { Wo: -.052, et: -.014, to: -.014, Le: -.022, at: -.011, ke: -.038, wo: -.018 }
 const roll = text => `<span class="roll" aria-hidden="true">${[...text].map((c, i) => {
-  const k = KERN[((text[i - 1] || '') + c).toUpperCase()], ch = c === ' ' ? '&nbsp;' : attr(c)
+  const k = KERN[(text[i - 1] || '') + c], ch = c === ' ' ? '&nbsp;' : attr(c)
   return `<i data-c="${ch}" style="--i:${i}${k ? `;margin-left:${k}em` : ''}">${ch}</i>`
 }).join('')}</span>`
 const pill = (href, text) => `<a class="pill rv" href="${href}" aria-label="${attr(text)}">${roll(text)}</a>`
@@ -146,7 +146,7 @@ ${notFound ? `<script>document.write('<base href="' + (location.hostname.endsWit
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="${root}media/favicon.png">
-<link rel="preload" href="${root}assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${root}assets/fonts/dm-sans-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/styles.css?v=${VERSION}">
 <script>document.documentElement.className = 'js'${id === 'home' ? `
 // The greeting plays when Home is the first page opened or is refreshed, not when coming from another page of the site
@@ -186,7 +186,7 @@ const home = root => {
 <section class="latest">
   <div class="latest-head"><h2>${maskLines(['Latest', 'projects'])}</h2><p class="rv">${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
   <a class="project rv" href="${root}${p.href}">
-    <p class="project-n">(0${i + 1}) (Case Study)</p>
+    <p class="project-n">(0${i + 1}) (Case study)</p>
     <div class="project-img">${media(root, p.media, { sizes: '(min-width:1920px) 920px, (min-width:1280px) 720px, 100vw' })}</div>
     <div class="project-text"><div><p class="client">${amp(p.client)}</p><h3>${amp(p.title)}</h3><p>${amp(p.text)}</p></div>
     <ul>${p.tags.map(t => `<li>${amp(t)}</li>`).join('')}</ul></div>
@@ -247,7 +247,7 @@ const contact = root => {
 // ---------- case studies ----------
 const more = (root, list) => `
 <section class="more">
-  <div class="marquee works rv" aria-hidden="true"><div class="track">${'<span>More Works</span><span class="dim">More Works</span>'.repeat(8)}</div></div>
+  <div class="marquee works rv" aria-hidden="true"><div class="track">${'<span>More works</span><span class="dim">More works</span>'.repeat(8)}</div></div>
   <h2 class="vh">More works</h2>
   <div class="cards">${list.map(c => card(root, c)).join('')}</div>
 </section>`

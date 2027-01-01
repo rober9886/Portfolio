@@ -19,11 +19,11 @@
   ],
   "marquee": [
     "Branding",
-    "UX/UI Design",
+    "UX/UI design",
     "Advertising"
   ],
   "home": {
-    "intro": "my name is <br class=\"sm-only\">ROBERTO RODRIGUEZ & I'm a",
+    "intro": "My name is <br class=\"sm-only\">Roberto Rodriguez & I'm a",
     "words": [
       "UX / UI",
       "Web",
@@ -32,49 +32,49 @@
     ],
     "role": "Designer",
     "left": "Based in Florida, USA",
-    "right": "huge fan of digital products, <span>Interactive designs</span> & creating cool stuff",
+    "right": "Huge fan of digital products, <span>interactive designs</span> & creating cool stuff",
     "projectsText": "In my 5+ years of work I've learned that exceptional results come from close collaboration, adaptability, effective time management, and lots of ASAP's.",
     "projects": [
       {
         "href": "project-megaverse-web",
-        "client": "MEGAVERSE CRM",
-        "title": "Helping a Startup Stand Out",
+        "client": "Megaverse CRM",
+        "title": "Helping a startup stand out",
         "text": "Megaverse, a SaaS Startup in Canada that provides business management solutions through its CRM app, wanted to redesign its home / landing page to reflect the company's new brand identity.",
         "tags": [
-          "Brand Design",
-          "UI Design",
-          "Visual Design"
+          "Brand design",
+          "UI design",
+          "Visual design"
         ],
         "media": "media/cards/megaverse-web.webp"
       },
       {
         "href": "project-megaverse-branding",
-        "client": "MEGAVERSE CRM",
-        "title": "Introducing a New Megaverse",
+        "client": "Megaverse CRM",
+        "title": "Introducing a new Megaverse",
         "text": "Helped Megaverse Valet, a SaaS Startup, on the journey to reintroduce itself to the industry, accurately reflecting the company’s updated scale and value proposition.",
         "tags": [
-          "Brand Design",
-          "Logo Design",
-          "Graphic Design"
+          "Brand design",
+          "Logo design",
+          "Graphic design"
         ],
         "media": "media/cards/megaverse-logo.mp4"
       },
       {
         "href": "project-tenenbaum-web",
-        "client": "TENENBAUM & SOLOMON",
-        "title": "Transforming a Law Firm Website",
+        "client": "Tenenbaum & Solomon",
+        "title": "Transforming a law firm website",
         "text": "Led the interaction, UI & visual design process of creating a new website for Tenenbaum & Solomon, with a focus on enhancing the user experience and increasing customer engagement and conversions through their site.",
         "tags": [
-          "UX/UI Design",
-          "Interaction Design",
-          "Visual Design"
+          "UX/UI design",
+          "Interaction design",
+          "Visual design"
         ],
         "media": "media/cards/tenenbaum-phone.webp"
       }
     ]
   },
   "work": {
-    "years": "(2020- 2024)",
+    "years": "(2020 - 2024)",
     "title": [
       "Some past",
       "projects"
@@ -83,42 +83,42 @@
       {
         "href": "project-megaverse-web",
         "title": "Megaverse CRM",
-        "tags": "Web, Interface",
+        "tags": "Web, interface",
         "year": "2024",
         "img": "media/cards/megaverse-web.webp"
       },
       {
         "href": "project-megaverse-branding",
         "title": "Megaverse CRM",
-        "tags": "Brand Identity, Logo",
+        "tags": "Brand identity, logo",
         "year": "2024",
         "img": "media/cards/megaverse-branding.webp"
       },
       {
         "href": "project-tenenbaum-web",
         "title": "Tenenbaum & S.",
-        "tags": "UX/UI, Web Design",
+        "tags": "UX/UI, web design",
         "year": "2023",
         "img": "media/cards/tenenbaum-phone.webp"
       },
       {
         "href": "projects/the-vault",
         "title": "The Vault",
-        "tags": "Branding, Digital",
+        "tags": "Branding, digital",
         "year": "2023",
         "img": "media/cards/the-vault.webp"
       },
       {
         "href": "projects/cerec-depot",
         "title": "Cerec Depot",
-        "tags": "Branding, Web",
+        "tags": "Branding, web",
         "year": "2022",
         "img": "media/cards/cerec-depot.webp"
       },
       {
         "href": "projects/kiero",
         "title": "Kiero",
-        "tags": "UX/UI, Web Design",
+        "tags": "UX/UI, web design",
         "year": "2021",
         "img": "media/cards/kiero-phone.webp"
       }
@@ -127,25 +127,25 @@
   "about": {
     "title": [
       "A little",
-      "Introduction"
+      "introduction"
     ],
     "lead": "I'm a UX/UI & Brand Designer in Florida, USA. However my design journey started in a printing studio, with a lot of solvent ink and fine art Epson photo paper.",
     "text": "Now, as a professional with 5+ years of experience, my expertise covers various areas of the design industry: UX/UI Design, Web Design, Branding and Visual Identity, Motion Graphics, Digital Marketing, and Printed Media.",
     "expertise": [
       {
-        "title": "UX/UI Design",
+        "title": "UX/UI design",
         "text": "Design the overall experience of a digital product, with a focus on usability and user satisfaction."
       },
       {
-        "title": "Web Design",
+        "title": "Web design",
         "text": "Understand client's goals & create user-friendly, engaging websites to reach their target audience."
       },
       {
-        "title": "Brand Identity",
+        "title": "Brand identity",
         "text": "Create and design the visual elements that represent a brand, across all platforms and spaces."
       },
       {
-        "title": "Digital Marketing",
+        "title": "Digital marketing",
         "text": "Create compelling visual content to convert target audiences, including digital ads, landing pages, email marketing design, social media and video content.",
         "short": "Create visual content, including digital ads, landing pages, social media assets, and video content."
       },

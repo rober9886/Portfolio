@@ -1,5 +1,5 @@
 {
-  "title": "megaverse CRM",
+  "title": "Megaverse CRM",
   "intro": "Megaverse, a SaaS Startup in Canada dedicated to providing management solutions for businesses through its CRM app, wanted to redesign its home page to reflect the company's new brand image. This is the second part of a large-scale brand redesign project. To see the first stage of the project use <a href=\"./project-megaverse-branding\">this link</a>.",
   "meta": [
     [
@@ -12,11 +12,11 @@
     ],
     [
       "Category",
-      "WEB, Interface"
+      "Web, interface"
     ],
     [
-      "industry",
-      "Startup, saas"
+      "Industry",
+      "Startup, SaaS"
     ]
   ],
   "blocks": [
@@ -32,7 +32,7 @@
       "body": [
         "<p>As a first approach to creating a new design for the homepage of Megaverse's website, we evaluated the original site, this way we could have a clear view of its problems and how to improve them. For this, we decided to use a variation of the Heuristic Evaluation method by Nielsen Norman but focused on aesthetics, interactivity, and engagement, instead of usability. We took this approach instead of user research because of time constraints, and the fact that the project's goal was more directed towards marketing than user experience.</p>"
       ],
-      "label": "Heuristic<br>Evaluation"
+      "label": "Heuristic<br>evaluation"
     },
     {
       "type": "media",
@@ -57,7 +57,7 @@
       "body": [
         "<p>Besides the heuristic evaluation, I conducted a competitive analysis on 9 other SaaS companies with CRM products, to identify successful UX/UI design cases and effective marketing strategies. While analyzing the structure of their designs I searched for the following features:</p><ul><li>The layout used in the home page and the distribution of content on each section.</li><li>Amount of interactive components besides buttons and links.</li><li>Level of detail on the micro-interactions and whether they provided actual value for the user or were just decoration.</li><li>Visual style used by each company on their website.</li><li>Consistency with the visual identity guidelines of the brand.</li></ul>"
       ],
-      "label": "Competitive<br>ANALYSIS"
+      "label": "Competitive<br>analysis"
     },
     {
       "type": "media",
@@ -108,7 +108,7 @@
     },
     {
       "type": "heading",
-      "text": "DESIGN"
+      "text": "Design"
     },
     {
       "type": "text",
@@ -135,7 +135,7 @@
       "body": [
         "<p>I designed multiple versions of the homepage with a primary focus on showcasing the content in interactive and engaging ways. Finally, I developed 3 high-fidelity mockups to highlight the most effective solutions, demonstrating how the design elements integrate to form a cohesive and visually appealing experience.</p>"
       ],
-      "label": "Visual<br>Exploration"
+      "label": "Visual<br>exploration"
     },
     {
       "type": "media",
@@ -229,7 +229,7 @@
         "<h3>Iterating on the design solution</h3>",
         "<p>I made a second in-depth evaluation of the design solution alongside the stakeholders, and we decided to make 3 further changes to address issues regarding brand consistency and the client's input on some features:</p><ul><li>At the start of the design process, we didn't include a social proof section on the wireframe because the company had no content related to the client's success stories, however at this stage of the design process this had changed, and we seized the opportunity to include such critical information on the design.</li><li>The hero section layout seemed unbalanced, so we decided to rearrange the elements on the page to make better use of the white space.</li><li>Even though purple was part of the brand color palette a purple-blue gradient was not, we decided to change it for the brand blue-green gradient and keep consistency with the brand guidelines</li></ul>"
       ],
-      "label": "Final<br>Details"
+      "label": "Final<br>details"
     },
     {
       "type": "media",
@@ -306,7 +306,7 @@
     {
       "href": "project-megaverse-branding",
       "title": "Megaverse CRM",
-      "tags": "Brand Identity, Logo",
+      "tags": "Brand identity, logo",
       "year": "2024",
       "img": "media/megaverse-branding/19.webp"
     },
