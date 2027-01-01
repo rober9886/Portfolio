@@ -181,7 +181,7 @@ const home = root => {
   <div class="hero-title rv" aria-hidden="true"><div class="hero-word">${h.words.map((w, i) => `<span data-scene="${['ux', 'web', 'brand', 'graphic'][i]}"${i ? '' : ' class="on"'}>${w}</span>`).join('')}</div><p class="hero-role">${h.role}</p></div>
   <div class="hero-foot"><p class="rv">${h.left}</p><p class="rv">${amp(h.right)}</p></div>
 </section>
-<section class="hero-video rv">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</section>${logos(root)}
+<section class="hero-video rv"><div class="frame">${video(root, 'media/home/hero.mp4', { cls: 'wide' })}${video(root, 'media/home/hero-mobile.mp4', { cls: 'narrow' })}</div></section>${logos(root)}
 <section class="latest">
   <div class="latest-head"><h2>${maskLines(['Latest', 'Projects'])}</h2><p class="rv">${amp(h.projectsText)}</p></div>${h.projects.map((p, i) => `
   <a class="project rv" href="${root}${p.href}">

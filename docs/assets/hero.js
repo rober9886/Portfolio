@@ -1,8 +1,8 @@
 // Home title: each role acts itself out, then visitors can play with it while it stays on screen.
 //   UX / UI  a cursor drags the word into place · move it, scale it by the corners, rotate it just outside them
-//   Web      a browser grows from phone to desktop around the word · scroll the wireframe site inside
+//   Web      a browser grows from phone to desktop around the word · scroll the wireframe site inside, word included
 //   Brand    each letter is drawn from its own outline and tries the brand colors · a handle changes the weight
-//   Graphic  stamped in cyan, magenta, yellow and black until it turns white · the mouse brings the print dots back
+//   Graphic  a curtain in cyan, magenta, yellow and black sweeps over Brand and leaves it white · the mouse brings out print dots
 // Sizes are in em, so everything scales with the title. main.js sends "site:ready" when the page may start moving.
 (() => {
   const title = document.querySelector('.hero-title')
@@ -70,13 +70,18 @@
   }
 
   // The wireframe site inside the browser: layout blocks only
-  const SITE = `<div class="wf-nav"><b></b><span><b></b><b></b><b></b></span><b class="wf-key"></b></div>
-    <div class="wf-hero"><div><b></b><b></b><b class="wf-thin"></b><b class="wf-key"></b></div><div class="wf-img"></div></div>
+  const SITE = `<div class="wf-hero"><div><b></b><b></b><b class="wf-thin"></b><b class="wf-key"></b></div><div class="wf-img"></div></div>
     <div class="wf-cards">${'<div><div class="wf-img"></div><b></b><b class="wf-thin"></b></div>'.repeat(3)}</div>
     <div class="wf-row"><div class="wf-img"></div><div><b></b><b class="wf-thin"></b><b class="wf-thin"></b><b class="wf-thin"></b></div></div>
     <div class="wf-band"><b></b><b class="wf-key"></b></div>
     <div class="wf-foot"><b></b><b></b><b></b><b></b></div>`
 
+  const INKS = [
+    { ink: 'rgb(0,174,239)', chip: '#00aeef', angle: 15, dx: -.03, dy: -.014 },
+    { ink: 'rgb(236,0,140)', chip: '#ec008c', angle: 75, dx: .028, dy: -.01 },
+    { ink: 'rgb(255,242,0)', chip: '#fff200', angle: 0, dx: .002, dy: .03 },
+    { ink: '#000', chip: '#0a0a0a', angle: 45, dx: 0, dy: 0, key: true },
+  ]
   // Draws a word as a halftone print: one turned grid of dots per ink, cut to the letters. The process inks add up
   // to white on the black page, so full dots give a solid white word; smaller dots show the separate inks.
   const printer = w => {
@@ -90,12 +95,7 @@
     const ctx = canvas.getContext('2d'), shape = new Path2D()
     w.letters.forEach(b => shape.addPath(new Path2D(GLYPHS[b.dataset.c]), new DOMMatrix([k / 1000, 0, 0, k / 1000, (pad + b.spot.x) * k, (pad + BASE) * k])))
     ctx.lineWidth = .11 * k // only dots on or near the letters are kept
-    const plates = [
-      { ink: 'rgb(0,174,239)', chip: '#00aeef', angle: 15, dx: -.03, dy: -.014, tilt: -7 },
-      { ink: 'rgb(236,0,140)', chip: '#ec008c', angle: 75, dx: .028, dy: -.01, tilt: 6 },
-      { ink: 'rgb(255,242,0)', chip: '#fff200', angle: 0, dx: .002, dy: .03, tilt: -5 },
-      { ink: '#000', chip: '#0a0a0a', angle: 45, dx: 0, dy: 0, tilt: 4, key: true },
-    ].map(p => {
+    const plates = INKS.map(p => {
       const c = document.createElement('canvas')
       c.width = W
       c.height = H
@@ -104,27 +104,23 @@
         const x = W / 2 + (i * cos - j * sin) * step, y = H / 2 + (i * sin + j * cos) * step
         if (ctx.isPointInPath(shape, x, y) || ctx.isPointInStroke(shape, x, y)) dots.push(x, y)
       }
-      return { ...p, c, x2: c.getContext('2d'), dots, alpha: 0, scale: 1, turn: 0 }
+      return { ...p, c, x2: c.getContext('2d'), dots }
     })
-    const print = { canvas: holder, plates, tone: .3, off: 1, jolt: 0, spot: null }
+    const print = { canvas: holder, spot: null }
     print.draw = () => {
-      const s = print.spot, sx = s && (s.x + pad) * k, sy = s && (s.y + pad) * k, reach = .85 * k
+      const s = print.spot, sx = (s.x + pad) * k, sy = (s.y + pad) * k, off = s.on * .5, reach = .85 * k
       ctx.setTransform(1, 0, 0, 1, 0, 0)
       ctx.clearRect(0, 0, W, H)
       for (const p of plates) {
-        if (!p.alpha) continue
-        const g = p.x2, off = s ? s.on * .5 : print.off
+        const g = p.x2
         g.globalCompositeOperation = 'source-over'
         g.clearRect(0, 0, W, H)
         g.fillStyle = p.ink
         g.beginPath()
         for (let i = 0; i < p.dots.length; i += 2) {
           const x = p.dots[i], y = p.dots[i + 1]
-          let tone = print.tone
-          if (s) {
-            const d = Math.hypot(x - sx, y - sy) / reach
-            tone = d < 1 ? 1 - s.on * .78 * (1 - d * d * (3 - 2 * d)) : 1
-          } else tone = clamp(tone + (y / H - .5) * .35 * (1 - tone), 0, 1) // a little heavier towards the bottom
+          const d = Math.hypot(x - sx, y - sy) / reach
+          const tone = d < 1 ? 1 - s.on * .78 * (1 - d * d * (3 - 2 * d)) : 1
           const r = p.key ? step * .42 * (1 - tone) : step * mix(.16, .76, tone)
           if (r < .25) continue
           g.moveTo(x + r, y)
@@ -137,14 +133,8 @@
         g.fill(shape)
         g.setTransform(1, 0, 0, 1, 0, 0)
         ctx.globalCompositeOperation = p.key ? 'destination-out' : 'lighter'
-        ctx.globalAlpha = p.alpha
-        ctx.setTransform(1, 0, 0, 1, W / 2, H / 2 + print.jolt * k)
-        ctx.rotate(p.turn * Math.PI / 180)
-        ctx.scale(p.scale, p.scale)
-        ctx.drawImage(p.c, -W / 2, -H / 2)
-        ctx.setTransform(1, 0, 0, 1, 0, 0)
+        ctx.drawImage(p.c, 0, 0)
       }
-      ctx.globalAlpha = 1
       ctx.globalCompositeOperation = 'source-over'
     }
     return print
@@ -230,17 +220,21 @@
 
     web: {
       async enter(w) {
-        const win = el('win', w, '<s><u></u><u></u><u></u></s><em>390</em><div class="page"><div class="site">' + SITE + '</div></div><i class="bar"></i>')
-        const line = el('line', w), solid = el('solid', w), size = win.querySelector('em'), page = win.querySelector('.page')
+        const win = el('win', w, '<s><u></u><u></u><u></u></s><em>390</em><div class="page"><div class="wf-word"></div><div class="site">' + SITE + '</div></div><i class="bar"></i>')
+        const word = win.querySelector('.wf-word'), line = el('line', word), solid = el('solid', word), size = win.querySelector('em'), page = win.querySelector('.page'), site = win.querySelector('.site')
         const full = w.wide + .3, phone = .74, small = (phone - .24) / w.wide
         w.letters.forEach(b => { line.append(b.cloneNode(true)); solid.append(b.cloneNode(true)); b.style.opacity = 0 })
         w.style.setProperty('--fill', 0)
+        win.style.height = full * 10 / 17 + 'em' // about 16:9 once it is at full width
         title.classList.add('tall')
+        // the word lives inside the page, exactly over its place in the title
+        const a = w.getBoundingClientRect(), c = page.getBoundingClientRect()
+        word.style.cssText = `left:${a.left - c.left}px;top:${a.top - c.top}px;width:${w.wide}em`
         const set = (t, px) => {
           const s = mix(small, 1, t)
           win.style.width = mix(phone, full, t) + 'em'
           line.style.transform = `scale(${s})`
-          page.style.top = .26 + .74 * s + 'em'
+          site.style.marginTop = .15 + .72 * s + 'em'
           size.textContent = Math.round(px)
         }
         set(0, 390)
@@ -269,8 +263,11 @@
         const taken = () => { mine = true; busy = performance.now() + 1800 }
         for (const n of ['wheel', 'touchstart', 'touchmove']) page.addEventListener(n, taken, { passive: true })
         w.page = page
-        const far = (page.scrollHeight - page.clientHeight) * .55
-        await tween(1000, t => { if (!mine) page.scrollTop = far * t }, t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2)
+        const far = page.scrollHeight - page.clientHeight, ease = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2
+        const roll = t => { if (!mine) page.scrollTop = far * .6 * t }
+        await tween(1000, roll, ease)
+        await wait(250)
+        await tween(900, t => roll(1 - t), ease)
       },
       play(w) {
         const page = w.page
@@ -292,11 +289,19 @@
           if (!on) { on = true; requestAnimationFrame(glide) }
         }
         w.addEventListener('wheel', wheel, { passive: false })
-        return { end: () => { w.removeEventListener('wheel', wheel); title.classList.remove('tall'); return move(w.querySelector('.win'), [{ opacity: 1 }, { opacity: 0 }], 300) } }
+        return { end: async () => {
+          w.removeEventListener('wheel', wheel)
+          const from = page.scrollTop
+          if (from) await tween(450, t => { page.scrollTop = from * (1 - t) })
+          w.letters.forEach(b => { b.style.opacity = 1 })
+          title.classList.remove('tall')
+          await move(w.querySelector('.win'), [{ opacity: 1 }, { opacity: 0 }], 300)
+        } }
       },
     },
 
     brand: {
+      hold: 500, // the curtain of Graphic follows quickly
       async enter(w) {
         const ends = [w.letters[0].spot.x + .045, w.letters.at(-1).spot.x + w.letters.at(-1).spot.w - .012]
         const grid = ['cap', 'mid', 'base'].map(n => el('rule ' + n, w))
@@ -360,29 +365,27 @@
     },
 
     graphic: {
-      async enter(w) {
-        const print = w.print = printer(w), { plates } = print
+      covers: true, // the word before stays until the curtain has passed over it
+      async enter(w, passed) {
         w.letters.forEach(b => { b.style.opacity = 0 })
-        const chips = el('chips', w, plates.map(p => `<u style="--ink:${p.chip}"></u>`).join(''))
-        // four stamps, each one printed slightly off
-        for (const [i, p] of plates.entries()) {
-          setTimeout(() => chips.children[i].classList.add('on'), 170)
-          await tween(210, t => { p.alpha = Math.min(1, t * 1.6); p.scale = mix(1.5, 1, t); p.turn = mix(p.tilt, 0, t); print.draw() }, t => t * t * t)
-          tween(220, t => { print.jolt = (1 - t) * .022; print.draw() })
-          await wait(190)
-        }
-        await wait(380)
-        // the dots swell and slide into register until only white is left
-        await tween(900, t => { print.tone = mix(.3, 1, t); print.off = 1 - t; print.draw() }, t => t < .5 ? 4 * t ** 3 : 1 - 4 * (1 - t) ** 3)
+        const chips = w.chips = el('chips', w, INKS.map(p => `<u style="--ink:${p.chip}"></u>`).join(''))
+        const curtain = el('curtain', w), sheets = INKS.map(p => { const c = el('sheet', curtain); c.style.background = p.key ? 'var(--bg)' : p.chip; return c })
+        const text = el('sheet', curtain)
+        w.letters.forEach(b => { const c = b.cloneNode(true); c.style.opacity = 1; text.append(c) })
+        await Promise.all([...sheets, text].map((c, i) => {
+          const last = i >= 3
+          if (sheets[i]) setTimeout(() => chips.children[i].classList.add('on'), 250 + i * 110)
+          return move(c, [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], 850, SOFT, (last ? 3 : i) * 110).then(() => { if (!i) passed() })
+        }))
         w.letters.forEach(b => { b.style.opacity = 1 })
-        print.canvas.style.opacity = 0
-        move(chips, [{ opacity: 1 }, { opacity: 0 }], 300)
+        curtain.remove()
       },
       play(w) {
-        const { print } = w, spot = { x: 0, y: 0, on: 0 }, goal = { x: 0, y: 0, on: 0 }
+        let print = null
+        const spot = { x: 0, y: 0, on: 0 }, goal = { x: 0, y: 0, on: 0 }
         let running = false
         const frame = () => {
-          if (!print.canvas.isConnected) return
+          if (!w.contains(print.canvas)) return
           spot.x += (goal.x - spot.x) * .2
           spot.y += (goal.y - spot.y) * .2
           spot.on += (goal.on - spot.on) * .12
@@ -396,6 +399,7 @@
         }
         const go = () => { if (!running) { running = true; requestAnimationFrame(frame) } }
         const follow = e => {
+          print ||= printer(w)
           const r = w.getBoundingClientRect(), f = r.width / w.wide
           goal.x = (e.clientX - r.left) / f
           goal.y = (e.clientY - r.top) / f
@@ -403,7 +407,7 @@
           goal.on = 1
           go()
         }
-        return { move: follow, out: () => { goal.on = 0 }, end: () => { goal.on = 0 } }
+        return { move: follow, out: () => { goal.on = 0 }, end: () => { goal.on = 0; return move(w.chips, [{ opacity: 1 }, { opacity: 0 }], 250) } }
       },
     },
   }
@@ -430,16 +434,18 @@
   }
 
   const run = async () => {
+    let before = null
     for (let i = 0; ; i = (i + 1) % words.length) {
       const w = words[i], scene = scenes[w.dataset.scene]
       slot.style.width = w.wide + 'em'
       w.classList.add('on')
-      await scene.enter(w)
+      const passed = () => { if (before) clean(before); before = null }
+      await scene.enter(w, passed)
       if (mouse) {
         game = scene.play(w)
         if (inside) game.over?.()
       }
-      for (let left = HOLD; left > 0; left -= 100) {
+      for (let left = scene.hold || HOLD; left > 0; left -= 100) {
         await wait(100)
         if (inside || held || !visible || document.hidden || performance.now() < busy) left = Math.max(left, 900)
       }
@@ -449,6 +455,7 @@
       await scene.leave?.(w)
       w.letters.forEach(b => { b.style.opacity = 1 })
       w.querySelectorAll('i').forEach(i => i.remove())
+      if (scenes[words[(i + 1) % words.length].dataset.scene].covers) { before = w; continue }
       await Promise.all(w.letters.map((b, n) => move(b, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-.3em)' }], 320, 'cubic-bezier(.5,0,.8,.4)', n * 28)))
       clean(w)
     }

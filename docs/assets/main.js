@@ -20,6 +20,26 @@
   }, { passive: true })
   nav.addEventListener('focusin', () => nav.classList.remove('hide'))
 
+  // Home video: a window of 75% opens to the full screen while it scrolls in, stays a moment, and closes on the way out
+  const film = $('.hero-video')
+  if (film && !calm) {
+    film.classList.add('opens')
+    const frame = film.firstElementChild, ease = t => t * t * (3 - 2 * t)
+    const part = (v, a, b) => ease(Math.min(1, Math.max(0, (v - a) / (b - a))))
+    const size = () => {
+      const r = film.getBoundingClientRect(), h = innerHeight
+      if (r.bottom < 0 || r.top > h) return
+      const shut = 1 - part(-r.top, -.8 * h, .22 * h), out = part(-r.top, .62 * h, 1.45 * h), s = Math.max(shut, out)
+      frame.style.setProperty('--side', 12.5 * s + '%')
+      frame.style.setProperty('--bottom', 25 * shut + '%')
+      frame.style.setProperty('--top', 25 * out + '%')
+      frame.style.setProperty('--round', 16 * s + 'px')
+    }
+    addEventListener('scroll', size, { passive: true })
+    addEventListener('resize', size)
+    size()
+  }
+
   // Menu
   const menu = $('.menu'), dots = $('.dots')
   const behind = [nav, $('main'), $('.footer')]
