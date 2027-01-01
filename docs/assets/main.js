@@ -51,6 +51,11 @@
     let layers = [], unit = 0, active = false
     const measure = () => {
       unit = pieces[0].offsetWidth
+      // on phones the labels sit right under the title, which can take one or two lines
+      pieces.forEach(p => {
+        const info = $('.piece-info', p), tags = $('.piece-tags', p)
+        tags.style.top = innerWidth < 810 ? info.offsetTop + info.offsetHeight + 12 + 'px' : ''
+      })
       layers = pieces.map(p => [...p.children].map(e => ({ e, ...KINDS[e.className], x: e.offsetLeft + e.offsetWidth / 2 - unit / 2 })))
     }
     // Which project is in front: 0, 1, 2… It lingers a little on every project

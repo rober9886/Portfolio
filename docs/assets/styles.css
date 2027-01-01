@@ -263,7 +263,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .piece-info h3{font:var(--h4);margin-top:8px}
 @media (min-width:810px){.piece-info h3{margin-top:10px}}
 @media (min-width:1280px){.piece-info h3{margin-top:12px}}
-.piece-tags{color:#dbdbdb;top:110vw}
+.piece-tags{color:#dbdbdb;top:calc(90vw + 102px)}
 @media (min-width:810px){.piece-tags{top:calc(2*var(--u))}}
 @media (min-width:1280px){.piece-tags{top:calc(3.5*var(--u))}}
 .piece:nth-child(odd) .piece-name,.piece:nth-child(odd) .piece-info{left:calc(7*var(--u))}

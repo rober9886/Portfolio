@@ -233,7 +233,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .piece-info p,.piece-tags{font:var(--label);font-size:@[13px|14px|16px|16px];text-transform:uppercase;color:var(--grey);white-space:nowrap}
 .piece-info b{color:#ffd60a;font-weight:inherit}
 .piece-info h3{font:var(--h4);margin-top:@[8px|10px|12px|12px]}
-.piece-tags{color:#dbdbdb;top:@[110vw|calc(2*var(--u))|calc(3.5*var(--u))|calc(3.5*var(--u))]}
+.piece-tags{color:#dbdbdb;top:@[calc(90vw + 102px)|calc(2*var(--u))|calc(3.5*var(--u))|calc(3.5*var(--u))]}
 .piece:nth-child(odd) .piece-name,.piece:nth-child(odd) .piece-info{left:calc(@[7|4.5|4.5|4.5]*var(--u))}
 .piece:nth-child(odd) .piece-name{left:calc(@[7|6.5|6.5|6.5]*var(--u))}
 .piece:nth-child(odd) .piece-img{right:calc(@[7|4.5|4.5|4.5]*var(--u))}
