@@ -1,6 +1,14 @@
 
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"greet-hola";src:url(fonts/greetings/hola.woff2) format("woff2");font-display:block}
+@font-face{font-family:"greet-hello";src:url(fonts/greetings/hello.woff2) format("woff2");font-display:block}
+@font-face{font-family:"greet-bonjour";src:url(fonts/greetings/bonjour.woff2) format("woff2");font-display:block}
+@font-face{font-family:"greet-konnichiwa";src:url(fonts/greetings/konnichiwa.woff2) format("woff2");font-display:block}
+@font-face{font-family:"greet-que-bola";src:url(fonts/greetings/que-bola.woff2) format("woff2");font-display:block}
+@font-face{font-family:"greet-annyeong";src:url(fonts/greetings/annyeong.woff2) format("woff2");font-display:block}
+@font-face{font-family:"greet-ciao";src:url(fonts/greetings/ciao.woff2) format("woff2");font-display:block}
+@font-face{font-family:"greet-hallo";src:url(fonts/greetings/hallo.woff2) format("woff2");font-display:block}
 :root{--bg:#0a0a0a;--line:#262626;--grey:#969696;--sans:"DM Sans",system-ui,sans-serif;--display:600 68px/1.15 var(--sans);--h1:600 48px/1.05 var(--sans);--h2:600 44px/1.05 var(--sans);--h3:600 38px/1.1 var(--sans);--h4:600 24px/1.3 var(--sans);--h5:600 20px/1.4 var(--sans);--lead:400 20px/1.5 var(--sans);--body:400 18px/1.6 var(--sans);--small:400 16px/1.5 var(--sans);--action:500 18px/1.4 var(--sans);--label:600 14px/1.5 var(--sans);--ease:cubic-bezier(.22,.8,.2,1);--soft:cubic-bezier(.45,0,.15,1);--mx:20px}
 @media (min-width:810px){:root{--display:600 120px/1.15 var(--sans);--h1:600 96px/1.05 var(--sans);--h2:600 84px/1.05 var(--sans);--h3:600 42px/1.1 var(--sans);--h4:600 28px/1.3 var(--sans);--lead:400 24px/1.5 var(--sans);--body:400 20px/1.6 var(--sans);--action:500 20px/1.4 var(--sans);--label:600 16px/1.5 var(--sans);--mx:40px}}
 @media (min-width:1280px){:root{--display:600 176px/1.15 var(--sans);--h1:600 124px/1.05 var(--sans);--h2:600 92px/1.05 var(--sans);--h3:600 52px/1.1 var(--sans)}}
@@ -68,9 +76,13 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .preloader{display:none}
 .greet .preloader{position:fixed;z-index:30;inset:0;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;transition:transform 1s cubic-bezier(.7,0,.2,1)}
 .greet .preloader.done{transform:translateY(-100%)}
-.preloader p{font:600 48px/60px var(--sans)}
+.preloader p{display:grid;place-items:center;height:96px;font:400 52px/96px var(--sans);white-space:nowrap}
+@media (min-width:810px){.preloader p{font:400 64px/96px var(--sans)}}
+.preloader span{grid-area:1/1;line-height:96px;visibility:hidden}
+.preloader .on{visibility:visible}
 .preloader i{width:124px;height:4px;background:rgb(255 255 255/.25);overflow:hidden}
-.preloader i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 0;animation:load var(--load,3.85s) linear both}
+.preloader i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 0;transform:scaleX(0)}
+.preloader.go i::after{animation:load var(--load) linear both}
 @keyframes load{from{transform:scaleX(0)}}
 .hero{padding-top:195px;text-align:center}
 @media (min-width:810px){.hero{padding-top:243px}}
@@ -646,7 +658,7 @@ figcaption,.caption{font:400 14px/1.4 var(--sans);margin-top:10px;text-align:cen
 .stagger+.b-text.b-text.has-label{margin-top:170px}
 }
 @media (prefers-reduced-motion:reduce){
-.track,.preloader i::after,.badge .ring{animation:none}
+.track,.badge .ring{animation:none}
 .js .rv,.js .mask>span,.roll i,.pill::before,.js .zoom img,.js .rv .frame>*{opacity:1;transform:none;transition:none}
 .greet .preloader{display:none}
 }

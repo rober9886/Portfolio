@@ -73,16 +73,24 @@
   $$('video').forEach(v => videos.observe(v))
 
   // Home greeting (a small script in the page head decides if it plays)
-  const FIRST = 700, EACH = 450 // milliseconds each greeting stays on screen
+  const FIRST = 600, EACH = 360 // milliseconds each greeting stays on screen
   const loader = $('.preloader')
   if (loader && !calm && document.documentElement.classList.contains('greet')) {
-    const greetings = JSON.parse(loader.dataset.words), p = $('p', loader)
+    const greetings = $$('span', loader)
     const end = FIRST + EACH * (greetings.length - 1)
     loader.style.setProperty('--load', end + 'ms')
     lenis?.stop()
-    greetings.slice(1).forEach((w, i) => setTimeout(() => { p.textContent = w }, FIRST + i * EACH))
-    setTimeout(() => { loader.classList.add('done'); lenis?.start(); startReveals() }, end)
-    setTimeout(() => loader.remove(), end + 1100)
+    const say = i => greetings.forEach((g, n) => g.classList.toggle('on', n === i))
+    const start = () => {
+      loader.classList.add('go')
+      say(0)
+      greetings.slice(1).forEach((g, i) => setTimeout(() => say(i + 1), FIRST + i * EACH))
+      setTimeout(() => { loader.classList.add('done'); lenis?.start(); startReveals() }, end)
+      setTimeout(() => loader.remove(), end + 1100)
+    }
+    // Wait for the typefaces (about 17 KB), but never longer than a second
+    const fonts = greetings.map(g => document.fonts.load(`400 48px ${g.style.fontFamily.split(',')[0]}`, g.textContent))
+    Promise.race([Promise.allSettled(fonts), new Promise(r => setTimeout(r, 1000))]).then(start)
   } else {
     loader?.remove()
     startReveals()

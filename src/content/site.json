@@ -8,14 +8,14 @@
   "location": "Florida, USA",
   "formEndpoint": "https://api.formspark.io/MKROm2GlU",
   "greetings": [
-    "Hola",
-    "Hello",
-    "Bonjour",
-    "こんにちは",
-    "Que bolá",
-    "안녕하세요",
-    "Ciao",
-    "Hallo"
+    { "text": "Hola", "font": "hola", "size": 1 },
+    { "text": "Hello", "font": "hello", "size": 1 },
+    { "text": "Bonjour", "font": "bonjour", "size": 1.35 },
+    { "text": "こんにちは", "font": "konnichiwa", "size": 1 },
+    { "text": "Que bolá", "font": "que-bola", "size": 1.05 },
+    { "text": "안녕하세요", "font": "annyeong", "size": 1 },
+    { "text": "Ciao", "font": "ciao", "size": 1.25 },
+    { "text": "Hallo", "font": "hallo", "size": 1.1 }
   ],
   "marquee": [
     "Branding",

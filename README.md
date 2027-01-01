@@ -22,4 +22,4 @@ Copy a file in `src/content/`, add its name to `CASES` or `PROJECTS` at the top 
 
 When the site goes live on robertdrodriguez.com, a `CNAME` file in this folder holds the domain. The build copies it into `docs/`.
 
-Font: DM Sans (SIL Open Font License). Type styles are defined once, at the top of `src/styles.css`. Headlines are in sentence case, buttons and the moving bands in title case (except "Get in touch"), only the small labels in all caps. Smooth scrolling: Lenis (MIT).
+Font: DM Sans (SIL Open Font License). The Home greeting uses one typeface per language (`src/assets/fonts/greetings`, only the letters needed, so a new greeting needs a new font file). Type styles are defined once, at the top of `src/styles.css`. Headlines are in sentence case, buttons and the moving bands in title case (except "Get in touch"), only the small labels in all caps. Smooth scrolling: Lenis (MIT).
