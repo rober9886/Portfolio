@@ -2,16 +2,6 @@
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-ext-opsz-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-latin-opsz-normal.woff2) format("woff2");font-weight:100 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 
-/* One typeface per language in the Home greeting. Each file holds only the letters of its word. */
-@font-face{font-family:"greet-hola";src:url(fonts/greetings/hola.woff2) format("woff2");font-display:block}
-@font-face{font-family:"greet-hello";src:url(fonts/greetings/hello.woff2) format("woff2");font-display:block}
-@font-face{font-family:"greet-bonjour";src:url(fonts/greetings/bonjour.woff2) format("woff2");font-display:block}
-@font-face{font-family:"greet-konnichiwa";src:url(fonts/greetings/konnichiwa.woff2) format("woff2");font-display:block}
-@font-face{font-family:"greet-que-bola";src:url(fonts/greetings/que-bola.woff2) format("woff2");font-display:block}
-@font-face{font-family:"greet-annyeong";src:url(fonts/greetings/annyeong.woff2) format("woff2");font-display:block}
-@font-face{font-family:"greet-ciao";src:url(fonts/greetings/ciao.woff2) format("woff2");font-display:block}
-@font-face{font-family:"greet-hallo";src:url(fonts/greetings/hallo.woff2) format("woff2");font-display:block}
-
 /* Type scale. Every text on the site uses one of these styles. Headlines are in sentence case; only --label is all caps.
    Letter spacing is never set by hand: DM Sans adjusts it to the size (optical sizing) and kerns its own pairs.
    display: Home title · h1: page titles · h2: big section titles · h3: section titles · h4: item titles · h5: small titles */
@@ -89,12 +79,9 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .preloader{display:none}
 .greet .preloader{position:fixed;z-index:30;inset:0;background:#141414;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;overflow:hidden;transition:transform 1s cubic-bezier(.7,0,.2,1)}
 .greet .preloader.done{transform:translateY(-100%)}
-.preloader p{display:grid;place-items:center;height:96px;font:400 @[52px|64px|64px|64px]/96px var(--sans);white-space:nowrap}
-.preloader span{grid-area:1/1;line-height:96px;visibility:hidden}
-.preloader .on{visibility:visible}
+.preloader p{font:600 48px/60px var(--sans)}
 .preloader i{width:124px;height:4px;background:rgb(255 255 255/.25);overflow:hidden}
-.preloader i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 0;transform:scaleX(0)}
-.preloader.go i::after{animation:load var(--load) linear both}
+.preloader i::after{content:"";display:block;height:100%;background:#fff;transform-origin:0 0;animation:load var(--load,3.85s) linear both}
 @keyframes load{from{transform:scaleX(0)}}
 
 /* Home */
@@ -439,7 +426,7 @@ figcaption,.caption{font:400 14px/1.4 var(--sans);margin-top:10px;text-align:cen
 }
 
 @media (prefers-reduced-motion:reduce){
-.track,.badge .ring{animation:none}
+.track,.preloader i::after,.badge .ring{animation:none}
 .js .rv,.js .mask>span,.roll i,.pill::before,.js .zoom img,.js .rv .frame>*{opacity:1;transform:none;transition:none}
 .greet .preloader{display:none}
 }

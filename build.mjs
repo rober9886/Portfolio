@@ -173,7 +173,7 @@ ${notFound ? `<script>document.write('<base href="' + (location.hostname.endsWit
 const home = root => {
   const h = site.home
   return `
-<div class="preloader" aria-hidden="true"><p>${site.greetings.map(g => `<span style="font-family:'greet-${g.font}',var(--sans);font-size:${g.size}em">${g.text}</span>`).join('')}</p><i></i></div>
+<div class="preloader" aria-hidden="true" data-words="${attr(JSON.stringify(site.greetings))}"><p>${site.greetings[0]}</p><i></i></div>
 <section class="hero">
   <h1 class="vh">${site.name}, UX/UI &amp; Brand Designer</h1>
   <p class="hero-intro rv">${amp(h.intro)}</p>
