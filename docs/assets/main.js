@@ -152,7 +152,7 @@
       closing = true
       view.classList.remove('on')
       const move = grow(true)
-      await move.finished
+      await Promise.race([move.finished, new Promise(r => setTimeout(r, 600))]) // never wait on a stalled animation
       thumbs[at].style.visibility = ''
       view.close()
       move.cancel()
