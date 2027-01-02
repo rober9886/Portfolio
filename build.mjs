@@ -281,7 +281,7 @@ const BLOCKS = {
   pair: (b, root) => `<section class="b-media pair">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   stagger: (b, root) => `<section class="b-media stagger cap">${b.items.map(m => figure(root, m, 'half')).join('')}</section>`,
   personas: (b, root) => `<section class="b-media personas cap">${b.items.map(m => figure(root, m, 'inset')).join('')}</section>`,
-  stats: (b, root) => `<section class="b-stats">${b.items.map(s => `<div class="rv"><img src="${root}${s.icon}" alt="" loading="lazy"><p>${amp(s.text)}</p></div>`).join('')}</section>`,
+  stats: (b, root) => `<section class="b-stats">${b.items.map(s => `<div class="rv">${img(root, s.icon, { alt: '' })}<p>${amp(s.text)}</p></div>`).join('')}</section>`,
   // Thumbnails that grow into a large view when clicked (main.js). Without scripts they open the image file.
   gallery: (b, root) => `<section class="b-media gallery cap"><ul>${b.items.map((s, i) => `<li class="rv"><a class="thumb" href="${root}${s}" aria-label="Enlarge image ${i + 1} of ${b.items.length}">${img(root, s, { alt: `${b.caption}, ${i + 1} of ${b.items.length}`, sizes: '(min-width:1280px) 480px, 50vw' })}</a></li>`).join('')}</ul>
   <p class="caption rv">${amp(b.caption)}</p></section>`,

@@ -657,7 +657,7 @@ figcaption,.caption{font:400 14px/1.4 var(--sans);margin-top:10px;text-align:cen
 .b-stats div{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 @media (min-width:810px){.b-stats div{align-items:center}}
 @media (min-width:1280px){.b-stats div{flex-direction:row}}
-.b-stats img{width:116px;flex:none}
+.b-stats img{aspect-ratio:431/447;width:116px;flex:none}
 @media (min-width:810px){.b-stats img{width:149px}}
 .b-stats p{font:var(--body);width:340px;max-width:100%;text-align:left;color:#dbdbdb}
 @media (min-width:810px){.b-stats p{text-align:center}}

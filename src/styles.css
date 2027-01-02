@@ -462,7 +462,7 @@ figcaption,.caption{font:400 14px/1.4 var(--sans);margin-top:10px;text-align:cen
 .personas figure:last-child{left:@[0|0|90px|130px]}
 .b-stats{margin:0 var(--mx);display:grid;grid-template-columns:@[1fr|1fr 1fr|513px 513px|513px 513px];justify-content:center;gap:@[48px|80px 40px|104px 92px|104px 92px]}
 .b-stats div{display:flex;flex-direction:@[column|column|row|row];align-items:@[flex-start|center|center|center];gap:24px}
-.b-stats img{width:@[116px|149px|149px|149px];flex:none}
+.b-stats img{aspect-ratio:431/447;width:@[116px|149px|149px|149px];flex:none}
 .b-stats p{font:var(--body);width:340px;max-width:100%;text-align:@[left|center|left|left];color:#dbdbdb}
 .b-stats b{font-weight:600;color:#fff}
 /* Thumbnail grid: the one under the mouse gets an outline, the others a dark overlay. A click opens .viewer */
