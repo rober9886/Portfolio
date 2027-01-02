@@ -96,6 +96,9 @@
     }
     measure()
     document.fonts?.ready.then(measure)
+    // fetch the pictures once the page is up, so none is missing when its wall turns in
+    const fetchAll = () => $$('img', ride).forEach(i => { i.loading = 'eager' })
+    document.readyState === 'complete' ? fetchAll() : addEventListener('load', fetchAll)
     addEventListener('resize', measure)
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1 } }, { passive: true })
     new IntersectionObserver(([e]) => {
