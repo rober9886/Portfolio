@@ -47,7 +47,8 @@
     ride.classList.add('on')
     const pieces = $$('.piece', ride), stage = $('.stage', ride), mouse = { x: 0, y: 0 }
     // depth: distance from the wall (1 = the layout width), lag: seconds it takes to catch up with the scroll
-    const KINDS = { 'piece-info': { depth: 0, lag: .26 }, 'piece-tags': { depth: .02, lag: .22 }, 'piece-name': { depth: .05, lag: .17 }, 'piece-img': { depth: .09, lag: .12 } }
+    const soft = innerWidth < 810 ? 1.6 : 1 // swiping is jumpier than a wheel, so phones get a softer follow
+    const KINDS = { 'piece-info': { depth: 0, lag: .26 * soft }, 'piece-tags': { depth: .02, lag: .22 * soft }, 'piece-name': { depth: .05, lag: .17 * soft }, 'piece-img': { depth: .09, lag: .12 * soft } }
     const names = Object.keys(KINDS), pace = Object.fromEntries(names.map(n => [n, { a: 0, b: 0 }])), sway = { x: 0, y: 0 }
     let layers = [], unit = 0, eye = 0, active = false, then = 0
     const measure = () => {
@@ -59,9 +60,12 @@
         x: e.offsetLeft + e.offsetWidth / 2 - unit / 2, y: p.offsetTop + e.offsetTop + e.offsetHeight / 2 - stage.offsetHeight / 2
       })))
     }
+    // Scroll distance from the first project to the last; after that the last one rests (--rest in styles.css).
+    // Based on the stage, whose height stays the same when a phone's address bar slides away
+    const travel = () => ride.offsetHeight - stage.offsetHeight * 1.8
     // Which project is in front: 0, 1, 2… It slows down a little on every project
     const where = () => {
-      const r = ride.getBoundingClientRect(), h = innerHeight, span = ride.offsetHeight - h, n = pieces.length - 1
+      const r = ride.getBoundingClientRect(), h = stage.offsetHeight, span = travel(), n = pieces.length - 1
       if (r.top > 0) return -.8 * Math.min(1, r.top / h)
       const v = Math.min(1, -r.top / span) * n, i = Math.min(n - 1, Math.floor(v)), t = v - i
       return i + .45 * t + .55 * t * t * (3 - 2 * t)
@@ -108,7 +112,7 @@
     pieces.forEach((p, i) => p.addEventListener('focus', () => {
       if (!p.matches(':focus-visible')) return
       stage.scrollLeft = 0
-      const y = ride.getBoundingClientRect().top + scrollY + (ride.offsetHeight - innerHeight) * i / (pieces.length - 1)
+      const y = ride.getBoundingClientRect().top + scrollY + travel() * i / (pieces.length - 1)
       lenis ? lenis.scrollTo(y) : scrollTo(0, y)
     }))
   }

@@ -1,6 +1,6 @@
 // Home title: each role acts itself out, then visitors can play with it while it stays on screen.
 //   UX / UI  a cursor drags the word into place · move it, scale it by the corners, rotate it just outside them
-//   Web      a browser grows from phone to desktop around the word · scroll the wireframe site inside, word included
+//   Web      a browser opens at desktop size around the word · scroll the wireframe site inside, word included
 //   Brand    each letter is drawn from its own outline and fills in white · a handle changes the weight
 //   Graphic  a curtain in cyan, magenta, yellow and black sweeps over Brand and leaves it white · the mouse brings out print dots
 // Sizes are in em, so everything scales with the title. main.js sends "site:ready" when the page may start moving.
@@ -237,11 +237,10 @@
     web: {
       tail: 300,
       async enter(w) {
-        const win = el('win', w, '<s><u></u><u></u><u></u></s><em>390</em><div class="page"><div class="wf-word"></div><div class="site">' + SITE + '</div></div><i class="bar"></i>')
-        const word = win.querySelector('.wf-word'), line = el('line', word), solid = el('solid', word), size = win.querySelector('em'), page = win.querySelector('.page'), site = win.querySelector('.site')
-        const full = w.wide + .3, phone = .74, small = (phone - .24) / w.wide
-        w.letters.forEach(b => { line.append(b.cloneNode(true)); solid.append(b.cloneNode(true)); b.style.opacity = 0 })
-        w.style.setProperty('--fill', 0)
+        const win = el('win', w, '<s><u></u><u></u><u></u></s><em>1440</em><div class="page"><div class="wf-word"></div><div class="site">' + SITE + '</div></div><i class="bar"></i>')
+        const word = win.querySelector('.wf-word'), page = win.querySelector('.page')
+        w.letters.forEach(b => { word.append(b.cloneNode(true)); b.style.opacity = 0 })
+        win.style.width = w.wide + .3 + 'em'
         win.style.height = 1.135 + 'em'
         title.classList.add('tall')
         // the word lives inside the page, exactly over its place in the title
@@ -274,26 +273,9 @@
         }
         w.addEventListener('wheel', wheel, { passive: false })
         w.unwheel = () => w.removeEventListener('wheel', wheel)
-        const set = (t, px) => {
-          const s = mix(small, 1, t)
-          win.style.width = mix(phone, full, t) + 'em'
-          line.style.transform = `scale(${s})`
-          site.style.marginTop = .15 + .72 * s + 'em'
-          size.textContent = Math.round(px)
-        }
-        set(0, 390)
-        line.style.opacity = 0
-        move(line, [{ opacity: 0 }, { opacity: 1 }], 350)
-        await move(win, [{ opacity: 0 }, { opacity: 1 }], 350)
-        await wait(150)
-        await tween(620, t => set(t * .45, mix(390, 810, t)))
-        await wait(140)
-        await tween(620, t => set(mix(.45, 1, t), mix(810, 1440, t)))
+        await move(win, [{ opacity: 0 }, { opacity: 1 }], 450)
+        await wait(600)
         win.classList.add('done')
-        w.style.transition = '--fill .75s ' + SOFT
-        w.style.setProperty('--fill', 1)
-        await wait(650)
-        w.style.transition = ''
         const bar = win.querySelector('.bar'), sync = () => {
           const h = page.clientHeight / page.scrollHeight
           bar.style.height = h * page.clientHeight + 'px'
