@@ -307,7 +307,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 .js .zoom .in img{transform:none}
 .cta{margin-top:30px;padding:@[80px 20px 60px|120px 40px 80px|110px 40px 80px|110px 40px 80px];text-align:center}
 .cta>p{font:var(--label);text-transform:uppercase;color:rgb(255 255 255/.8)}
-.cta h2{font:var(--h1);letter-spacing:-.054em;margin-top:@[16px|24px|24px|24px];white-space:nowrap}
+.cta h2{font:var(--h1);letter-spacing:-.05em;margin-top:@[16px|24px|24px|24px];white-space:nowrap}
 .pill{font:500 18px/1.4 var(--sans);display:inline-grid;place-items:center;position:relative;overflow:hidden;margin-top:@[32px|48px|48px|48px];width:154px;height:48px;border-radius:40px;background:#fff;color:#000;vertical-align:top}
 .pill::before{content:"";position:absolute;inset:0;background:#000;border:1px solid #fff;border-radius:inherit;clip-path:circle(0);transition:clip-path .7s var(--soft)}
 
@@ -336,7 +336,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 /* Work */
 .work-head{padding-top:@[200px|240px|240px|260px];text-align:center}
 .work-head p{font:var(--label);text-transform:uppercase;color:rgb(255 255 255/.7)}
-.work-head h1{font:var(--h1);letter-spacing:-.054em;margin-top:30px}
+.work-head h1{font:var(--h1);letter-spacing:-.05em;margin-top:30px}
 .cards{display:grid;grid-template-columns:@[1fr|1fr 1fr|1fr 1fr|1fr 1fr];gap:@[48px|24px|24px|24px];padding:0 @[20px|25px|25px|25px]}
 .projects{margin-top:@[82px|120px|200px|220px]}
 .card{display:block}
@@ -348,7 +348,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 
 /* About */
 .about-head{padding-top:@[184px|272px|260px|240px];text-align:center}
-.about-head h1{font:var(--h1);letter-spacing:-.054em}
+.about-head h1{font:var(--h1);letter-spacing:-.05em}
 .about-intro{text-align:center;padding-top:@[84px|192px|180px|160px]}
 .portrait{width:@[320px|480px|480px|560px];aspect-ratio:1;margin:0 auto;border-radius:50%;overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover}
@@ -526,7 +526,7 @@ figcaption,.caption{font:400 14px/1.4 var(--sans);margin-top:10px;text-align:cen
 .case-short .more .cards{padding:0 @[20px|25px|25px|40px]}
 
 .missing{min-height:80vh;display:grid;place-content:center;justify-items:center;padding:140px 20px 40px;text-align:center}
-.missing h1{font:var(--h1);letter-spacing:-.054em}
+.missing h1{font:var(--h1);letter-spacing:-.05em}
 
 /* Very wide screens (over 1920px): text columns move right, images stop growing in height */
 @media (min-width:1920.02px){

@@ -386,7 +386,7 @@ hr{border:0;height:1px;background:var(--line);margin:0 var(--mx)}
 @media (min-width:810px){.cta{padding:120px 40px 80px}}
 @media (min-width:1280px){.cta{padding:110px 40px 80px}}
 .cta>p{font:var(--label);text-transform:uppercase;color:rgb(255 255 255/.8)}
-.cta h2{font:var(--h1);letter-spacing:-.054em;margin-top:16px;white-space:nowrap}
+.cta h2{font:var(--h1);letter-spacing:-.05em;margin-top:16px;white-space:nowrap}
 @media (min-width:810px){.cta h2{margin-top:24px}}
 .pill{font:500 18px/1.4 var(--sans);display:inline-grid;place-items:center;position:relative;overflow:hidden;margin-top:32px;width:154px;height:48px;border-radius:40px;background:#fff;color:#000;vertical-align:top}
 @media (min-width:810px){.pill{margin-top:48px}}
@@ -418,7 +418,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 @media (min-width:810px){.work-head{padding-top:240px}}
 @media (min-width:1920px){.work-head{padding-top:260px}}
 .work-head p{font:var(--label);text-transform:uppercase;color:rgb(255 255 255/.7)}
-.work-head h1{font:var(--h1);letter-spacing:-.054em;margin-top:30px}
+.work-head h1{font:var(--h1);letter-spacing:-.05em;margin-top:30px}
 .cards{display:grid;grid-template-columns:1fr;gap:48px;padding:0 20px}
 @media (min-width:810px){.cards{grid-template-columns:1fr 1fr;gap:24px;padding:0 25px}}
 .projects{margin-top:82px}
@@ -438,7 +438,7 @@ a:focus-visible>.roll i,a:focus-visible>span>.roll i,button:focus-visible>.roll 
 @media (min-width:810px){.about-head{padding-top:272px}}
 @media (min-width:1280px){.about-head{padding-top:260px}}
 @media (min-width:1920px){.about-head{padding-top:240px}}
-.about-head h1{font:var(--h1);letter-spacing:-.054em}
+.about-head h1{font:var(--h1);letter-spacing:-.05em}
 .about-intro{text-align:center;padding-top:84px}
 @media (min-width:810px){.about-intro{padding-top:192px}}
 @media (min-width:1280px){.about-intro{padding-top:180px}}
@@ -780,7 +780,7 @@ figcaption,.caption{font:400 14px/1.4 var(--sans);margin-top:10px;text-align:cen
 @media (min-width:810px){.case-short .more .cards{padding:0 25px}}
 @media (min-width:1920px){.case-short .more .cards{padding:0 40px}}
 .missing{min-height:80vh;display:grid;place-content:center;justify-items:center;padding:140px 20px 40px;text-align:center}
-.missing h1{font:var(--h1);letter-spacing:-.054em}
+.missing h1{font:var(--h1);letter-spacing:-.05em}
 @media (min-width:1920.02px){
 .hero-foot p:last-child{width:auto}
 .latest-head{padding:0 64px;align-items:flex-end}
