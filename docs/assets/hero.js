@@ -1,7 +1,7 @@
 // Home title: each role acts itself out, then visitors can play with it while it stays on screen.
 //   UX / UI  a cursor drags the word into place · move it, scale it by the corners, rotate it just outside them
 //   Web      a browser grows from phone to desktop around the word · scroll the wireframe site inside, word included
-//   Brand    each letter is drawn from its own outline and tries the brand colors · a handle changes the weight
+//   Brand    each letter is drawn from its own outline and fills in white · a handle changes the weight
 //   Graphic  a curtain in cyan, magenta, yellow and black sweeps over Brand and leaves it white · the mouse brings out print dots
 // Sizes are in em, so everything scales with the title. main.js sends "site:ready" when the page may start moving.
 (() => {
@@ -12,7 +12,6 @@
   // Outlines of the letters in Brand and Graphic: DM Sans SemiBold, 1000 units per em, baseline at 0
   const GLYPHS = {'B':'M45 0V-700H320Q393 -700 442 -677Q492 -654 518 -614Q543 -573 543 -520Q543 -467 520 -431Q497 -395 459 -376Q441 -367 421 -361Q451 -355 477 -339Q515 -315 537 -276Q559 -238 559 -191Q559 -136 532 -92Q505 -49 454 -24Q403 0 329 0ZM165 -98H312Q371 -98 404 -126Q437 -154 437 -204Q437 -254 403 -284Q369 -313 310 -313H165ZM165 -404H303Q360 -404 390 -430Q420 -457 420 -504Q420 -550 390 -576Q360 -603 301 -603H165Z','r':'M40 0V-496H143L153 -388H157Q180 -440 206 -466Q231 -492 264 -500Q297 -508 341 -508V-382H309Q273 -382 245 -373Q216 -364 198 -347Q179 -329 170 -301Q160 -274 160 -235V0Z','a':'M203 12Q144 12 106 -8Q67 -29 48 -64Q30 -98 30 -139Q30 -186 54 -220Q79 -255 127 -274Q175 -294 246 -294H373Q373 -335 362 -362Q350 -388 326 -400Q303 -413 268 -413Q227 -413 196 -394Q166 -374 160 -333H42Q47 -387 77 -426Q107 -465 156 -486Q206 -508 269 -508Q340 -508 390 -484Q441 -459 467 -414Q493 -369 493 -305V0H394L381 -80H377Q363 -56 344 -39Q325 -22 304 -11Q282 0 256 6Q231 12 203 12ZM240 -83Q270 -83 294 -94Q317 -104 333 -123Q349 -142 358 -166Q368 -190 370 -217H259Q223 -217 200 -208Q177 -199 166 -184Q156 -168 156 -148Q156 -127 166 -112Q177 -98 196 -90Q214 -83 240 -83Z','n':'M40 0V-496H143L153 -416H157Q182 -459 224 -484Q265 -508 326 -508Q386 -508 429 -482Q472 -457 495 -406Q518 -356 518 -282V0H399V-270Q399 -336 371 -372Q344 -407 287 -407Q250 -407 222 -389Q193 -371 176 -338Q160 -304 160 -256V0Z','d':'M258 12Q187 12 135 -22Q82 -56 54 -115Q25 -173 25 -248Q25 -322 54 -381Q82 -440 136 -474Q190 -508 264 -508Q325 -508 369 -484Q412 -460 436 -426V-700H556V0H456L448 -90H444Q425 -57 397 -34Q369 -12 334 0Q300 12 258 12ZM291 -88Q336 -88 369 -108Q401 -129 419 -165Q438 -201 438 -249Q438 -296 419 -332Q401 -368 368 -389Q336 -409 291 -409Q248 -409 215 -388Q182 -368 164 -332Q146 -296 146 -249Q146 -201 164 -165Q182 -129 215 -108Q248 -88 291 -88Z','G':'M350 12Q257 12 186 -33Q114 -78 75 -158Q35 -239 35 -347Q35 -454 77 -536Q119 -619 197 -665Q276 -712 383 -712Q505 -712 586 -654Q667 -595 690 -491H555Q540 -543 497 -572Q453 -601 383 -601Q312 -601 261 -570Q211 -540 184 -482Q157 -425 157 -346Q157 -267 184 -210Q211 -153 260 -124Q309 -94 375 -94Q473 -94 523 -149Q573 -204 582 -292H401V-383H703V0H594L583 -126H579Q555 -81 521 -50Q487 -19 445 -4Q402 12 350 12Z','p':'M45 200V-496H146L153 -406H157Q177 -439 205 -462Q233 -484 268 -496Q303 -508 344 -508Q414 -508 467 -474Q519 -440 548 -381Q576 -323 576 -248Q576 -173 548 -115Q519 -56 465 -22Q412 12 337 12Q276 12 233 -12Q189 -36 165 -70V200ZM310 -87Q354 -87 387 -107Q419 -128 437 -164Q455 -200 455 -248Q455 -295 437 -331Q419 -367 387 -388Q354 -408 310 -408Q266 -408 233 -388Q200 -367 182 -331Q164 -295 164 -248Q164 -200 182 -164Q200 -128 233 -107Q266 -87 310 -87Z','h':'M45 0V-700H163V-413H167Q195 -460 237 -484Q279 -508 335 -508Q394 -508 436 -482Q478 -457 501 -406Q523 -356 523 -282V0H404V-270Q404 -336 378 -372Q351 -407 294 -407Q258 -407 228 -389Q198 -371 182 -338Q165 -304 165 -256V0Z','i':'M56 0V-496H176V0ZM116 -569Q83 -569 62 -590Q40 -610 40 -641Q40 -671 61 -691Q83 -712 116 -712Q149 -712 171 -691Q193 -671 193 -640Q193 -610 171 -590Q149 -569 116 -569Z','c':'M282 12Q203 12 146 -21Q88 -54 57 -113Q25 -171 25 -248Q25 -325 58 -383Q91 -441 149 -475Q208 -508 283 -508Q377 -508 441 -459Q505 -410 522 -325H396Q386 -366 355 -388Q324 -409 281 -409Q245 -409 214 -391Q184 -372 166 -336Q147 -300 147 -248Q147 -210 157 -181Q167 -152 186 -131Q204 -111 228 -100Q252 -89 281 -89Q310 -89 333 -99Q357 -109 373 -127Q390 -145 396 -171H522Q505 -88 440 -38Q376 12 282 12Z'}
   const BASE = .916 // baseline of the line, in em
-  const COLORS = ['#ffd60a', '#ff5c47', '#5b8cff']
   const HOLD = 1000 // milliseconds between the end of an animation (or of the visitor's play) and the next word
   const OUT = 'cubic-bezier(.22,.8,.2,1)', SOFT = 'cubic-bezier(.45,0,.15,1)', POP = 'cubic-bezier(.3,1.5,.5,1)'
 
@@ -339,12 +338,10 @@
         await wait(300)
         await Promise.all(groups.flatMap((g, i) => [...g.querySelectorAll('.edge')].map((p, n) => move(p, [{ strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, opacity: 1 }], 1050, SOFT, i * 120 + n * 160))))
         await wait(80)
-        // filled in, one color melting into the next and slowing down towards white
+        // filled in white, letter by letter, slowing down at the end
         groups.forEach((g, i) => g.querySelectorAll('.edge').forEach(p => move(p, [{ opacity: 1 }, { opacity: 0 }], 300, OUT, i * 35)))
-        for (const [c, ms] of [[COLORS[0], 260], [COLORS[1], 320], [COLORS[2], 400], ['#fff', 560]]) {
-          groups.forEach((g, i) => setTimeout(() => { g.firstChild.style.fill = c; g.firstChild.style.opacity = 1 }, i * 35))
-          await wait(ms)
-        }
+        groups.forEach((g, i) => setTimeout(() => { g.firstChild.style.opacity = 1 }, i * 45))
+        await wait(900)
         // from here on it is live text, so the weight can change
         const text = el('live', w, w.letters.map(b => b.dataset.c).join(''))
         art.remove()

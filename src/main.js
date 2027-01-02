@@ -40,19 +40,19 @@
     size()
   }
 
-  // Latest projects: every project sits on a side of a cube that turns while scrolling. Its parts stand out from that
-  // side in layers (texts at the back, then the name, then the image) and follow the turn each at its own pace
+  // Latest projects: the visitor looks into a cube with a project on every inside wall, and scrolling turns it. The
+  // parts stand out from the wall in layers (texts at the back, then the name, then the image) and follow the turn each at its own pace
   const ride = $('.ride')
   if (ride && !calm) {
     ride.classList.add('on')
     const pieces = $$('.piece', ride), stage = $('.stage', ride), mouse = { x: 0, y: 0 }
-    // depth: distance from the side of the cube (1 = the layout width), lag: seconds it takes to catch up with the scroll
-    const KINDS = { 'piece-info': { depth: 0, lag: .26 }, 'piece-tags': { depth: .07, lag: .22 }, 'piece-name': { depth: .17, lag: .17 }, 'piece-img': { depth: .31, lag: .12 } }
+    // depth: distance from the wall (1 = the layout width), lag: seconds it takes to catch up with the scroll
+    const KINDS = { 'piece-info': { depth: 0, lag: .26 }, 'piece-tags': { depth: .02, lag: .22 }, 'piece-name': { depth: .05, lag: .17 }, 'piece-img': { depth: .09, lag: .12 } }
     const names = Object.keys(KINDS), pace = Object.fromEntries(names.map(n => [n, { a: 0, b: 0 }])), sway = { x: 0, y: 0 }
     let layers = [], unit = 0, eye = 0, active = false, then = 0
     const measure = () => {
       unit = pieces[0].offsetWidth
-      eye = unit * (innerWidth < 810 ? 2 : 1.5) // distance of the viewer
+      eye = unit * (innerWidth < 810 ? 1.6 : 1.2) // distance of the viewer
       stage.style.perspective = eye + 'px'
       layers = pieces.map(p => [...p.children].map(e => ({
         e, kind: e.className, z: KINDS[e.className].depth * unit,
@@ -79,7 +79,7 @@
       const s = 1 - Math.exp(-dt / .25)
       sway.x += (mouse.x - sway.x) * s
       sway.y += (mouse.y - sway.y) * s
-      const half = unit * .39, edge = half / (eye + half) // a side faces the viewer while cos(turn) is above "edge"
+      const half = unit * .5 // from the middle of the cube to a wall
       layers.forEach((list, i) => {
         const front = Math.abs(i - pace['piece-name'].b)
         pieces[i].classList.toggle('now', front < .5)
@@ -87,10 +87,9 @@
         if (front > 1.05) return
         list.forEach(l => {
           const turn = (i - pace[l.kind].b) * Math.PI / 2 + sway.x * .05, c = 1 - l.z / eye // c keeps the size on screen when facing front
-          const lit = Math.min(1, Math.max(0, (Math.cos(turn) - edge) / (.72 - edge)))
-          l.e.style.transform = `translate(${-l.x}px,${-l.y}px) rotateX(${-sway.y * .025}rad) translateZ(${-half}px) rotateY(${turn}rad) translate3d(${l.x * c}px,${l.y * c}px,${half + l.z}px) scale(${c})`
-          l.e.style.opacity = Math.min(1, lit * 4).toFixed(3)
-          l.e.style.filter = lit < .995 ? `brightness(${(.25 + .75 * lit).toFixed(3)})` : ''
+          const gone = Math.min(1, Math.max(0, (Math.abs(turn) - .3) / .75)) // fades while it leaves the frame
+          l.e.style.transform = `translate(${-l.x}px,${-l.y}px) rotateX(${-sway.y * .025}rad) translateZ(${half}px) rotateY(${-turn}rad) translate3d(${l.x * c}px,${l.y * c}px,${l.z - half}px) scale(${c})`
+          l.e.style.opacity = (1 - gone * gone * (3 - 2 * gone)).toFixed(3)
         })
       })
       requestAnimationFrame(draw)
