@@ -1,6 +1,6 @@
 // Home title: each role acts itself out, then visitors can play with it while it stays on screen.
 //   UX / UI  a cursor drags the word into place · move it, scale it by the corners, rotate it just outside them
-//   Web      a browser opens at desktop size around the word · scroll the wireframe site inside, word included
+//   Web      a browser grows around the word in one move · scroll the wireframe site inside, word included
 //   Brand    each letter is drawn from its own outline and fills in white · a handle changes the weight
 //   Graphic  a curtain in cyan, magenta, yellow and black sweeps over Brand and leaves it white · the mouse brings out print dots
 // Sizes are in em, so everything scales with the title. main.js sends "site:ready" when the page may start moving.
@@ -238,9 +238,10 @@
       tail: 300,
       async enter(w) {
         const win = el('win', w, '<s><u></u><u></u><u></u></s><em>1440</em><div class="page"><div class="wf-word"></div><div class="site">' + SITE + '</div></div><i class="bar"></i>')
-        const word = win.querySelector('.wf-word'), page = win.querySelector('.page')
+        const word = win.querySelector('.wf-word'), page = win.querySelector('.page'), site = win.querySelector('.site'), tag = win.querySelector('em')
+        const full = w.wide + .3, first = .74, small = (first - .24) / w.wide // width at the start, and the word's size then
         w.letters.forEach(b => { word.append(b.cloneNode(true)); b.style.opacity = 0 })
-        win.style.width = w.wide + .3 + 'em'
+        win.style.width = full + 'em'
         win.style.height = 1.135 + 'em'
         title.classList.add('tall')
         // the word lives inside the page, exactly over its place in the title
@@ -273,9 +274,21 @@
         }
         w.addEventListener('wheel', wheel, { passive: false })
         w.unwheel = () => w.removeEventListener('wheel', wheel)
-        await move(win, [{ opacity: 0 }, { opacity: 1 }], 450)
-        await wait(600)
+        // browser and word grow together; the wireframe always starts below the word
+        const grow = t => {
+          const s = mix(small, 1, t)
+          win.style.width = mix(first, full, t) + 'em'
+          word.style.transform = `scale(${s})`
+          site.style.marginTop = .2 + .76 * s + 'em'
+          tag.style.opacity = clamp(t * 3 - 2, 0, 1) // the size shows up as the browser reaches it
+        }
+        grow(0)
+        move(win, [{ opacity: 0 }, { opacity: 1 }], 350)
+        await wait(250)
+        await tween(1100, grow, t => t < .5 ? 8 * t ** 4 : 1 - (2 - 2 * t) ** 4 / 2)
+        await wait(500)
         win.classList.add('done')
+        tag.style.opacity = ''
         const bar = win.querySelector('.bar'), sync = () => {
           const h = page.clientHeight / page.scrollHeight
           bar.style.height = h * page.clientHeight + 'px'

@@ -29,7 +29,8 @@
     const size = () => {
       const r = film.getBoundingClientRect(), h = innerHeight
       if (r.bottom < 0 || r.top > h) return
-      const shut = 1 - part(-r.top, -.8 * h, .22 * h), out = part(-r.top, .62 * h, 1.45 * h), s = Math.max(shut, out)
+      const small = innerWidth < 810 // phones: the window is pinned for a shorter while
+      const shut = 1 - part(-r.top, -.8 * h, (small ? -.08 : .22) * h), out = part(-r.top, (small ? .35 : .62) * h, (small ? 1.05 : 1.45) * h), s = Math.max(shut, out)
       frame.style.setProperty('--side', 12.5 * s + '%')
       frame.style.setProperty('--bottom', 25 * shut + '%')
       frame.style.setProperty('--top', 25 * out + '%')
@@ -40,15 +41,14 @@
     size()
   }
 
-  // Latest projects: the visitor looks into a cube with a project on every inside wall, and scrolling turns it. The
+  // Latest projects: the visitor looks into a cube with a project on every inside wall, and one scroll turns it to the next. The
   // parts stand out from the wall in layers (texts at the back, then the name, then the image) and follow the turn each at its own pace
   const ride = $('.ride')
   if (ride && !calm) {
     ride.classList.add('on')
     const pieces = $$('.piece', ride), stage = $('.stage', ride), mouse = { x: 0, y: 0 }
     // depth: distance from the wall (1 = the layout width), lag: seconds it takes to catch up with the scroll
-    const soft = innerWidth < 810 ? 1.6 : 1 // swiping is jumpier than a wheel, so phones get a softer follow
-    const KINDS = { 'piece-info': { depth: 0, lag: .26 * soft }, 'piece-tags': { depth: .02, lag: .22 * soft }, 'piece-name': { depth: .05, lag: .17 * soft }, 'piece-img': { depth: .09, lag: .12 * soft } }
+    const KINDS = { 'piece-info': { depth: 0, lag: .26 }, 'piece-tags': { depth: .02, lag: .22 }, 'piece-name': { depth: .05, lag: .17 }, 'piece-img': { depth: .09, lag: .12 } }
     const names = Object.keys(KINDS), pace = Object.fromEntries(names.map(n => [n, { a: 0, b: 0 }])), sway = { x: 0, y: 0 }
     let layers = [], unit = 0, eye = 0, active = false, then = 0
     const measure = () => {
@@ -60,19 +60,60 @@
         x: e.offsetLeft + e.offsetWidth / 2 - unit / 2, y: p.offsetTop + e.offsetTop + e.offsetHeight / 2 - stage.offsetHeight / 2
       })))
     }
-    // Scroll distance from the first project to the last; after that the last one rests (--rest in styles.css).
-    // Based on the stage, whose height stays the same when a phone's address bar slides away
-    const travel = () => ride.offsetHeight - stage.offsetHeight * 1.8
-    // Which project is in front: 0, 1, 2… It slows down a little on every project
-    const where = () => {
-      const r = ride.getBoundingClientRect(), h = stage.offsetHeight, span = travel(), n = pieces.length - 1
-      if (r.top > 0) return -.8 * Math.min(1, r.top / h)
-      const v = Math.min(1, -r.top / span) * n, i = Math.min(n - 1, Math.floor(v)), t = v - i
-      return i + .45 * t + .55 * t * t * (3 - 2 * t)
+    const stops = pieces.map((p, i) => { const s = document.createElement('i'); s.className = 'stop'; s.style.setProperty('--i', i); ride.append(s); return s })
+    const past = () => -ride.getBoundingClientRect().top, last = stops.length - 1
+    // The turn itself runs on time, not on the scroll position: it starts at once and eases out on the next project
+    let at = -1, landed = 0, from = -.8, to = -.8, began = -1e9
+    const TURN = 1100
+    const value = now => { const t = Math.min(1, Math.max(0, (now - began) / TURN)); return from + (to - from) * (1 - (1 - t) ** 3) }
+    const turn = i => {
+      const now = performance.now()
+      from = value(now)
+      at = i
+      to = Math.max(-.8, i) // -1: waiting at the side until the section comes up
+      began = now
     }
+    // Any kind of scrolling (swipe, keys, scroll bar): a little past one project is enough to go to the next, one at a time,
+    // and only in the direction of the scroll, so it never swings back between two stops
+    let seen = 0, way = 0
+    const follow = now => {
+      const y = past()
+      if (Math.abs(y - seen) > 2) { way = Math.sign(y - seen); seen = y }
+      if (now < landed) return
+      const v = y < 0 ? (y < (at < 0 ? -.45 : -.65) * stage.offsetHeight ? -1 : 0) : y / stops[1].offsetTop
+      const want = way > 0 && v > at + .25 ? at + 1 : way < 0 && v < at - .25 ? at - 1 : at
+      const same = Math.sign(want - at) === Math.sign(to - from)
+      if (want !== at && want <= last && (!same || now - began > TURN * .7)) turn(want)
+    }
+    const land = i => {
+      landed = performance.now() + 950
+      if (i !== at) turn(i)
+      lenis.scrollTo(scrollY - past() + stops[i].offsetTop, { duration: .9, lock: true, force: true })
+    }
+    // Mouse wheel and trackpad: one gesture, one project. What is left of the gesture is ignored
+    let wheeled = 0, force = 0
+    if (lenis) addEventListener('wheel', e => {
+      if (e.ctrlKey || !e.deltaY || !active) return
+      const push = Math.abs(e.deltaY), landing = performance.now() < landed
+      const fresh = e.timeStamp - wheeled > 160 || push >= 100 || e.deltaMode === 1 || push > 15 && push > force * 1.6
+      const y = past(), end = stops[last].offsetTop, down = e.deltaY > 0, reach = lenis.targetScroll - scrollY + y + e.deltaY * (e.deltaMode ? 30 : 1)
+      const inside = y > -2 && y < end + 2
+      wheeled = e.timeStamp
+      force = push
+      let next = null
+      if (landing || performance.now() - began < TURN * .8 && inside) next = at
+      else if (inside) next = Math.round(y / stops[1].offsetTop) + (fresh ? (down ? 1 : -1) : 0)
+      else if (down && y < 0 && reach >= 0) next = 0
+      else if (!down && y > end && reach <= end) next = last
+      if (next === null || next < 0 || next > last) return // on the way in or out: normal scrolling
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      if (!landing && (next !== at || !inside)) land(next)
+    }, { passive: false, capture: true })
     const draw = now => {
       if (!active) return
-      const goal = where(), dt = Math.min(.05, (now - then) / 1000), first = !then
+      follow(now)
+      const goal = value(now), dt = Math.min(.05, (now - then) / 1000), first = !then
       then = now
       // two steps of easing, so every layer also starts and stops softly
       for (const n of names) {
@@ -106,14 +147,21 @@
     addEventListener('resize', measure)
     addEventListener('pointermove', e => { if (e.pointerType === 'mouse') { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1 } }, { passive: true })
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !active) { active = true; then = 0; requestAnimationFrame(draw) } else if (!e.isIntersecting) active = false
+      if (e.isIntersecting && !active) {
+        // coming back from below, the last project is already there
+        const y = seen = past()
+        at = y < 0 ? -1 : Math.min(last, Math.round(y / stops[1].offsetTop))
+        from = to = Math.max(-.8, at)
+        active = true
+        then = 0
+        requestAnimationFrame(draw)
+      } else if (!e.isIntersecting) active = false
     }, { rootMargin: '10% 0px' }).observe(ride)
     // Keyboard: bring the focused project to the front
     pieces.forEach((p, i) => p.addEventListener('focus', () => {
       if (!p.matches(':focus-visible')) return
       stage.scrollLeft = 0
-      const y = ride.getBoundingClientRect().top + scrollY + travel() * i / (pieces.length - 1)
-      lenis ? lenis.scrollTo(y) : scrollTo(0, y)
+      lenis ? land(i) : scrollTo(0, scrollY - past() + stops[i].offsetTop)
     }))
   }
 
